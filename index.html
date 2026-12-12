@@ -317,7 +317,6 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
     <div class="h-20 flex items-center justify-between">
 
-      <!-- LOGO -->
       <a href="#home" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-indigo flex items-center justify-center text-white font-bold text-lg">
           W
@@ -327,7 +326,6 @@
         </span>
       </a>
 
-      <!-- DESKTOP NAVIGATION -->
       <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-600">
         <a href="#home" class="nav-link">Главная</a>
         <a href="#services" class="nav-link">Услуги</a>
@@ -336,13 +334,11 @@
         <a href="#contacts" class="nav-link">Контакты</a>
       </nav>
 
-      <!-- CTA -->
       <a href="#contacts"
          class="hidden sm:inline-flex btn-primary px-6 py-3 rounded-xl text-sm font-semibold">
         Обсудить проект <span class="ml-2">↗</span>
       </a>
 
-      <!-- BURGER -->
       <button id="burger"
               class="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200"
               aria-label="Открыть меню"
@@ -355,7 +351,6 @@
     </div>
   </div>
 
-  <!-- MOBILE NAV -->
   <nav id="mobileMenu" class="mobile-menu flex-col px-6 py-6 gap-5 lg:hidden">
     <a href="#home" class="font-medium text-slate-700">Главная</a>
     <a href="#services" class="font-medium text-slate-700">Услуги</a>
@@ -450,7 +445,6 @@
 
       </div>
 
-      <!-- RIGHT DECORATIVE VISUAL -->
       <div class="lg:col-span-4 hidden lg:block" data-aos="fade-left" data-aos-delay="300">
 
         <div class="relative floating">
@@ -554,7 +548,6 @@
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      <!-- CARD 1 -->
       <div data-aos="fade-up" class="service-card p-8 lg:p-9">
 
         <div class="service-icon w-14 h-14 bg-indigo/10 rounded-2xl flex items-center justify-center text-indigo mb-9">
@@ -579,7 +572,6 @@
         </div>
       </div>
 
-      <!-- CARD 2 -->
       <div data-aos="fade-up" data-aos-delay="100" class="service-card p-8 lg:p-9">
 
         <div class="service-icon w-14 h-14 bg-emerald/10 rounded-2xl flex items-center justify-center text-emerald mb-9">
@@ -604,7 +596,6 @@
         </div>
       </div>
 
-      <!-- CARD 3 -->
       <div data-aos="fade-up" data-aos-delay="200" class="service-card p-8 lg:p-9">
 
         <div class="service-icon w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center text-violet-600 mb-9">
@@ -654,98 +645,105 @@
     <div class="grid lg:grid-cols-2 gap-8">
 
       <!-- PROJECT 1 -->
-      <article data-aos="fade-up" class="project-card">
 
-        <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
+      <a href="/beauty/" class="block group no-underline">
 
-          <div class="project-visual h-full flex items-center justify-center">
+        <article data-aos="fade-up" class="project-card cursor-pointer">
 
-            <div class="bg-[#FBF7F2] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-[#413A37]">
+          <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
-              <div class="flex justify-between items-center text-xs mb-8">
-                <span class="font-bold tracking-widest">ELENA STUDIO</span>
-                <span>MENU ☰</span>
-              </div>
+            <div class="project-visual h-full flex items-center justify-center">
 
-              <div class="grid grid-cols-2 gap-3 h-[78%]">
+              <div class="bg-[#FBF7F2] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-[#413A37]">
 
-                <div class="flex flex-col justify-center">
-                  <p class="text-[9px] tracking-[.2em] mb-3">BEAUTY & CARE</p>
-                  <h3 class="display-font text-3xl md:text-4xl leading-tight">
-                    Красота<br>в деталях.
-                  </h3>
-                  <p class="text-[9px] mt-3 text-gray-500">Индивидуальный подход к каждому</p>
-                  <div class="mt-5 bg-[#413A37] text-white rounded-full px-4 py-2 text-[9px] w-fit">
-                    ЗАПИСАТЬСЯ
+                <div class="flex justify-between items-center text-xs mb-8">
+                  <span class="font-bold tracking-widest">ELENA STUDIO</span>
+                  <span>MENU ☰</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 h-[78%]">
+
+                  <div class="flex flex-col justify-center">
+                    <p class="text-[9px] tracking-[.2em] mb-3">BEAUTY & CARE</p>
+                    <h3 class="display-font text-3xl md:text-4xl leading-tight">
+                      Красота<br>в деталях.
+                    </h3>
+                    <p class="text-[9px] mt-3 text-gray-500">Индивидуальный подход к каждому</p>
+                    <div class="mt-5 bg-[#413A37] text-white rounded-full px-4 py-2 text-[9px] w-fit">
+                      ЗАПИСАТЬСЯ
+                    </div>
                   </div>
-                </div>
 
-                <div class="rounded-xl overflow-hidden relative">
-                  <img
-                    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&auto=format&fit=crop&q=85"
-                    alt="Интерьер салона красоты"
-                    class="w-full h-full object-cover"
-                    loading="lazy">
-                </div>
+                  <div class="rounded-xl overflow-hidden relative">
+                    <img
+                      src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&auto=format&fit=crop&q=85"
+                      alt="Интерьер салона красоты"
+                      class="w-full h-full object-cover"
+                      loading="lazy">
+                  </div>
 
+                </div>
               </div>
+
+            </div>
+
+            <div class="absolute top-5 right-5 bg-white/80 backdrop-blur rounded-full px-4 py-2 text-xs font-semibold">
+              BEAUTY
             </div>
 
           </div>
 
-          <div class="absolute top-5 right-5 bg-white/80 backdrop-blur rounded-full px-4 py-2 text-xs font-semibold">
-            BEAUTY
-          </div>
+          <div class="p-7 md:p-9">
 
-        </div>
-
-        <div class="p-7 md:p-9">
-
-          <div class="flex items-center gap-3 mb-5">
-            <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 01</span>
-            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-            <span class="text-xs text-slate-400">Beauty / Services</span>
-          </div>
-
-          <h3 class="text-2xl md:text-3xl font-bold mb-5">
-            Сайт для бьюти-мастера
-          </h3>
-
-          <p class="text-slate-500 text-sm leading-7 mb-6">
-            Элегантный сайт для специалиста в сфере красоты.
-            Акцент на визуальной подаче услуг, доверии
-            и удобстве взаимодействия с клиентом.
-          </p>
-
-          <div class="grid sm:grid-cols-2 gap-4 mb-8">
-
-            <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
-              <p class="text-sm font-semibold text-ink">
-                Презентация услуг и привлечение записей.
-              </p>
+            <div class="flex items-center gap-3 mb-5">
+              <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 01</span>
+              <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+              <span class="text-xs text-slate-400">Beauty / Services</span>
             </div>
 
-            <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
-              <p class="text-sm font-semibold text-ink">
-                Онлайн-запись и интеграция с соцсетями.
-              </p>
+            <h3 class="text-2xl md:text-3xl font-bold mb-5">
+              Сайт для бьюти-мастера
+            </h3>
+
+            <p class="text-slate-500 text-sm leading-7 mb-6">
+              Элегантный сайт для специалиста в сфере красоты.
+              Акцент на визуальной подаче услуг, доверии
+              и удобстве взаимодействия с клиентом.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-8">
+
+              <div class="bg-slate-50 rounded-xl p-4">
+                <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
+                <p class="text-sm font-semibold text-ink">
+                  Презентация услуг и привлечение записей.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-4">
+                <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
+                <p class="text-sm font-semibold text-ink">
+                  Онлайн-запись и интеграция с соцсетями.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Адаптивный дизайн</span>
+              <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Онлайн-запись</span>
+              <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Соцсети</span>
             </div>
 
           </div>
 
-          <div class="flex flex-wrap gap-2">
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Адаптивный дизайн</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Онлайн-запись</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Соцсети</span>
-          </div>
+        </article>
 
-        </div>
-      </article>
+      </a>
 
 
       <!-- PROJECT 2 -->
+
       <article data-aos="fade-up" data-aos-delay="150" class="project-card">
 
         <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
@@ -968,7 +966,6 @@
           решение, которое будет работать на ваши цели.
         </p>
 
-        <!-- TELEGRAM CTA -->
         <a href="https://t.me/RFmajorka"
            target="_blank"
            rel="noopener noreferrer"
@@ -999,7 +996,6 @@
       </div>
 
 
-      <!-- RIGHT: FORM -->
       <div data-aos="fade-up" data-aos-delay="150">
 
         <div class="bg-white rounded-[28px] p-7 md:p-10 border border-slate-100 shadow-[0_20px_70px_rgba(30,41,59,.05)]">
@@ -1112,7 +1108,6 @@
      JAVASCRIPT
 =========================================== -->
 
-<!-- AOS JS -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
@@ -1190,7 +1185,6 @@
   const form = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
 
-  // Telegram username
   const telegramUsername = 'RFmajorka';
 
   form.addEventListener('submit', function(event) {

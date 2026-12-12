@@ -1,1116 +1,499 @@
-
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="Web Crafts — разработка современных цифровых решений.">
+  <title>Web Crafts — Frontend Developer</title>
 
-<title>Web Crafts — Web Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            ink: '#0D1117',
+            neon: '#00FF7F',
+            electric: '#38BDF8',
+            violet: '#A855F7'
+          }
+        }
+      }
+    };
+  </script>
 
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-<!-- AOS -->
-<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #00ff7f;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --muted: #8b949e;
+    }
 
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        terminal: '#0D1117',
-        neon: '#00FF41',
-        blueglow: '#38BDF8'
-      },
-      fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Fira Code', 'monospace']
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(0, 255, 127, .075), transparent 34rem),
+        radial-gradient(ellipse at 12% 8%, rgba(56, 189, 248, .07), transparent 28rem),
+        #0d1117;
+      color: #f0f6fc;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .2;
+      background-image:
+        linear-gradient(rgba(139, 148, 158, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 148, 158, .12) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    .nav-link {
+      color: #9da7b3;
+      transition: color .25s ease;
+    }
+    .nav-link:hover { color: var(--green); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      color: #aab5c2;
+      font: 500 .75rem 'Fira Code', monospace;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    /* CSS-only laptop */
+    .laptop-wrap {
+      width: min(790px, 88vw);
+      margin-inline: auto;
+      perspective: 1400px;
+      filter: drop-shadow(0 28px 55px rgba(0, 0, 0, .55));
+    }
+    .laptop-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.7;
+      padding: clamp(7px, 1.15vw, 13px);
+      overflow: hidden;
+      border: 1px solid #49515d;
+      border-bottom-color: #202833;
+      border-radius: 19px 19px 8px 8px;
+      background: linear-gradient(145deg, #303945, #10151c 28%, #080b10 72%, #252d37);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.13),
+        0 0 0 1px rgba(0,0,0,.8),
+        0 0 45px rgba(0,255,127,.08);
+    }
+    .laptop-screen::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #080b0f;
+      box-shadow: 0 0 0 1px #505a66;
+      z-index: 3;
+    }
+    .screen-inner {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(115, 130, 148, .22);
+      border-radius: 9px 9px 3px 3px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0,255,127,.07), transparent 60%),
+        #080d13;
+      box-shadow: inset 0 0 35px rgba(0,255,127,.045);
+    }
+    .screen-topbar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(139,148,158,.14);
+      background: rgba(255,255,255,.018);
+      color: #778391;
+      font: 10px 'Fira Code', monospace;
+    }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots span { width: 7px; height: 7px; border-radius: 50%; background: #ff5f57; }
+    .window-dots span:nth-child(2) { background: #febc2e; }
+    .window-dots span:nth-child(3) { background: #28c840; }
+    .terminal {
+      height: calc(100% - 34px);
+      padding: clamp(12px, 2.2vw, 25px) clamp(13px, 3vw, 34px);
+      overflow: hidden;
+      color: #c9d1d9;
+      font: clamp(8px, 1.22vw, 13px)/1.85 'Fira Code', monospace;
+      text-align: left;
+    }
+    .terminal-line { display: block; min-height: 1.85em; white-space: pre; }
+    .terminal-prompt { color: var(--green); }
+    .terminal-comment { color: #718096; }
+    .terminal-output { color: var(--blue); }
+    .terminal-cursor {
+      display: inline-block;
+      width: .62em;
+      height: 1.1em;
+      margin-left: 2px;
+      vertical-align: -.16em;
+      background: var(--green);
+      box-shadow: 0 0 9px rgba(0,255,127,.7);
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink { to { visibility: hidden; } }
+
+    .laptop-base {
+      position: relative;
+      width: 112%;
+      height: clamp(12px, 2vw, 20px);
+      margin-left: -6%;
+      border-radius: 2px 2px 48% 48% / 2px 2px 100% 100%;
+      border: 1px solid #59616c;
+      border-top: 2px solid #707b88;
+      background: linear-gradient(180deg, #8b929a 0%, #424b56 18%, #202832 55%, #10151c 100%);
+      box-shadow: 0 9px 14px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.3);
+    }
+    .laptop-base::before {
+      content: "";
+      position: absolute;
+      left: 42%;
+      top: 1px;
+      width: 16%;
+      height: 4px;
+      border-radius: 0 0 7px 7px;
+      background: linear-gradient(180deg, #151b22, #69727d);
+    }
+    .laptop-base::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: -3px;
+      height: 2px;
+      background: rgba(255,255,255,.12);
+      filter: blur(1px);
+    }
+
+    .glow-button {
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(0,255,127,.65);
+      background: linear-gradient(110deg, rgba(0,255,127,.13), rgba(56,189,248,.09));
+      box-shadow: 0 0 22px rgba(0,255,127,.12), inset 0 0 18px rgba(0,255,127,.045);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .glow-button:hover {
+      transform: translateY(-3px);
+      background: rgba(0,255,127,.16);
+      box-shadow: 0 0 32px rgba(0,255,127,.25), inset 0 0 20px rgba(0,255,127,.08);
+    }
+    .reveal-button {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity .7s ease, transform .7s ease, visibility .7s;
+    }
+    .reveal-button.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #f0f6fc 15%, #9be9a8 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .project-card {
+      border: 1px solid rgba(139,148,158,.17);
+      background: linear-gradient(145deg, rgba(22,27,34,.92), rgba(13,17,23,.9));
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,255,127,.4);
+      box-shadow: 0 16px 45px rgba(0,0,0,.25), 0 0 25px rgba(0,255,127,.05);
+    }
+
+    @media (max-width: 640px) {
+      .laptop-wrap { width: 94vw; }
+      .laptop-screen { border-radius: 12px 12px 5px 5px; }
+      .screen-topbar { height: 25px; padding-inline: 9px; font-size: 8px; }
+      .terminal { height: calc(100% - 25px); padding: 10px 11px; font-size: clamp(7px, 1.65vw, 10px); line-height: 1.75; }
+      .terminal-line { min-height: 1.75em; }
+      .laptop-base { height: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
-  }
-}
-</script>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: #0D1117;
-  color: #E6EDF3;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-}
-
-/* BACKGROUND */
-
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 120px 24px 70px;
-  overflow: hidden;
-
-  background-color: #0D1117;
-
-  background-image:
-    radial-gradient(
-      ellipse at 50% 40%,
-      rgba(0,255,65,.09),
-      transparent 55%
-    ),
-    linear-gradient(
-      rgba(255,255,255,.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255,255,255,.025) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    auto,
-    45px 45px,
-    45px 45px;
-}
-
-/* DECORATIVE GLOW */
-
-.glow {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: rgba(0,255,65,.10);
-  filter: blur(130px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.glow-left {
-  top: 10%;
-  left: -250px;
-}
-
-.glow-right {
-  bottom: 0;
-  right: -200px;
-  background: rgba(56,189,248,.09);
-}
-
-/* HEADER */
-
-.header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  background: rgba(13,17,23,.7);
-  backdrop-filter: blur(16px);
-}
-
-.header-inner {
-  max-width: 1280px;
-  height: 76px;
-  margin: auto;
-  padding: 0 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  color: white;
-  text-decoration: none;
-  font-family: 'Fira Code', monospace;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: #00FF41;
-}
-
-.nav {
-  display: flex;
-  gap: 32px;
-}
-
-.nav a {
-  text-decoration: none;
-  color: #8B949E;
-  font-size: 13px;
-  transition: .3s;
-}
-
-.nav a:hover {
-  color: #00FF41;
-}
-
-/* STATUS */
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 11px;
-  color: #8B949E;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00FF41;
-  box-shadow: 0 0 12px #00FF41;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: .35;
-    box-shadow: 0 0 3px #00FF41;
-  }
-}
-
-/* INTRO */
-
-.intro {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  margin-bottom: 42px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #00FF41;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 22px;
-}
-
-.intro h1 {
-  font-size: clamp(32px, 5vw, 58px);
-  font-weight: 800;
-  letter-spacing: -2.5px;
-  line-height: 1.15;
-  margin: 0 0 18px;
-}
-
-.intro h1 span {
-  color: #00FF41;
-}
-
-.intro p {
-  color: #8B949E;
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 580px;
-  margin: auto;
-}
-
-/* LAPTOP */
-
-.laptop-scene {
-  position: relative;
-  width: 100%;
-  max-width: 850px;
-  z-index: 2;
-  perspective: 1200px;
-  animation: floatLaptop 6s ease-in-out infinite;
-}
-
-@keyframes floatLaptop {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-13px);
-  }
-}
-
-/* SCREEN */
-
-.laptop-screen {
-  position: relative;
-  width: 100%;
-  padding: 13px;
-  background: linear-gradient(145deg,#343B45,#11151C 60%);
-  border: 1px solid #525B66;
-  border-radius: 17px 17px 9px 9px;
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.04),
-    0 0 50px rgba(0,255,65,.07),
-    0 30px 90px rgba(0,0,0,.7);
-}
-
-/* CAMERA */
-
-.camera {
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  background: #10151D;
-  border-radius: 50%;
-  z-index: 3;
-}
-
-/* SCREEN CONTENT */
-
-.screen-content {
-  min-height: 310px;
-  border-radius: 6px;
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(0,255,65,.055),
-      transparent 75%
-    ),
-    #090D12;
-  overflow: hidden;
-  border: 1px solid rgba(0,255,65,.12);
-}
-
-/* TERMINAL TOPBAR */
-
-.terminal-topbar {
-  height: 39px;
-  padding: 0 17px;
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #111820;
-}
-
-.traffic {
-  display: flex;
-  gap: 6px;
-}
-
-.traffic span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.red { background: #FF5F57; }
-.yellow { background: #FEBC2E; }
-.green { background: #28C840; }
-
-.terminal-title {
-  color: #64748B;
-  font-family: 'Fira Code', monospace;
-  font-size: 10px;
-}
-
-/* CODE */
-
-.code-area {
-  padding: 27px 30px;
-  font-family: 'Fira Code', monospace;
-  font-size: 13px;
-  line-height: 2;
-  text-align: left;
-  min-height: 260px;
-  color: #E6EDF3;
-  overflow: hidden;
-}
-
-.code-line {
-  display: block;
-  white-space: pre;
-  min-height: 26px;
-}
-
-.line-number {
-  display: inline-block;
-  width: 30px;
-  color: #475569;
-  user-select: none;
-}
-
-.code-keyword { color: #FF7B72; }
-.code-variable { color: #79C0FF; }
-.code-string { color: #A5D6FF; }
-.code-function { color: #D2A8FF; }
-.code-comment { color: #8B949E; }
-.code-green { color: #7EE787; }
-.code-purple { color: #D2A8FF; }
-.code-orange { color: #FFA657; }
-
-.cursor {
-  display: inline-block;
-  width: 8px;
-  height: 16px;
-  background: #00FF41;
-  vertical-align: middle;
-  margin-left: 3px;
-  animation: blink .8s steps(2) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* KEYBOARD BASE */
-
-.laptop-base {
-  position: relative;
-  width: 112%;
-  height: 24px;
-  margin-left: -6%;
-  margin-top: -1px;
-  background: linear-gradient(180deg,#555D68,#202630 55%,#11161D);
-  clip-path: polygon(5% 0,95% 0,100% 100%,0 100%);
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 22px 40px rgba(0,0,0,.65);
-}
-
-.laptop-base::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 44%;
-  width: 12%;
-  height: 5px;
-  border-radius: 0 0 7px 7px;
-  background: #151B24;
-  border: 1px solid #626B76;
-}
-
-/* ACTION BUTTON */
-
-.action-area {
-  min-height: 95px;
-  margin-top: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 3;
-}
-
-.portfolio-btn {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(20px) scale(.96);
-
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  padding: 17px 30px;
-
-  background: #00FF41;
-  color: #07110A;
-  border: 1px solid #00FF41;
-  border-radius: 9px;
-
-  font-size: 14px;
-  font-weight: 800;
-  text-decoration: none;
-
-  box-shadow: 0 0 20px rgba(0,255,65,.25);
-
-  transition:
-    opacity .8s ease,
-    transform .8s ease,
-    box-shadow .3s ease,
-    visibility .8s;
-}
-
-.portfolio-btn.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-}
-
-.portfolio-btn:hover {
-  background: #39FF68;
-  box-shadow:
-    0 0 20px rgba(0,255,65,.6),
-    0 0 60px rgba(0,255,65,.2);
-  transform: translateY(-4px);
-}
-
-.btn-arrow {
-  font-size: 19px;
-}
-
-/* BOTTOM INFO */
-
-.bottom-info {
-  position: relative;
-  z-index: 2;
-  margin-top: 32px;
-  color: #64748B;
-  font-family: 'Fira Code', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-/* PORTFOLIO */
-
-.portfolio-section {
-  position: relative;
-  padding: 120px 24px;
-  background: #0B1118;
-  border-top: 1px solid #212B36;
-}
-
-.section-inner {
-  max-width: 1150px;
-  margin: auto;
-}
-
-.section-label {
-  color: #00FF41;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: clamp(32px,5vw,52px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  margin-bottom: 20px;
-}
-
-.section-description {
-  color: #8B949E;
-  max-width: 540px;
-  line-height: 1.8;
-  margin-bottom: 45px;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 24px;
-}
-
-.project-card {
-  padding: 35px;
-  border-radius: 15px;
-  background: #111820;
-  border: 1px solid #263341;
-  transition: .4s;
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  border-color: #00FF41;
-  box-shadow: 0 15px 40px rgba(0,255,65,.07);
-}
-
-.project-number {
-  color: #00FF41;
-  font-family: 'Fira Code', monospace;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.project-card h3 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.project-card p {
-  color: #8B949E;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.project-tag {
-  display: inline-block;
-  margin-top: 25px;
-  color: #79C0FF;
-  font-family: 'Fira Code', monospace;
-  font-size: 11px;
-}
-
-/* AOS FALLBACK */
-
-[data-aos] {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-[data-aos].aos-animate {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 768px) {
-  .nav { display: none; }
-
-  .header-inner {
-    padding: 0 20px;
-    height: 68px;
-  }
-
-  .hero {
-    padding: 115px 15px 55px;
-  }
-
-  .intro {
-    margin-bottom: 30px;
-  }
-
-  .intro h1 {
-    font-size: clamp(29px,7vw,43px);
-    letter-spacing: -1.5px;
-  }
-
-  .intro p {
-    font-size: 13px;
-  }
-
-  .laptop-scene {
-    max-width: 620px;
-  }
-
-  .laptop-screen {
-    padding: 8px;
-    border-radius: 11px 11px 5px 5px;
-  }
-
-  .screen-content {
-    min-height: 250px;
-  }
-
-  .code-area {
-    padding: 20px 12px;
-    font-size: 11px;
-    line-height: 1.9;
-    min-height: 210px;
-  }
-
-  .line-number {
-    width: 22px;
-  }
-
-  .laptop-base {
-    height: 17px;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 420px) {
-  .hero {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .intro h1 {
-    font-size: 30px;
-  }
-
-  .screen-content {
-    min-height: 215px;
-  }
-
-  .code-area {
-    font-size: 9px;
-    padding: 17px 7px;
-    line-height: 1.9;
-    min-height: 180px;
-  }
-
-  .line-number {
-    width: 17px;
-  }
-
-  .terminal-topbar {
-    height: 31px;
-  }
-
-  .terminal-title {
-    font-size: 8px;
-  }
-
-  .laptop-screen {
-    padding: 6px;
-  }
-
-  .portfolio-btn {
-    font-size: 12px;
-    padding: 15px 23px;
-  }
-
-  .portfolio-section {
-    padding: 85px 18px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  </style>
 </head>
 
-<body>
-
-<!-- HEADER -->
-
-<header class="header">
-  <div class="header-inner">
-
-    <a href="#home" class="logo">
-      &lt;Web <span>Crafts</span> /&gt;
-    </a>
-
-    <nav class="nav">
-      <a href="#home">Главная</a>
-      <a href="#portfolio">Портфолио</a>
-      <a href="#services">Услуги</a>
-      <a href="#contacts">Контакты</a>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#0D1117]/75 backdrop-blur-xl">
+    <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Основная навигация">
+      <a href="#home" class="font-mono text-lg font-medium tracking-tight text-white sm:text-xl">
+        <span class="text-[#00FF7F]">&lt;</span>Web Crafts<span class="text-[#00FF7F]"> /&gt;</span>
+      </a>
+      <div class="flex items-center gap-5 text-xs sm:gap-9 sm:text-sm">
+        <a class="nav-link hidden sm:inline" href="#home">Главная</a>
+        <a class="nav-link" href="#portfolio">Работы</a>
+        <a class="nav-link" href="#about">Обо мне</a>
+        <a href="mailto:hello@webcrafts.dev" class="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#00FF7F]/60 hover:text-[#00FF7F] sm:px-5 sm:text-sm">Связаться</a>
+      </div>
     </nav>
+  </header>
 
-    <div class="status">
-      <span class="status-dot"></span>
-      Available for projects
-    </div>
-
-  </div>
-</header>
-
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-
-  <div class="glow glow-left"></div>
-  <div class="glow glow-right"></div>
-
-  <!-- INTRO -->
-
-  <div class="intro" data-aos="fade-up">
-
-    <div class="eyebrow">
-      <span class="status-dot"></span>
-      DIGITAL CRAFTSMANSHIP
-    </div>
-
-    <h1>
-      Превращаю идеи<br>
-      в <span>цифровые решения.</span>
-    </h1>
-
-    <p>
-      Разрабатываю современные сайты, которые помогают
-      бизнесу привлекать клиентов, автоматизировать процессы
-      и расти в цифровом пространстве.
-    </p>
-
-  </div>
-
-
-  <!-- LAPTOP -->
-
-  <div class="laptop-scene" data-aos="fade-up">
-
-    <div class="laptop-screen">
-
-      <div class="camera"></div>
-
-      <div class="screen-content">
-
-        <!-- TERMINAL HEADER -->
-
-        <div class="terminal-topbar">
-
-          <div class="traffic">
-            <span class="red"></span>
-            <span class="yellow"></span>
-            <span class="green"></span>
-          </div>
-
-          <div class="terminal-title">
-            webcrafts / developer.js
-          </div>
-
-          <div style="width:35px"></div>
-
-        </div>
-
-        <!-- CODE OUTPUT -->
-
-        <div class="code-area" id="codeArea">
-
-          <span class="code-line" id="codeLine">
-            <span class="line-number">01</span><span id="typedText"></span><span class="cursor" id="cursor"></span>
-          </span>
-
-        </div>
-
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative flex min-h-screen flex-col items-center justify-center px-4 pb-16 pt-28 text-center sm:px-6 sm:pt-32">
+      <div class="mb-5" data-aos="fade-down" data-aos-duration="900">
+        <span class="eyebrow">Digital experiences · crafted with code</span>
       </div>
 
-    </div>
+      <h1 class="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-[-.045em] sm:text-6xl lg:text-7xl" data-aos="fade-up" data-aos-delay="100">
+        Код превращает<br class="sm:hidden"> идеи в <span class="gradient-text">реальность.</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-sm leading-7 text-[#8B949E] sm:text-base" data-aos="fade-up" data-aos-delay="200">
+        Проектирую и разрабатываю современные сайты — быстрые, выразительные и продуманные до мелочей.
+      </p>
 
-    <!-- LAPTOP BASE -->
-
-    <div class="laptop-base"></div>
-
-  </div>
-
-
-  <!-- BUTTON -->
-
-  <div class="action-area">
-
-    <a href="#portfolio"
-       class="portfolio-btn"
-       id="portfolioButton">
-
-      <span>Смотреть портфолио</span>
-      <span class="btn-arrow">↗</span>
-
-    </a>
-
-  </div>
-
-
-  <div class="bottom-info">
-    <span>INITIALIZING DIGITAL EXPERIENCE...</span>
-  </div>
-
-</section>
-
-
-<!-- PORTFOLIO -->
-
-<section class="portfolio-section" id="portfolio">
-
-  <div class="section-inner">
-
-    <div class="section-label" data-aos>
-      // SELECTED PROJECTS
-    </div>
-
-    <h2 class="section-title" data-aos>
-      Мои работы<span style="color:#00FF41">.</span>
-    </h2>
-
-    <p class="section-description" data-aos>
-      Каждый проект — это сочетание продуманного дизайна,
-      технологий и бизнес-задач. Создаю сайты, которые
-      не просто выглядят современно, а помогают получать заявки.
-    </p>
-
-    <div class="project-grid">
-
-      <article class="project-card" data-aos>
-        <div class="project-number">PROJECT_001</div>
-        <h3>Beauty Website</h3>
-        <p>
-          Современный сайт для бьюти-мастера.
-          Онлайн-запись, презентация услуг и интеграция
-          с социальными сетями.
-        </p>
-        <div class="project-tag">
-          HTML / CSS / JAVASCRIPT
+      <div class="mt-10 w-full" data-aos="zoom-in" data-aos-delay="300">
+        <div class="laptop-wrap">
+          <div class="laptop-screen">
+            <div class="screen-inner">
+              <div class="screen-topbar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <span>web-crafts — terminal</span>
+                <span class="text-[#00FF7F]">● online</span>
+              </div>
+              <div class="terminal" aria-label="Анимированная печать кода">
+                <div class="mb-2 text-left text-[#718096]">~/projects/web-crafts <span class="text-[#00FF7F]">✦</span> main</div>
+                <div id="code-output" class="text-left" aria-live="off"></div>
+                <span id="typing-cursor" class="terminal-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
         </div>
-      </article>
+      </div>
 
-      <article class="project-card" data-aos>
-        <div class="project-number">PROJECT_002</div>
-        <h3>Auto Service</h3>
-        <p>
-          Сайт для автосервиса с удобной формой заявок,
-          описанием услуг и отправкой обращений
-          в Telegram.
-        </p>
-        <div class="project-tag">
-          WEB DEVELOPMENT / AUTOMATION
+      <div id="portfolio-cta" class="reveal-button mt-9">
+        <a href="#portfolio" id="portfolio-button" class="glow-button inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold text-[#D8FCE8]">
+          Смотреть портфолио
+          <span aria-hidden="true" class="text-lg text-[#00FF7F]">↘</span>
+        </a>
+      </div>
+
+      <div class="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[10px] uppercase tracking-[.22em] text-[#65717e] sm:flex">
+        <span class="h-7 w-px bg-gradient-to-b from-transparent to-[#00FF7F]/70"></span>
+        Scroll to explore
+      </div>
+    </section>
+
+    <!-- Portfolio placeholder -->
+    <section id="portfolio" class="scroll-mt-24 border-t border-white/[0.06] px-5 py-24 sm:px-8 sm:py-32">
+      <div class="mx-auto max-w-6xl">
+        <div data-aos="fade-up">
+          <span class="eyebrow">Selected projects</span>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Избранные <span class="gradient-text">работы</span></h2>
+          <p class="mt-4 max-w-xl text-sm leading-7 text-[#8B949E] sm:text-base">Несколько концептов, в которых дизайн, технологии и внимание к деталям работают вместе.</p>
         </div>
-      </article>
 
-    </div>
-
-  </div>
-
-</section>
-
-
-<section class="portfolio-section" id="services">
-  <div class="section-inner" data-aos>
-    <div class="section-label">// WHAT I DO</div>
-    <h2 class="section-title">Мои услуги.</h2>
-    <p class="section-description">
-      Создание сайтов, автоматизация заявок,
-      подключение домена и настройка хостинга.
-    </p>
-  </div>
-</section>
-
-
-<section class="portfolio-section" id="contacts">
-  <div class="section-inner" data-aos>
-    <div class="section-label">// GET IN TOUCH</div>
-    <h2 class="section-title">Создадим что-то интересное?</h2>
-    <p class="section-description">
-      Расскажите о своей задаче — обсудим проект
-      и найдём оптимальное решение.
-    </p>
-  </div>
-</section>
-
-
-<!-- SCRIPTS -->
-
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
-<script>
-
-// ==============================
-// CODE TYPEWRITER
-// ==============================
-
-const codeLines = [
-  '<span class="code-comment">// Welcome to Web Crafts</span>',
-
-  '<span class="code-keyword">const</span> <span class="code-variable">developer</span> = <span class="code-string">"Web Crafts"</span>;',
-
-  '<span class="code-keyword">const</span> <span class="code-variable">mission</span> = <span class="code-string">"Create digital experiences"</span>;',
-
-  '',
-
-  '<span class="code-keyword">function</span> <span class="code-function">createWebsite</span>() {',
-
-  '  <span class="code-keyword">const</span> <span class="code-variable">design</span> = <span class="code-string">"Modern &amp; Responsive"</span>;',
-
-  '  <span class="code-keyword">const</span> <span class="code-variable">quality</span> = <span class="code-string">"Premium"</span>;',
-
-  '  <span class="code-keyword">return</span> <span class="code-green">buildExperience</span>({',
-
-  '    <span class="code-variable">design</span>,',
-
-  '    <span class="code-variable">quality</span>,',
-
-  '    <span class="code-variable">business</span>: <span class="code-string">"Growth"</span>',
-
-  '  });',
-
-  '}',
-
-  '',
-
-  '<span class="code-comment">// Turning ideas into reality...</span>',
-
-  '<span class="code-keyword">createWebsite</span>();',
-
-  '<span class="code-green">// SUCCESS: Website initialized ✓</span>'
-];
-
-const codeArea = document.getElementById('codeArea');
-const portfolioButton = document.getElementById('portfolioButton');
-const cursor = document.getElementById('cursor');
-
-let lineIndex = 0;
-let charIndex = 0;
-let currentLine = null;
-
-const typingSpeed = 24;
-const linePause = 180;
-
-function createLine(index) {
-
-  const line = document.createElement('span');
-
-  line.className = 'code-line';
-
-  const number = document.createElement('span');
-
-  number.className = 'line-number';
-  number.textContent = String(index + 1).padStart(2, '0');
-
-  line.appendChild(number);
-
-  const content = document.createElement('span');
-
-  content.className = 'line-content';
-
-  line.appendChild(content);
-
-  codeArea.appendChild(line);
-
-  return content;
-}
-
-function typeCode() {
-
-  if (lineIndex >= codeLines.length) {
-
-    cursor.style.display = 'none';
-
-    setTimeout(() => {
-      portfolioButton.classList.add('visible');
-    }, 500);
-
-    return;
-  }
-
-  const line = codeLines[lineIndex];
-
-  if (!currentLine) {
-    currentLine = createLine(lineIndex);
-    charIndex = 0;
-  }
-
-  // Empty line
-
-  if (line.length === 0) {
-
-    lineIndex++;
-    currentLine = null;
-
-    setTimeout(typeCode, linePause);
-    return;
-  }
-
-  charIndex++;
-
-  // Parse HTML safely by progressively revealing the original markup.
-  // This preserves syntax highlighting.
-
-  currentLine.innerHTML = line.slice(0, charIndex);
-
-  // Move cursor into current line
-
-  currentLine.appendChild(cursor);
-
-  if (charIndex < line.length) {
-
-    setTimeout(typeCode, typingSpeed);
-
-  } else {
-
-    lineIndex++;
-    currentLine = null;
-
-    setTimeout(typeCode, linePause);
-  }
-}
-
-
-// Start typing after page load
-
-window.addEventListener('load', () => {
-
-  setTimeout(() => {
-    typeCode();
-  }, 900);
-
-});
-
-
-// ==============================
-// SMOOTH SCROLL
-// ==============================
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-  link.addEventListener('click', function(event) {
-
-    const target = document.querySelector(this.getAttribute('href'));
-
-    if (!target) return;
-
-    event.preventDefault();
-
-    target.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+        <div class="mt-12 grid gap-5 md:grid-cols-2" data-aos="fade-up" data-aos-delay="100">
+          <article class="project-card overflow-hidden rounded-2xl p-5 sm:p-7">
+            <div class="mb-7 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_50%_35%,rgba(0,255,127,.16),transparent_55%),#0a1016]">
+              <div class="w-[72%] rounded-lg border border-[#00FF7F]/30 bg-[#0d1718]/90 p-4 shadow-[0_0_45px_rgba(0,255,127,.09)]">
+                <div class="mb-4 flex gap-1.5"><i class="h-1.5 w-1.5 rounded-full bg-[#00FF7F]"></i><i class="h-1.5 w-1.5 rounded-full bg-white/20"></i><i class="h-1.5 w-1.5 rounded-full bg-white/20"></i></div>
+                <div class="h-2 w-2/3 rounded bg-[#00FF7F]/70"></div><div class="mt-3 h-1.5 w-full rounded bg-white/10"></div><div class="mt-2 h-1.5 w-4/5 rounded bg-white/10"></div><div class="mt-5 h-7 w-24 rounded bg-[#00FF7F]/20"></div>
+              </div>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <div><h3 class="text-lg font-semibold">Digital product</h3><p class="mt-2 text-sm text-[#8B949E]">Интерфейс цифрового продукта</p></div>
+              <span class="font-mono text-xs text-[#00FF7F]">01 / UI</span>
+            </div>
+          </article>
+
+          <article class="project-card overflow-hidden rounded-2xl p-5 sm:p-7">
+            <div class="mb-7 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_50%_35%,rgba(168,85,247,.18),transparent_55%),#0b0d17]">
+              <div class="w-[72%] rounded-lg border border-[#A855F7]/30 bg-[#141225]/90 p-4 shadow-[0_0_45px_rgba(168,85,247,.1)]">
+                <div class="mb-4 h-2 w-1/3 rounded bg-[#A855F7]/70"></div><div class="grid grid-cols-3 gap-2"><div class="h-16 rounded bg-white/[0.06]"></div><div class="h-16 rounded bg-[#A855F7]/15"></div><div class="h-16 rounded bg-white/[0.06]"></div></div><div class="mt-3 h-1.5 w-3/4 rounded bg-white/10"></div>
+              </div>
+            </div>
+            <div class="flex items-start justify-between gap-4">
+              <div><h3 class="text-lg font-semibold">Creative studio</h3><p class="mt-2 text-sm text-[#8B949E]">Сайт для креативной команды</p></div>
+              <span class="font-mono text-xs text-[#A855F7]">02 / WEB</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="scroll-mt-24 border-t border-white/[0.06] px-5 py-24 sm:px-8 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.2fr] md:items-center" data-aos="fade-up">
+        <div><span class="eyebrow">A little about me</span><h2 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Создаю не просто сайты.<br><span class="gradient-text">Создаю впечатление.</span></h2></div>
+        <p class="max-w-2xl text-sm leading-8 text-[#9DA7B3] sm:text-base">Я соединяю чистый код, продуманный пользовательский опыт и выразительную визуальную подачу. Каждый проект начинается с идеи и заканчивается цельным цифровым продуктом, которым приятно пользоваться.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[0.06] px-5 py-8 text-center font-mono text-xs text-[#65717e]">
+    <span class="text-[#00FF7F]">&lt;</span>Web Crafts<span class="text-[#00FF7F]"> /&gt;</span>
+    <span class="mx-2">·</span>
+    Crafted with intention © <span id="year"></span>
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // AOS: scroll reveal
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 70
     });
 
-  });
+    // Typewriter effect
+    const codeLines = [
+      { text: 'const developer = "Web Crafts";', className: 'terminal-line' },
+      { text: 'const skills = ["Design", "Code", "Motion"];', className: 'terminal-line' },
+      { text: '', className: 'terminal-line' },
+      { text: '// Turning ideas into digital experiences', className: 'terminal-line terminal-comment' },
+      { text: 'function createSite() {', className: 'terminal-line' },
+      { text: '  const vision = imagine();', className: 'terminal-line' },
+      { text: '  const design = craft(vision);', className: 'terminal-line' },
+      { text: '  const experience = build(design);', className: 'terminal-line' },
+      { text: '', className: 'terminal-line' },
+      { text: '  return experience.launch();', className: 'terminal-line terminal-output' },
+      { text: '}', className: 'terminal-line' },
+      { text: '', className: 'terminal-line' },
+      { text: 'createSite();  // Ready to launch ✓', className: 'terminal-line terminal-prompt' }
+    ];
 
-});
+    const output = document.getElementById('code-output');
+    const cursor = document.getElementById('typing-cursor');
+    const cta = document.getElementById('portfolio-cta');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fullCode = codeLines.map(line => line.text).join('\n');
 
+    function showAllCode() {
+      output.replaceChildren();
+      codeLines.forEach(line => {
+        const row = document.createElement('span');
+        row.className = line.className;
+        row.textContent = line.text || '\u00a0';
+        output.appendChild(row);
+      });
+      cursor.style.display = 'none';
+      cta.classList.add('is-visible');
+    }
 
-// ==============================
-// AOS
-// ==============================
-
-if (window.AOS) {
-
-  AOS.init({
-    duration: 900,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 70
-  });
-
-} else {
-
-  // Fallback when external CDN is unavailable
-
-  const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-
-        entry.target.classList.add('aos-animate');
-        observer.unobserve(entry.target);
-
+    function typeCode() {
+      if (reducedMotion) {
+        showAllCode();
+        return;
       }
 
+      let lineIndex = 0;
+      let charIndex = 0;
+      let currentLine = null;
+
+      function typeNext() {
+        if (lineIndex >= codeLines.length) {
+          cursor.style.display = 'none';
+          cta.classList.add('is-visible');
+          return;
+        }
+
+        const line = codeLines[lineIndex];
+
+        if (!currentLine) {
+          currentLine = document.createElement('span');
+          currentLine.className = line.className;
+          output.appendChild(currentLine);
+        }
+
+        if (charIndex < line.text.length) {
+          currentLine.textContent += line.text.charAt(charIndex);
+          charIndex++;
+          const delay = line.text.charAt(charIndex - 1) === ' ' ? 24 : 34 + Math.random() * 28;
+          window.setTimeout(typeNext, delay);
+        } else {
+          if (line.text.length === 0) currentLine.textContent = '\u00a0';
+          lineIndex++;
+          charIndex = 0;
+          currentLine = null;
+          window.setTimeout(typeNext, 160);
+        }
+      }
+
+      typeNext();
+    }
+
+    // Start after the hero settles into view.
+    window.addEventListener('load', () => {
+      window.setTimeout(typeCode, 650);
     });
 
-  }, { threshold: 0.1 });
+    // Native smooth-scroll fallback for browsers where CSS scroll-behavior is unavailable.
+    document.getElementById('portfolio-button').addEventListener('click', (event) => {
+      event.preventDefault();
+      document.getElementById('portfolio').scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
 
-  document.querySelectorAll('[data-aos]').forEach(element => {
-    observer.observe(element);
-  });
-
-}
-
-</script>
-
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

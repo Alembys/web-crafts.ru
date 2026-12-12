@@ -172,19 +172,20 @@ header {
   position: relative;
   display: flex;
   align-items: center;
+
   background:
     linear-gradient(
       90deg,
-      rgba(11,13,16,.97) 0%,
-      rgba(11,13,16,.82) 42%,
-      rgba(11,13,16,.25) 100%
+      rgba(11,13,16,.96) 0%,
+      rgba(11,13,16,.78) 45%,
+      rgba(11,13,16,.35) 100%
     ),
     linear-gradient(
       0deg,
       #0B0D10 0%,
       transparent 30%
     ),
-    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2200&q=90')
+    url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2000&auto=format&fit=crop')
     center/cover no-repeat;
 }
 
@@ -195,13 +196,13 @@ header {
   padding-bottom: 100px;
 }
 
+/* Размер заголовка задаётся Tailwind-классами в HTML */
+
 .hero-title {
   font-family: 'Teko', sans-serif;
   font-weight: 700;
-  font-size: clamp(75px, 11vw, 155px);
-  line-height: .78;
   text-transform: uppercase;
-  letter-spacing: -2px;
+  letter-spacing: 0;
 }
 
 .hero-title .accent {
@@ -356,11 +357,17 @@ header {
   max-width: 340px;
 }
 
+/* ОБНОВЛЕНО: строгий шрифт и аккуратное выравнивание цен */
+
 .service-price {
-  font-family: 'Teko', sans-serif;
-  font-size: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
   white-space: nowrap;
   color: #F97316;
+  text-align: right;
+  justify-self: end;
 }
 
 /* =================================
@@ -615,13 +622,17 @@ footer {
 @media(max-width: 600px) {
 
   .hero-title {
-    font-size: clamp(66px, 16vw, 95px);
+    letter-spacing: 0;
   }
 
   .hero {
     background:
-      linear-gradient(rgba(11,13,16,.8),rgba(11,13,16,.88)),
-      url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85') center/cover;
+      linear-gradient(
+        rgba(11,13,16,.84),
+        rgba(11,13,16,.90)
+      ),
+      url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2000&auto=format&fit=crop')
+      center/cover no-repeat;
   }
 
   .services-header {
@@ -635,7 +646,9 @@ footer {
 
   .service-price {
     grid-column: 2;
-    font-size: 25px;
+    font-size: 12px;
+    text-align: left;
+    justify-self: start;
   }
 
   .why-grid {
@@ -709,7 +722,9 @@ footer {
       AUTO PROTECTION / EST. 2026
     </div>
 
-    <h1 class="hero-title mb-9" data-aos="fade-up">
+    <!-- ИЗМЕНЕНО: text-5xl md:text-7xl + leading-tight -->
+
+    <h1 class="hero-title text-5xl md:text-7xl leading-tight mb-9" data-aos="fade-up">
       ЗАЩИТА<br>
       <span class="accent">МЕТАЛЛА.</span><br>
       СИЛА<br>
@@ -809,10 +824,13 @@ footer {
 
       <div data-aos="fade-left">
 
+        <!-- ИЗМЕНЕНО: фотография днища / подвески -->
+
         <img
           class="about-photo"
-          src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1100&q=85"
-          alt="Автомобиль в мастерской"
+          src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=1000&auto=format&fit=crop"
+          alt="Днище автомобиля и элементы автомобильной подвески"
+          loading="lazy"
         >
 
         <div class="flex justify-between border-b border-white/30 py-4">
@@ -1106,6 +1124,7 @@ footer {
           src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85"
           alt="Профессиональная автомобильная мастерская"
           class="w-full h-[450px] object-cover grayscale"
+          loading="lazy"
         >
 
         <div class="flex justify-between py-5 border-b border-white/20">
@@ -1325,7 +1344,7 @@ footer {
       INDUSTRIAL AUTOMOTIVE PROTECTION © 2026
     </div>
 
-    <a href="#top" class="text-orange text-xs tracking-widest">
+    <a href="#about" class="text-orange text-xs tracking-widest">
       НАВЕРХ ↑
     </a>
 
@@ -1343,7 +1362,9 @@ footer {
 </div>
 
 
-<!-- AOS -->
+<!-- =================================
+     AOS + JAVASCRIPT
+================================= -->
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 

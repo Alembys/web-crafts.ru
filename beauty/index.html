@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ee" />
+  <meta name="description" content="Елена — частный парикмахер-стилист. Стрижки, окрашивание и уход с вниманием к вашему стилю и здоровью волос." />
+  <title>Елена — парикмахер-стилист</title>
+
+  <!-- Шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS через CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F3EE',
+            paper: '#FFFCF8',
+            sand: '#E9DED2',
+            blush: '#D9B3AA',
+            blushLight: '#F0E1DC',
+            forest: '#29483F',
+            forestDark: '#1E3932',
+            ink: '#292C29',
+            muted: '#777A73',
+            gold: '#B99A68'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          },
+          boxShadow: {
+            soft: '0 18px 55px rgba(41, 72, 63, 0.09)',
+            card: '0 10px 35px rgba(41, 72, 63, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: 'Inter', sans-serif; background: #F7F3EE; color: #292C29; }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+    ::selection { background: #D9B3AA; color: #1E3932; }
+
+    .eyebrow { letter-spacing: .22em; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .22s; }
+    .reveal-delay-3 { transition-delay: .32s; }
+
+    .hero-image { animation: image-settle 1.1s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes image-settle { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .float-note { animation: float 5s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .service-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(41,72,63,.10); border-color: #D9B3AA; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -7px; height: 1px; width: 100%; background: #B99A68; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .ornament { position: absolute; border: 1px solid rgba(185,154,104,.35); border-radius: 9999px; pointer-events: none; }
+    .form-field { width: 100%; background: #FFFCF8; border: 1px solid #E8DED4; border-radius: 3px; padding: 14px 15px; color: #292C29; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .form-field:focus { border-color: #B99A68; box-shadow: 0 0 0 3px rgba(185,154,104,.12); }
+    .form-field::placeholder { color: #A2A29B; }
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-forest/10 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+      <a href="#home" class="group flex items-center gap-3" aria-label="Елена — на главную">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 font-display text-xl italic text-forest">Е</span>
+        <span class="leading-tight">
+          <span class="block font-display text-xl tracking-wide text-forest">Елена</span>
+          <span class="mt-0.5 block text-[9px] uppercase tracking-[.24em] text-muted">hair stylist</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/75 lg:flex" aria-label="Основная навигация">
+        <a class="nav-link hover:text-forest" href="#about">Обо мне</a>
+        <a class="nav-link hover:text-forest" href="#services">Услуги</a>
+        <a class="nav-link hover:text-forest" href="#reviews">Отзывы</a>
+        <a class="nav-link hover:text-forest" href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="hidden sm:block">
+        <a href="#contacts" class="inline-flex items-center gap-3 bg-forest px-5 py-3 text-[10px] font-semibold uppercase tracking-[.17em] text-white transition hover:bg-forestDark">
+          Записаться <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <button id="menuToggle" class="flex h-10 w-10 items-center justify-center border border-forest/20 text-forest lg:hidden" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu border-t border-forest/10 bg-cream px-5 py-5 lg:hidden">
+      <nav class="flex flex-col gap-5 text-xs font-semibold uppercase tracking-[.17em] text-forest" aria-label="Мобильная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты и запись</a>
+        <a href="#contacts" class="mt-1 inline-flex w-fit bg-forest px-5 py-3 text-white">Записаться <span class="ml-3">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="ornament -right-28 top-16 h-80 w-80"></div>
+      <div class="ornament -right-16 top-28 h-56 w-56"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 md:px-8 md:pb-28 md:pt-20 lg:grid-cols-[.92fr_1.08fr] lg:gap-16">
+        <div class="relative z-10 order-2 lg:order-1">
+          <p class="eyebrow mb-6 text-[10px] font-semibold uppercase text-gold reveal">Красота в деталях · забота в каждом прикосновении</p>
+          <h1 class="max-w-2xl text-5xl leading-[1.08] text-forest reveal reveal-delay-1 sm:text-6xl lg:text-[4.5rem]">
+            Волосы, в которых <span class="italic text-blush">чувствуете</span> себя собой.
+          </h1>
+          <p class="mt-7 max-w-md text-sm leading-7 text-muted reveal reveal-delay-2">
+            Стрижки, окрашивание и бережный уход с вниманием к вашему характеру, привычкам и естественной красоте.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-5 reveal reveal-delay-3">
+            <a href="#contacts" class="inline-flex items-center gap-5 bg-forest px-7 py-4 text-[10px] font-semibold uppercase tracking-[.18em] text-white transition hover:bg-forestDark">
+              Выбрать время <span class="text-base">↗</span>
+            </a>
+            <a href="#services" class="group inline-flex items-center gap-3 text-xs font-medium text-forest">
+              Посмотреть услуги <span class="transition group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+          <div class="mt-14 flex items-center gap-4 border-t border-forest/15 pt-6 reveal reveal-delay-3">
+            <div class="flex -space-x-2">
+              <span class="h-8 w-8 rounded-full border-2 border-cream bg-blushLight"></span>
+              <span class="h-8 w-8 rounded-full border-2 border-cream bg-sand"></span>
+              <span class="h-8 w-8 rounded-full border-2 border-cream bg-forest/20"></span>
+            </div>
+            <p class="text-[11px] leading-5 text-muted"><span class="font-semibold text-forest">Ваш комфорт — в центре внимания</span><br />Спокойная атмосфера и личный подход</p>
+          </div>
+        </div>
+
+        <div class="hero-image order-1 relative mx-auto w-full max-w-[610px] lg:order-2">
+          <div class="absolute -left-4 -top-4 z-0 h-full w-full border border-gold/50 sm:-left-6 sm:-top-6"></div>
+          <div class="relative z-10 h-[430px] overflow-hidden bg-sand sm:h-[560px]">
+            <img
+              src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1200&q=85"
+              alt="Женщина с красивыми ухоженными волосами"
+              class="h-full w-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/20 via-transparent to-transparent"></div>
+          </div>
+          <div class="float-note absolute -bottom-7 left-4 z-20 max-w-[230px] bg-paper p-5 shadow-soft sm:-left-10 sm:p-6">
+            <span class="mb-2 block font-display text-3xl italic text-blush">your moment</span>
+            <p class="text-[10px] uppercase leading-5 tracking-[.16em] text-forest">Время для себя,<br />которое вы заслужили</p>
+          </div>
+          <div class="absolute -right-3 top-10 z-20 hidden h-20 w-20 items-center justify-center rounded-full border border-gold/70 bg-cream/90 text-center sm:flex">
+            <span class="font-display text-sm italic leading-4 text-forest">уход<br />с любовью</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative bg-paper py-24 md:py-32">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2 lg:gap-24">
+        <div class="reveal relative mx-auto w-full max-w-[480px]">
+          <div class="absolute -bottom-5 -left-5 h-2/3 w-2/3 bg-blushLight"></div>
+          <img
+            src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=85"
+            alt="Портрет мастера в уютной студии"
+            class="relative z-10 h-[430px] w-full object-cover object-center sm:h-[520px]"
+            loading="lazy"
+          />
+          <span class="absolute -right-5 top-8 z-20 hidden bg-cream px-5 py-4 font-display text-lg italic text-forest shadow-card sm:block">с заботой о вас</span>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="eyebrow mb-5 text-[10px] font-semibold uppercase text-gold">Знакомство</p>
+          <h2 class="text-4xl leading-tight text-forest sm:text-5xl">Давайте знакомиться —<br /><span class="italic text-blush">я Елена.</span></h2>
+          <div class="mt-7 space-y-5 text-sm leading-7 text-muted">
+            <p>Я парикмахер-стилист и верю, что красивая причёска начинается не с ножниц или оттенка, а с разговора. Мне важно понять, какой вы хотите видеть себя и что будет удобно именно в вашем ритме жизни.</p>
+            <p>На встрече мы обсудим пожелания, особенности волос и домашний уход. Я бережно подбираю форму и цвет, чтобы результат гармонично дополнял ваш образ и радовал не только в день визита.</p>
+          </div>
+          <div class="mt-9 grid grid-cols-2 gap-6 border-t border-forest/15 pt-7">
+            <div>
+              <span class="mb-2 block font-display text-2xl italic text-forest">Индивидуально</span>
+              <p class="text-[10px] uppercase leading-5 tracking-[.13em] text-muted">Подбор образа под вас</p>
+            </div>
+            <div>
+              <span class="mb-2 block font-display text-2xl italic text-forest">Бережно</span>
+              <p class="text-[10px] uppercase leading-5 tracking-[.13em] text-muted">Внимание к качеству волос</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-14 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+          <div class="reveal">
+            <p class="eyebrow mb-5 text-[10px] font-semibold uppercase text-gold">Меню красоты</p>
+            <h2 class="text-4xl leading-tight text-forest sm:text-5xl">Услуги <span class="italic text-blush">и цены</span></h2>
+          </div>
+          <p class="max-w-sm text-sm leading-7 text-muted reveal reveal-delay-1">Каждая услуга начинается с консультации. Точную стоимость согласуем до начала работы — с учётом длины и густоты волос.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="service-card reveal border border-forest/10 bg-paper p-7 sm:p-8">
+            <div class="mb-8 flex items-center justify-between"><span class="font-display text-3xl italic text-blush">01</span><span class="text-2xl text-gold">✳</span></div>
+            <h3 class="text-2xl text-forest">Стрижка</h3>
+            <p class="mt-3 min-h-[52px] text-xs leading-6 text-muted">Форма, которая подчёркивает черты лица и легко укладывается дома.</p>
+            <div class="mt-7 flex items-end justify-between border-t border-forest/10 pt-5"><span class="text-[9px] uppercase tracking-[.16em] text-muted">от</span><span class="font-display text-2xl text-forest">2 500 ₽</span></div>
+          </article>
+          <article class="service-card reveal reveal-delay-1 border border-forest/10 bg-paper p-7 sm:p-8">
+            <div class="mb-8 flex items-center justify-between"><span class="font-display text-3xl italic text-blush">02</span><span class="text-2xl text-gold">✳</span></div>
+            <h3 class="text-2xl text-forest">Окрашивание</h3>
+            <p class="mt-3 min-h-[52px] text-xs leading-6 text-muted">Естественные оттенки, обновление цвета и мягкие цветовые переходы.</p>
+            <div class="mt-7 flex items-end justify-between border-t border-forest/10 pt-5"><span class="text-[9px] uppercase tracking-[.16em] text-muted">от</span><span class="font-display text-2xl text-forest">5 500 ₽</span></div>
+          </article>
+          <article class="service-card reveal reveal-delay-2 border border-forest/10 bg-paper p-7 sm:p-8">
+            <div class="mb-8 flex items-center justify-between"><span class="font-display text-3xl italic text-blush">03</span><span class="text-2xl text-gold">✳</span></div>
+            <h3 class="text-2xl text-forest">Сложное окрашивание</h3>
+            <p class="mt-3 min-h-[52px] text-xs leading-6 text-muted">Многомерный цвет и деликатные акценты для выразительного результата.</p>
+            <div class="mt-7 flex items-end justify-between border-t border-forest/10 pt-5"><span class="text-[9px] uppercase tracking-[.16em] text-muted">от</span><span class="font-display text-2xl text-forest">8 000 ₽</span></div>
+          </article>
+          <article class="service-card reveal border border-forest/10 bg-paper p-7 sm:p-8">
+            <div class="mb-8 flex items-center justify-between"><span class="font-display text-3xl italic text-blush">04</span><span class="text-2xl text-gold">✳</span></div>
+            <h3 class="text-2xl text-forest">Уход для волос</h3>
+            <p class="mt-3 min-h-[52px] text-xs leading-6 text-muted">Поддержка мягкости, блеска и ухоженного вида волос.</p>
+            <div class="mt-7 flex items-end justify-between border-t border-forest/10 pt-5"><span class="text-[9px] uppercase tracking-[.16em] text-muted">от</span><span class="font-display text-2xl text-forest">3 000 ₽</span></div>
+          </article>
+          <article class="service-card reveal reveal-delay-1 border border-forest/10 bg-paper p-7 sm:p-8">
+            <div class="mb-8 flex items-center justify-between"><span class="font-display text-3xl italic text-blush">05</span><span class="text-2xl text-gold">✳</span></div>
+            <h3 class="text-2xl text-forest">Укладка</h3>
+            <p class="mt-3 min-h-[52px] text-xs leading-6 text-muted">Лёгкая повседневная укладка или образ для особенного события.</p>
+            <div class="mt-7 flex items-end justify-between border-t border-forest/10 pt-5"><span class="text-[9px] uppercase tracking-[.16em] text-muted">от</span><span class="font-display text-2xl text-forest">2 000 ₽</span></div>
+          </article>
+          <div class="reveal reveal-delay-2 flex min-h-[260px] flex-col justify-between bg-forest p-7 text-white sm:p-8">
+            <span class="font-display text-4xl italic text-blushLight">Есть вопрос?</span>
+            <div>
+              <p class="max-w-xs text-sm leading-6 text-white/75">Помогу определиться с услугой и подскажу, что подойдёт вашим волосам.</p>
+              <a href="#contacts" class="mt-6 inline-flex items-center gap-4 border-b border-gold/70 pb-2 text-[10px] font-semibold uppercase tracking-[.18em] hover:text-blushLight">Обсудить образ <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="mt-6 text-[10px] leading-5 text-muted">* Цены указаны как пример для оформления макета. Перед публикацией замените их на актуальный прайс мастера.</p>
+      </div>
+    </section>
+
+    <!-- QUOTE STRIP -->
+    <section class="bg-blushLight/70 py-16 md:py-20">
+      <div class="mx-auto max-w-5xl px-5 text-center md:px-8 reveal">
+        <span class="font-display text-5xl leading-none text-gold">“</span>
+        <p class="mx-auto -mt-1 max-w-3xl font-display text-2xl leading-relaxed text-forest sm:text-3xl">Красота — это не про то, чтобы стать кем-то другим. Это про возможность быть собой и нравиться себе.</p>
+        <p class="eyebrow mt-7 text-[9px] font-semibold uppercase text-forest/60">С любовью к вашему отражению</p>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="bg-paper py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-14 text-center reveal">
+          <p class="eyebrow mb-5 text-[10px] font-semibold uppercase text-gold">Добрые слова</p>
+          <h2 class="text-4xl text-forest sm:text-5xl">Отзывы <span class="italic text-blush">клиентов</span></h2>
+          <p class="mx-auto mt-5 max-w-md text-sm leading-6 text-muted">Тёплые слова — лучшая часть моей работы.</p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="reveal border border-forest/10 bg-cream p-7 sm:p-8">
+            <div class="mb-6 flex gap-1 text-gold" aria-label="5 из 5 звёзд">★★★★★</div>
+            <p class="font-display text-xl leading-8 text-forest">«Очень уютная атмосфера и внимательное отношение. Елена услышала, чего я хочу, и стрижка получилась именно такой, как представляла».</p>
+            <div class="mt-8 border-t border-forest/10 pt-5"><p class="text-xs font-semibold text-forest">Анна</p><p class="mt-1 text-[9px] uppercase tracking-[.15em] text-muted">Стрижка</p></div>
+          </article>
+          <article class="reveal reveal-delay-1 border border-forest/10 bg-cream p-7 sm:p-8">
+            <div class="mb-6 flex gap-1 text-gold" aria-label="5 из 5 звёзд">★★★★★</div>
+            <p class="font-display text-xl leading-8 text-forest">«Цвет получился очень красивым и естественным. Отдельное спасибо за рекомендации по уходу — волосы выглядят намного лучше».</p>
+            <div class="mt-8 border-t border-forest/10 pt-5"><p class="text-xs font-semibold text-forest">Мария</p><p class="mt-1 text-[9px] uppercase tracking-[.15em] text-muted">Окрашивание</p></div>
+          </article>
+          <article class="reveal reveal-delay-2 border border-forest/10 bg-cream p-7 sm:p-8">
+            <div class="mb-6 flex gap-1 text-gold" aria-label="5 из 5 звёзд">★★★★★</div>
+            <p class="font-display text-xl leading-8 text-forest">«Наконец нашла своего мастера. Никакой спешки, всё спокойно и с душой. После визита всегда ухожу в прекрасном настроении».</p>
+            <div class="mt-8 border-t border-forest/10 pt-5"><p class="text-xs font-semibold text-forest">Екатерина</p><p class="mt-1 text-[9px] uppercase tracking-[.15em] text-muted">Уход и укладка</p></div>
+          </article>
+        </div>
+        <p class="mt-6 text-center text-[10px] leading-5 text-muted">* Тексты отзывов — демонстрационные примеры. Замените их на реальные отзывы клиентов с их согласия.</p>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="relative overflow-hidden bg-forest py-24 text-white md:py-32">
+      <div class="ornament -right-24 -top-24 h-96 w-96 border-white/10"></div>
+      <div class="ornament -right-12 -top-12 h-72 w-72 border-white/10"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-24">
+        <div class="reveal">
+          <p class="eyebrow mb-5 text-[10px] font-semibold uppercase text-blushLight">Буду рада знакомству</p>
+          <h2 class="text-4xl leading-tight text-white sm:text-5xl">Запланируем<br /><span class="italic text-blushLight">ваше преображение?</span></h2>
+          <p class="mt-6 max-w-sm text-sm leading-7 text-white/65">Напишите мне — вместе подберём услугу и удобное время для визита.</p>
+
+          <div class="mt-10 space-y-7">
+            <div>
+              <p class="eyebrow mb-2 text-[9px] font-semibold uppercase text-white/45">Адрес студии</p>
+              <p class="text-sm leading-6 text-white">[Улица, дом, город]<br /><span class="text-xs text-white/50">Точный адрес сообщу при записи</span></p>
+            </div>
+            <div>
+              <p class="eyebrow mb-3 text-[9px] font-semibold uppercase text-white/45">Связаться со мной</p>
+              <div class="flex flex-wrap gap-3">
+                <a href="https://t.me/your_username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 px-4 py-3 text-xs transition hover:border-blushLight hover:text-blushLight"><span>↗</span> Telegram</a>
+                <a href="https://wa.me/79990000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-white/25 px-4 py-3 text-xs transition hover:border-blushLight hover:text-blushLight"><span>↗</span> WhatsApp</a>
+              </div>
+              <p class="mt-3 text-[10px] text-white/40">Замените ссылки на свои аккаунты и номер телефона.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1 bg-paper p-6 text-ink shadow-soft sm:p-9 lg:p-10">
+          <div class="mb-7">
+            <p class="eyebrow text-[9px] font-semibold uppercase text-gold">Форма записи</p>
+            <h3 class="mt-3 font-display text-3xl text-forest">Оставьте заявку</h3>
+            <p class="mt-2 text-xs leading-6 text-muted">Заполните поля — это демонстрационный макет формы.</p>
+          </div>
+          <!-- Форма визуальная: кнопка намеренно не отправляет данные -->
+          <form onsubmit="return false;" class="space-y-5">
+            <div>
+              <label for="name" class="mb-2 block text-[10px] font-semibold uppercase tracking-[.13em] text-forest">Ваше имя</label>
+              <input id="name" name="name" type="text" placeholder="Как к вам обращаться?" class="form-field text-sm" />
+            </div>
+            <div>
+              <label for="phone" class="mb-2 block text-[10px] font-semibold uppercase tracking-[.13em] text-forest">Телефон</label>
+              <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" class="form-field text-sm" />
+            </div>
+            <div>
+              <label for="service" class="mb-2 block text-[10px] font-semibold uppercase tracking-[.13em] text-forest">Что вас интересует?</label>
+              <select id="service" name="service" class="form-field appearance-none text-sm">
+                <option value="" selected disabled>Выберите услугу</option>
+                <option>Стрижка</option>
+                <option>Окрашивание</option>
+                <option>Сложное окрашивание</option>
+                <option>Уход для волос</option>
+                <option>Укладка</option>
+                <option>Нужна консультация</option>
+              </select>
+            </div>
+            <button type="button" class="mt-2 inline-flex w-full items-center justify-center gap-4 bg-forest px-6 py-4 text-[10px] font-semibold uppercase tracking-[.18em] text-white transition hover:bg-forestDark">
+              Отправить заявку <span class="text-base">↗</span>
+            </button>
+            <p class="text-center text-[9px] leading-5 text-muted">Нажатие на кнопку пока не отправляет данные. Для приёма заявок подключите форму к CRM, почте или мессенджеру.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-forestDark py-7 text-white/55">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-center md:flex-row md:px-8 md:text-left">
+      <p class="font-display text-lg italic text-white">Елена <span class="font-sans text-[9px] not-italic uppercase tracking-[.2em] text-white/45">· hair stylist</span></p>
+      <p class="text-[10px]">© <span id="year">2026</span> Елена. С заботой о вашей красоте.</p>
+      <a href="#home" class="text-[10px] uppercase tracking-[.14em] transition hover:text-white">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильная навигация
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      menuIcon.innerHTML = isOpen
+        ? '<path d="M6 6l12 12M18 6L6 18" />'
+        : '<path d="M3 7h18M3 12h18M3 17h18" />';
+    });
+
+    // Закрываем мобильное меню после перехода к разделу
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+        menuIcon.innerHTML = '<path d="M3 7h18M3 12h18M3 17h18" />';
+      });
+    });
+
+    // Плавное появление блоков при прокрутке
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    // Актуальный год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

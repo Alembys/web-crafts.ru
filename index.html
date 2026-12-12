@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Web Crafts — Создание сайтов для бизнеса</title>
-  <meta name="description" content="Создаю современные сайты для бизнеса, автоматизирую заявки и помогаю привлекать клиентов.">
+  <meta name="description" content="Создаю современные сайты для бизнеса: лендинги, сайты-визитки, автоматизация заявок и Telegram-боты.">
 
   <!-- Шрифты -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,6 @@
     }
 
     body {
-      margin: 0;
       background: var(--paper);
       color: var(--ink);
       font-family: 'DM Sans', sans-serif;
@@ -75,7 +74,7 @@
     }
 
     .gradient-text {
-      background: linear-gradient(110deg, #818CF8, #5EEAD4);
+      background: linear-gradient(110deg, #4F46E5, #0D9488);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -84,20 +83,14 @@
     /* HEADER */
 
     .site-header {
-      transition: all .35s ease;
+      transition: background .35s ease, box-shadow .35s ease;
     }
 
     .site-header.scrolled {
       background: rgba(248,250,252,.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 5px 30px rgba(30,41,59,.07);
-    }
-
-    .site-header.scrolled .logo,
-    .site-header.scrolled .desktop-nav a,
-    .site-header.scrolled .burger-line {
-      color: #1E293B;
+      box-shadow: 0 5px 30px rgba(30,41,59,.06);
     }
 
     .nav-link {
@@ -116,6 +109,10 @@
       transition: width .3s ease;
     }
 
+    .nav-link:hover {
+      color: var(--indigo);
+    }
+
     .nav-link:hover::after {
       width: 100%;
     }
@@ -125,14 +122,14 @@
     .btn-primary {
       background: var(--indigo);
       color: white;
-      box-shadow: 0 8px 24px rgba(79,70,229,.18);
+      box-shadow: 0 8px 24px rgba(79,70,229,.16);
       transition: all .3s ease;
     }
 
     .btn-primary:hover {
       background: #3730A3;
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 14px 30px rgba(79,70,229,.25);
+      box-shadow: 0 14px 30px rgba(79,70,229,.23);
     }
 
     .btn-secondary {
@@ -161,125 +158,21 @@
 
     /* HERO */
 
-    .hero {
-      min-height: 850px;
-      height: 100svh;
-      max-height: 1050px;
-      position: relative;
-      background: #111820;
-      color: white;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(79,70,229,.09), transparent 35%),
+        radial-gradient(ellipse at 10% 85%, rgba(13,148,136,.07), transparent 35%);
     }
-
-    .hero-background {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(90deg, rgba(10,17,25,.86) 0%, rgba(10,17,25,.56) 45%, rgba(10,17,25,.12) 100%),
-        linear-gradient(0deg, rgba(10,17,25,.45), transparent 60%),
-        url('./bg-wave.webp');
-      background-size: cover;
-      background-position: center;
-      transform: scale(1.03);
-      animation: backgroundReveal 1.8s ease-out both;
-    }
-
-    @keyframes backgroundReveal {
-      from {
-        opacity: .5;
-        transform: scale(1.09);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1.03);
-      }
-    }
-
-    .hero-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: rgba(79,70,229,.13);
-      filter: blur(120px);
-      right: 10%;
-      top: 10%;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 3;
-    }
-
-    .hero-laptop {
-      position: absolute;
-      z-index: 2;
-      width: min(52vw, 680px);
-      right: -2%;
-      top: 50%;
-      transform: translateY(-43%);
-      animation: laptopFloat 7s ease-in-out infinite;
-      pointer-events: none;
-
-      /* Мягкое растворение серого фона изображения */
-      -webkit-mask-image: radial-gradient(
-        ellipse 75% 73% at 50% 50%,
-        #000 48%,
-        rgba(0,0,0,.8) 68%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 75% 73% at 50% 50%,
-        #000 48%,
-        rgba(0,0,0,.8) 68%,
-        transparent 100%
-      );
-    }
-
-    .hero-laptop img {
-      width: 100%;
-      height: auto;
-      display: block;
-      mix-blend-mode: screen;
-      opacity: .92;
-    }
-
-    @keyframes laptopFloat {
-      0%, 100% {
-        transform: translateY(-43%);
-      }
-      50% {
-        transform: translateY(-47%);
-      }
-    }
-
-    .hero-badge {
-      border: 1px solid rgba(255,255,255,.2);
-      background: rgba(255,255,255,.07);
-      backdrop-filter: blur(12px);
-    }
-
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      background: #5EEAD4;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #5EEAD4;
-    }
-
-    /* GRID BACKGROUND */
 
     .grid-pattern {
       background-image:
         linear-gradient(rgba(79,70,229,.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(79,70,229,.035) 1px, transparent 1px);
       background-size: 50px 50px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
 
-    /* SERVICES */
+    /* CARDS */
 
     .service-card {
       background: white;
@@ -302,8 +195,6 @@
       transform: rotate(-8deg) scale(1.1);
     }
 
-    /* PORTFOLIO */
-
     .project-card {
       background: white;
       border: 1px solid #E9EDF3;
@@ -315,6 +206,20 @@
     .project-card:hover {
       transform: translateY(-7px);
       box-shadow: 0 25px 65px rgba(30,41,59,.10);
+    }
+
+    /* PROJECT PLACEHOLDERS */
+
+    .beauty-bg {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255,255,255,.7), transparent 30%),
+        linear-gradient(135deg, #E9D5D0, #D8C8BC, #B5A69A);
+    }
+
+    .auto-bg {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(45,212,191,.2), transparent 35%),
+        linear-gradient(135deg, #253C4C, #152C3C, #0F172A);
     }
 
     .project-visual {
@@ -368,7 +273,7 @@
       display: flex;
     }
 
-    /* DECORATION */
+    /* FLOATING ELEMENT */
 
     .floating {
       animation: floating 6s ease-in-out infinite;
@@ -387,50 +292,16 @@
       display: inline-block;
     }
 
-    @media (max-width: 1023px) {
-      .hero {
-        min-height: 780px;
-        max-height: none;
-        height: auto;
-      }
-
-      .hero-laptop {
-        width: 440px;
-        right: -100px;
-        top: auto;
-        bottom: -80px;
-        transform: none;
-        opacity: .32;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        min-height: 760px;
-        padding-top: 130px;
-        padding-bottom: 90px;
-      }
-
-      .hero-background {
-        background-position: 55% center;
-      }
-
-      .hero-laptop {
-        width: 360px;
-        right: -100px;
-        bottom: -20px;
-        opacity: .27;
-        animation: none;
-      }
-
+    @media (max-width: 768px) {
       .hero-title {
-        font-size: clamp(42px, 11vw, 58px);
         letter-spacing: -1.5px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
       }
@@ -444,16 +315,18 @@
 
 <body>
 
-<!-- ==========================================
+<!-- ========================================
      HEADER
-=========================================== -->
+========================================= -->
 
 <header id="header" class="site-header fixed top-0 left-0 w-full z-50">
+
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
     <div class="h-20 flex items-center justify-between">
 
-      <a href="#home" class="logo flex items-center gap-2.5 text-white">
+      <a href="#home" class="flex items-center gap-2.5">
+
         <div class="w-9 h-9 rounded-xl bg-indigo flex items-center justify-center text-white font-bold text-lg">
           W
         </div>
@@ -461,15 +334,19 @@
         <span class="font-bold text-xl tracking-tight">
           Web<span class="text-indigo">Crafts.</span>
         </span>
+
       </a>
 
-      <!-- DESKTOP NAV -->
-      <nav class="desktop-nav hidden lg:flex items-center gap-9 text-sm font-medium text-white/80">
+      <!-- DESKTOP MENU -->
+
+      <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-600">
+
         <a href="#home" class="nav-link">Главная</a>
         <a href="#services" class="nav-link">Услуги</a>
         <a href="#portfolio" class="nav-link">Портфолио</a>
         <a href="#about" class="nav-link">Обо мне</a>
         <a href="#contacts" class="nav-link">Контакты</a>
+
       </nav>
 
       <a href="#contacts"
@@ -478,136 +355,238 @@
       </a>
 
       <!-- BURGER -->
+
       <button id="burger"
-              class="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/30"
+              class="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200"
               aria-label="Открыть меню"
               aria-expanded="false">
 
-        <span class="burger-line w-5 h-0.5 bg-white transition-all"></span>
-        <span class="burger-line w-5 h-0.5 bg-white transition-all"></span>
-        <span class="burger-line w-5 h-0.5 bg-white transition-all"></span>
+        <span class="line1 w-5 h-0.5 bg-slate-800 transition-all"></span>
+        <span class="line2 w-5 h-0.5 bg-slate-800 transition-all"></span>
+        <span class="line3 w-5 h-0.5 bg-slate-800 transition-all"></span>
 
       </button>
 
     </div>
+
   </div>
 
-  <!-- MOBILE NAV -->
+  <!-- MOBILE MENU -->
+
   <nav id="mobileMenu" class="mobile-menu flex-col px-6 py-6 gap-5 lg:hidden">
+
     <a href="#home" class="font-medium text-slate-700">Главная</a>
     <a href="#services" class="font-medium text-slate-700">Услуги</a>
     <a href="#portfolio" class="font-medium text-slate-700">Портфолио</a>
     <a href="#about" class="font-medium text-slate-700">Обо мне</a>
     <a href="#contacts" class="font-medium text-indigo">Обсудить проект ↗</a>
-    <a href="https://t.me/RFmajorka" target="_blank" rel="noopener noreferrer"
-       class="font-semibold text-emerald">
-      Telegram @RFmajorka
-    </a>
+
   </nav>
 
 </header>
 
 
-<!-- ==========================================
+<!-- ========================================
      HERO
-=========================================== -->
+========================================= -->
 
-<section id="home" class="hero">
+<section id="home"
+         class="hero-bg relative min-h-screen pt-32 pb-24 flex items-center overflow-hidden">
 
-  <div class="hero-background"></div>
-  <div class="hero-glow"></div>
+  <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
 
-  <!-- LAPTOP IMAGE -->
-  <div class="hero-laptop">
-    <img src="./laptop.webp"
-         alt="Ноутбук с экраном для демонстрации веб-проектов">
-  </div>
+  <div class="absolute top-40 right-10 lg:right-32 w-64 h-64 bg-indigo/5 blur-3xl rounded-full"></div>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full hero-content">
+  <div class="absolute bottom-10 left-0 w-64 h-64 bg-emerald/5 blur-3xl rounded-full"></div>
 
-    <div class="max-w-3xl">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10">
 
-      <div data-aos="fade-up"
-           class="hero-badge inline-flex items-center gap-3 rounded-full px-4 py-2 mb-9">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
 
-        <span class="hero-dot"></span>
+      <!-- LEFT -->
 
-        <span class="text-xs sm:text-sm text-white/80 font-medium">
-          WEB DEVELOPMENT · DESIGN · AUTOMATION
-        </span>
+      <div class="lg:col-span-8">
+
+        <div data-aos="fade-up"
+             class="inline-flex items-center gap-3 bg-white border border-slate-200 shadow-sm rounded-full px-4 py-2 mb-9">
+
+          <span class="dot"></span>
+
+          <span class="text-xs sm:text-sm text-slate-600 font-medium">
+            Веб-разработка · Дизайн · Автоматизация
+          </span>
+
+        </div>
+
+        <h1 data-aos="fade-up"
+            data-aos-delay="100"
+            class="hero-title text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] leading-[1.08] font-semibold tracking-tight text-ink mb-8">
+
+          Создаю сайты,<br>
+          которые <span class="gradient-text display-font italic">приводят</span><br>
+          клиентов.
+
+        </h1>
+
+        <p data-aos="fade-up"
+           data-aos-delay="200"
+           class="text-lg md:text-xl leading-relaxed text-slate-500 max-w-2xl mb-10">
+
+          Разрабатываю современные сайты для бизнеса,
+          которые помогают привлекать клиентов, собирать заявки
+          и автоматизировать общение с аудиторией.
+
+        </p>
+
+        <div data-aos="fade-up"
+             data-aos-delay="300"
+             class="flex flex-col sm:flex-row gap-4">
+
+          <a href="#portfolio"
+             class="btn-primary px-8 py-4 rounded-xl font-semibold text-center">
+
+            Посмотреть работы <span class="ml-2">↗</span>
+
+          </a>
+
+          <a href="#services"
+             class="btn-secondary px-8 py-4 rounded-xl font-semibold text-center">
+
+            Мои услуги
+
+          </a>
+
+        </div>
+
+        <div data-aos="fade-up"
+             data-aos-delay="400"
+             class="mt-16 pt-8 border-t border-slate-200 flex flex-wrap gap-x-12 gap-y-5">
+
+          <div>
+            <p class="text-2xl font-bold text-ink">01</p>
+            <p class="text-sm text-slate-500 mt-1">Индивидуальный подход</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-ink">02</p>
+            <p class="text-sm text-slate-500 mt-1">Продуманный UX/UI</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-ink">03</p>
+            <p class="text-sm text-slate-500 mt-1">Автоматизация заявок</p>
+          </div>
+
+        </div>
 
       </div>
 
-      <h1 data-aos="fade-up"
-          data-aos-delay="100"
-          class="hero-title text-5xl md:text-7xl xl:text-[82px] leading-[1.08] font-semibold tracking-tight text-white mb-8">
 
-        Создаю сайты,<br>
-        которые <span class="gradient-text display-font italic">приводят</span><br>
-        клиентов.
+      <!-- RIGHT DECORATIVE MOCKUP -->
 
-      </h1>
+      <div class="lg:col-span-4 hidden lg:block"
+           data-aos="fade-left"
+           data-aos-delay="300">
 
-      <p data-aos="fade-up"
-         data-aos-delay="200"
-         class="text-base md:text-xl leading-relaxed text-white/65 max-w-2xl mb-10">
+        <div class="relative floating">
 
-        Разрабатываю современные сайты для бизнеса,
-        которые помогают привлекать клиентов, собирать заявки
-        и автоматизировать общение с аудиторией.
+          <div class="absolute inset-0 bg-indigo/10 rounded-[40px] blur-3xl"></div>
 
-      </p>
+          <div class="relative bg-white rounded-[32px] p-5 shadow-2xl border border-white">
 
-      <div data-aos="fade-up"
-           data-aos-delay="300"
-           class="flex flex-col sm:flex-row gap-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
 
-        <a href="#portfolio"
-           class="btn-primary px-8 py-4 rounded-xl font-semibold text-center">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+              </div>
 
-          Посмотреть работы <span class="ml-2">↗</span>
+              <span class="text-xs text-slate-400">
+                your-business.ru
+              </span>
 
-        </a>
+            </div>
 
-        <a href="#contacts"
-           class="px-8 py-4 rounded-xl font-semibold text-center border border-white/25 text-white hover:bg-white/10 transition">
+            <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-teal-50 p-6 mb-5">
 
-          Обсудить проект
+              <div class="text-xs text-indigo font-bold tracking-widest mb-4">
+                DIGITAL EXPERIENCE
+              </div>
 
-        </a>
+              <div class="display-font text-3xl text-ink leading-tight mb-5">
+                Ваш бизнес.<br>
+                Новые возможности.
+              </div>
 
-      </div>
+              <div class="w-28 h-9 bg-indigo rounded-lg"></div>
 
-      <div data-aos="fade-up"
-           data-aos-delay="400"
-           class="mt-16 pt-8 border-t border-white/15 flex flex-wrap gap-x-12 gap-y-5">
+            </div>
 
-        <div>
-          <p class="text-2xl font-bold text-white">01</p>
-          <p class="text-sm text-white/50 mt-1">Индивидуальный подход</p>
-        </div>
+            <div class="grid grid-cols-2 gap-3 mb-5">
 
-        <div>
-          <p class="text-2xl font-bold text-white">02</p>
-          <p class="text-sm text-white/50 mt-1">Продуманный UX/UI</p>
-        </div>
+              <div class="bg-slate-50 p-4 rounded-xl">
+                <div class="w-7 h-7 bg-indigo/10 rounded-lg mb-3"></div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+                <div class="h-2 w-10 bg-slate-100 rounded-full mt-2"></div>
+              </div>
 
-        <div>
-          <p class="text-2xl font-bold text-white">03</p>
-          <p class="text-sm text-white/50 mt-1">Автоматизация заявок</p>
+              <div class="bg-slate-50 p-4 rounded-xl">
+                <div class="w-7 h-7 bg-teal-100 rounded-lg mb-3"></div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+                <div class="h-2 w-10 bg-slate-100 rounded-full mt-2"></div>
+              </div>
+
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-between">
+
+              <div>
+                <p class="text-xs text-slate-400">Новая заявка</p>
+                <p class="text-sm font-bold text-ink mt-1">
+                  Клиент заинтересован
+                </p>
+              </div>
+
+              <div class="w-9 h-9 rounded-full bg-emerald/10 text-emerald flex items-center justify-center">
+                ✓
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="absolute -bottom-6 -left-10 bg-white rounded-2xl shadow-xl px-5 py-4 border border-slate-100">
+
+            <div class="flex items-center gap-3">
+
+              <div class="w-9 h-9 bg-emerald/10 rounded-xl flex items-center justify-center text-emerald">
+                ↗
+              </div>
+
+              <div>
+                <p class="text-xs text-slate-400">Фокус работы</p>
+                <p class="text-sm font-bold">Результат для бизнеса</p>
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
       </div>
 
     </div>
+
   </div>
 
 </section>
 
 
-<!-- ==========================================
+<!-- ========================================
      SERVICES
-=========================================== -->
+========================================= -->
 
 <section id="services" class="py-28 lg:py-36 bg-white">
 
@@ -621,13 +600,14 @@
           ЧЕМ Я МОГУ ПОМОЧЬ
         </p>
 
-        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl text-ink">
+        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
           Мои услуги<span class="text-indigo">.</span>
         </h2>
 
       </div>
 
-      <p data-aos="fade-up" data-aos-delay="100"
+      <p data-aos="fade-up"
+         data-aos-delay="100"
          class="text-slate-500 max-w-md leading-7">
 
         От первой идеи до готового инструмента,
@@ -637,6 +617,7 @@
 
     </div>
 
+
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
       <!-- SERVICE 1 -->
@@ -645,27 +626,37 @@
 
         <div class="service-icon w-14 h-14 bg-indigo/10 rounded-2xl flex items-center justify-center text-indigo mb-9">
 
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <svg width="26" height="26" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.7">
+
             <rect x="3" y="4" width="18" height="16" rx="2"/>
             <path d="M3 9h18M8 4v5"/>
             <path d="M7 14h4M7 17h8"/>
+
           </svg>
 
         </div>
 
-        <h3 class="text-2xl font-bold mb-4">Сайт-визитка</h3>
+        <h3 class="text-2xl font-bold mb-4">
+          Сайт-визитка
+        </h3>
 
         <p class="text-slate-500 leading-7 text-sm">
+
           Компактный и стильный сайт, который презентует
           вашу компанию, услуги, преимущества и контакты.
           Всё самое важное в одном месте.
+
         </p>
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Для бизнеса и экспертов
           </span>
+
           <span class="text-indigo text-xl">↗</span>
+
         </div>
 
       </div>
@@ -673,31 +664,43 @@
 
       <!-- SERVICE 2 -->
 
-      <div data-aos="fade-up" data-aos-delay="100" class="service-card p-8 lg:p-9">
+      <div data-aos="fade-up"
+           data-aos-delay="100"
+           class="service-card p-8 lg:p-9">
 
         <div class="service-icon w-14 h-14 bg-emerald/10 rounded-2xl flex items-center justify-center text-emerald mb-9">
 
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <svg width="26" height="26" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.7">
+
             <path d="M4 5h16v14H4z"/>
             <path d="M8 9h8M8 13h5"/>
             <path d="M15 17l2 2 4-5"/>
+
           </svg>
 
         </div>
 
-        <h3 class="text-2xl font-bold mb-4">Landing Page</h3>
+        <h3 class="text-2xl font-bold mb-4">
+          Landing Page
+        </h3>
 
         <p class="text-slate-500 leading-7 text-sm">
+
           Одностраничный сайт с продуманной структурой,
           сильным предложением и понятными призывами
           к действию. Создан для получения заявок.
+
         </p>
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Для привлечения клиентов
           </span>
+
           <span class="text-indigo text-xl">↗</span>
+
         </div>
 
       </div>
@@ -705,42 +708,56 @@
 
       <!-- SERVICE 3 -->
 
-      <div data-aos="fade-up" data-aos-delay="200" class="service-card p-8 lg:p-9">
+      <div data-aos="fade-up"
+           data-aos-delay="200"
+           class="service-card p-8 lg:p-9">
 
         <div class="service-icon w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center text-violet-600 mb-9">
 
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <svg width="26" height="26" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.7">
+
             <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/>
             <path d="M19 16v5M16.5 18.5h5"/>
+
           </svg>
 
         </div>
 
-        <h3 class="text-2xl font-bold mb-4">Автоматизация и боты</h3>
+        <h3 class="text-2xl font-bold mb-4">
+          Автоматизация и боты
+        </h3>
 
         <p class="text-slate-500 leading-7 text-sm">
+
           Формы заявок, Telegram-боты, онлайн-запись
           и автоматические уведомления. Помогаю
           сократить рутину и не терять обращения.
+
         </p>
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Для экономии времени
           </span>
+
           <span class="text-indigo text-xl">↗</span>
+
         </div>
 
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 
-<!-- ==========================================
+<!-- ========================================
      PORTFOLIO
-=========================================== -->
+========================================= -->
 
 <section id="portfolio" class="py-28 lg:py-36 bg-paper">
 
@@ -756,12 +773,13 @@
         Мои работы<span class="text-indigo">.</span>
       </h2>
 
-      <p class="text-slate-500 mt-6 max-w-xl leading-7">
+      <p class="text-slate-500 mt-5 max-w-xl leading-7">
         Разные ниши — одна задача: сделать бизнес заметнее
         и упростить путь клиента до заявки.
       </p>
 
     </div>
+
 
     <div class="grid lg:grid-cols-2 gap-8">
 
@@ -769,23 +787,29 @@
 
       <article data-aos="fade-up" class="project-card">
 
-        <div class="h-72 md:h-96 relative overflow-hidden p-7 md:p-10"
-             style="background:linear-gradient(135deg,#E9D5D0,#D8C8BC,#B5A69A)">
+        <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
           <div class="project-visual h-full flex items-center justify-center">
 
             <div class="bg-[#FBF7F2] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-[#413A37]">
 
               <div class="flex justify-between items-center text-xs mb-8">
-                <span class="font-bold tracking-widest">ELENA STUDIO</span>
+
+                <span class="font-bold tracking-widest">
+                  ELENA STUDIO
+                </span>
+
                 <span>MENU ☰</span>
+
               </div>
 
               <div class="grid grid-cols-2 gap-3 h-[78%]">
 
                 <div class="flex flex-col justify-center">
 
-                  <p class="text-[9px] tracking-[.2em] mb-3">BEAUTY & CARE</p>
+                  <p class="text-[9px] tracking-[.2em] mb-3">
+                    BEAUTY & CARE
+                  </p>
 
                   <h3 class="display-font text-3xl md:text-4xl leading-tight">
                     Красота<br>в деталях.
@@ -801,12 +825,10 @@
 
                 </div>
 
-                <div class="rounded-xl overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&auto=format&fit=crop&q=85"
-                    alt="Интерьер салона красоты"
-                    class="w-full h-full object-cover"
-                    loading="lazy">
+                <div class="rounded-xl bg-gradient-to-br from-[#D8B9A5] via-[#C4A18D] to-[#92776C] flex items-center justify-center">
+
+                  <div class="w-20 h-32 rounded-t-full bg-white/25 border border-white/30"></div>
+
                 </div>
 
               </div>
@@ -821,14 +843,21 @@
 
         </div>
 
+
         <div class="p-7 md:p-9">
 
           <div class="flex items-center gap-3 mb-5">
+
             <span class="text-xs text-indigo font-bold uppercase tracking-wider">
               Проект 01
             </span>
+
             <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-            <span class="text-xs text-slate-400">Beauty / Services</span>
+
+            <span class="text-xs text-slate-400">
+              Beauty / Services
+            </span>
+
           </div>
 
           <h3 class="text-2xl md:text-3xl font-bold mb-5">
@@ -836,33 +865,55 @@
           </h3>
 
           <p class="text-slate-500 text-sm leading-7 mb-6">
+
             Элегантный сайт для специалиста в сфере красоты.
             Акцент на визуальной подаче услуг, доверии
             и удобстве взаимодействия с клиентом.
+
           </p>
 
           <div class="grid sm:grid-cols-2 gap-4 mb-8">
 
             <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
+
+              <p class="text-xs text-slate-400 mb-2">
+                ЗАДАЧА
+              </p>
+
               <p class="text-sm font-semibold text-ink">
                 Презентация услуг и привлечение записей.
               </p>
+
             </div>
 
             <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
+
+              <p class="text-xs text-slate-400 mb-2">
+                РЕШЕНИЕ
+              </p>
+
               <p class="text-sm font-semibold text-ink">
                 Онлайн-запись и интеграция с соцсетями.
               </p>
+
             </div>
 
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Адаптивный дизайн</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Онлайн-запись</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Соцсети</span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              Адаптивный дизайн
+            </span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              Онлайн-запись
+            </span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              Соцсети
+            </span>
+
           </div>
 
         </div>
@@ -872,31 +923,38 @@
 
       <!-- PROJECT 2 -->
 
-      <article data-aos="fade-up" data-aos-delay="150" class="project-card">
+      <article data-aos="fade-up"
+               data-aos-delay="150"
+               class="project-card">
 
-        <div class="h-72 md:h-96 relative overflow-hidden p-7 md:p-10"
-             style="background:linear-gradient(135deg,#253C4C,#152C3C,#0F172A)">
+        <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
           <div class="project-visual h-full flex items-center justify-center">
 
             <div class="bg-[#F8FAFC] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-slate-800">
 
               <div class="flex justify-between items-center text-xs mb-7">
-                <span class="font-extrabold tracking-widest">GARAGE.PRO</span>
-                <span class="text-emerald font-bold">АВТОСЕРВИС</span>
+
+                <span class="font-extrabold tracking-widest">
+                  GARAGE.PRO
+                </span>
+
+                <span class="text-emerald font-bold">
+                  АВТОСЕРВИС
+                </span>
+
               </div>
 
-              <div class="relative h-[80%] rounded-xl overflow-hidden">
+              <div class="relative h-[80%] rounded-xl overflow-hidden bg-gradient-to-br from-slate-700 via-slate-800 to-slate-950">
 
-                <img
-                  src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&auto=format&fit=crop&q=85"
-                  alt="Автомобиль в автосервисе"
-                  class="w-full h-full object-cover"
-                  loading="lazy">
+                <div class="absolute inset-0 opacity-30"
+                     style="background: repeating-linear-gradient(135deg, transparent, transparent 12px, rgba(255,255,255,.1) 13px, transparent 14px)">
+                </div>
 
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
 
                 <div class="absolute bottom-5 left-5 right-5 text-white">
+
                   <p class="text-[9px] text-teal-300 tracking-widest mb-2">
                     ЗАЩИТА АВТОМОБИЛЯ
                   </p>
@@ -908,6 +966,7 @@
                   <div class="mt-4 bg-emerald text-white text-[9px] font-bold rounded-full px-4 py-2 inline-block">
                     ОСТАВИТЬ ЗАЯВКУ
                   </div>
+
                 </div>
 
               </div>
@@ -922,14 +981,21 @@
 
         </div>
 
+
         <div class="p-7 md:p-9">
 
           <div class="flex items-center gap-3 mb-5">
+
             <span class="text-xs text-indigo font-bold uppercase tracking-wider">
               Проект 02
             </span>
+
             <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-            <span class="text-xs text-slate-400">Auto / Service</span>
+
+            <span class="text-xs text-slate-400">
+              Auto / Service
+            </span>
+
           </div>
 
           <h3 class="text-2xl md:text-3xl font-bold mb-5">
@@ -937,34 +1003,56 @@
           </h3>
 
           <p class="text-slate-500 text-sm leading-7 mb-6">
+
             Современный сайт автосервиса с акцентом на услугах,
             преимуществах и быстром обращении.
             Структура помогает клиенту понять предложение
             и оставить заявку.
+
           </p>
 
           <div class="grid sm:grid-cols-2 gap-4 mb-8">
 
             <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
+
+              <p class="text-xs text-slate-400 mb-2">
+                ЗАДАЧА
+              </p>
+
               <p class="text-sm font-semibold text-ink">
                 Презентация услуг и сбор обращений.
               </p>
+
             </div>
 
             <div class="bg-slate-50 rounded-xl p-4">
-              <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
+
+              <p class="text-xs text-slate-400 mb-2">
+                РЕШЕНИЕ
+              </p>
+
               <p class="text-sm font-semibold text-ink">
                 Форма заявки с отправкой в Telegram.
               </p>
+
             </div>
 
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">UX/UI</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Сбор заявок</span>
-            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Telegram</span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              UX/UI
+            </span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              Сбор заявок
+            </span>
+
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">
+              Telegram
+            </span>
+
           </div>
 
         </div>
@@ -972,19 +1060,23 @@
       </article>
 
     </div>
+
   </div>
+
 </section>
 
 
-<!-- ==========================================
+<!-- ========================================
      ABOUT
-=========================================== -->
+========================================= -->
 
 <section id="about" class="py-28 lg:py-36 bg-white">
 
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
     <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <!-- TEXT -->
 
       <div data-aos="fade-up">
 
@@ -993,40 +1085,45 @@
         </p>
 
         <h2 class="display-font text-4xl md:text-5xl lg:text-6xl leading-tight mb-9">
+
           Понимаю бизнес.<br>
           Создаю <span class="gradient-text italic">решения.</span>
+
         </h2>
 
         <p class="text-slate-600 text-lg leading-8 mb-6">
-          Меня зовут Данил. Я начинал с продвижения бизнеса
-          на картах (Яндекс, 2ГИС), поэтому знаю,
-          как привлекать клиентов.
-        </p>
 
-        <p class="text-slate-500 leading-8 mb-6">
+          Я начинал с продвижения бизнеса на картах
+          (Яндекс, 2ГИС), поэтому знаю, как привлекать клиентов.
           Теперь я создаю сайты, которые работают как полноценный
-          менеджер по продажам 24/7. Для меня разработка —
-          это не только код и визуальная составляющая.
+          менеджер по продажам 24/7.
+
         </p>
 
         <p class="text-slate-500 leading-8 mb-9">
-          Это понимание аудитории, грамотная структура,
+
+          Для меня разработка — это не только код и визуальная
+          составляющая. Это понимание аудитории, грамотная структура,
           удобство взаимодействия и продуманный путь клиента
           от первого знакомства с компанией до обращения.
+
         </p>
 
         <a href="#contacts"
            class="inline-flex items-center gap-3 text-indigo font-bold group">
 
           Давайте работать вместе
-          <span class="transition-transform group-hover:translate-x-2">→</span>
+
+          <span class="transition-transform group-hover:translate-x-2">
+            →
+          </span>
 
         </a>
 
       </div>
 
 
-      <!-- ABOUT VISUAL -->
+      <!-- VISUAL -->
 
       <div data-aos="fade-left" class="relative">
 
@@ -1041,10 +1138,12 @@
             </div>
 
             <div class="display-font text-4xl md:text-5xl leading-tight text-slate-800 mb-12">
+
               Хороший сайт<br>
               начинается<br>
               с понимания<br>
               <span class="italic text-indigo">клиента.</span>
+
             </div>
 
             <div class="flex items-center gap-4">
@@ -1086,13 +1185,15 @@
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 
-<!-- ==========================================
+<!-- ========================================
      CONTACTS
-=========================================== -->
+========================================= -->
 
 <section id="contacts" class="py-28 lg:py-36 bg-paper">
 
@@ -1100,7 +1201,7 @@
 
     <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
 
-      <!-- LEFT CONTENT -->
+      <!-- LEFT -->
 
       <div data-aos="fade-up">
 
@@ -1109,17 +1210,22 @@
         </p>
 
         <h2 class="display-font text-4xl md:text-5xl lg:text-6xl leading-tight mb-8">
+
           Давайте обсудим<br>
           ваш <span class="gradient-text italic">проект.</span>
+
         </h2>
 
         <p class="text-slate-500 text-lg leading-8 max-w-md mb-10">
+
           Расскажите, чем занимается ваш бизнес
           и какой сайт вам нужен. Вместе найдём
           решение, которое будет работать на ваши цели.
+
         </p>
 
-        <!-- TELEGRAM -->
+
+        <!-- TELEGRAM BUTTON -->
 
         <a href="https://t.me/RFmajorka"
            target="_blank"
@@ -1141,35 +1247,16 @@
 
         </a>
 
-        <div class="mt-8">
 
-          <p class="text-sm text-slate-400 mb-3">
-            Мой Telegram
-          </p>
-
-          <a href="https://t.me/RFmajorka"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="text-indigo font-bold text-lg hover:underline">
-            @RFmajorka
-          </a>
-
-        </div>
-
-        <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-500">
+        <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-500">
 
           <a href="https://t.me/RFmajorka"
              target="_blank"
              rel="noopener noreferrer"
              class="hover:text-indigo transition">
-            Telegram
-          </a>
 
-          <a href="https://wa.me/000000000000"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="hover:text-indigo transition">
-            WhatsApp
+            Telegram · @RFmajorka
+
           </a>
 
         </div>
@@ -1177,7 +1264,7 @@
       </div>
 
 
-      <!-- CONTACT FORM -->
+      <!-- FORM -->
 
       <div data-aos="fade-up" data-aos-delay="150">
 
@@ -1188,7 +1275,7 @@
           </h3>
 
           <p class="text-slate-400 text-sm mb-9">
-            Заполните форму — я получу ваше сообщение в Telegram.
+            Заполните форму — я получу ваше сообщение через Telegram.
           </p>
 
           <form id="contactForm" class="space-y-6">
@@ -1210,6 +1297,7 @@
 
             </div>
 
+
             <div>
 
               <label for="contact" class="block text-sm font-semibold text-slate-700 mb-2">
@@ -1227,6 +1315,7 @@
 
             </div>
 
+
             <div>
 
               <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">
@@ -1243,6 +1332,7 @@
 
             </div>
 
+
             <button type="submit"
                     class="btn-primary w-full rounded-xl py-4 font-bold">
 
@@ -1250,29 +1340,32 @@
 
             </button>
 
+
             <p id="formStatus"
                class="text-xs text-slate-400 leading-5"
                role="status"
                aria-live="polite">
 
-              Нажимая кнопку, вы соглашаетесь на использование
-              указанных данных для связи с вами.
+              После нажатия откроется Telegram, где можно будет отправить подготовленное сообщение.
 
             </p>
 
           </form>
 
         </div>
+
       </div>
 
     </div>
+
   </div>
+
 </section>
 
 
-<!-- ==========================================
+<!-- ========================================
      FOOTER
-=========================================== -->
+========================================= -->
 
 <footer class="bg-white border-t border-slate-100 py-9">
 
@@ -1296,19 +1389,27 @@
         Создаю сайты, которые помогают бизнесу расти.
       </p>
 
+      <a href="https://t.me/RFmajorka"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="text-sm text-slate-500 hover:text-indigo transition">
+        @RFmajorka
+      </a>
+
       <p class="text-xs text-slate-400">
-        © <span id="year"></span> Web Crafts. Все права защищены.
+        © <span id="year"></span> Web Crafts.
       </p>
 
     </div>
 
   </div>
+
 </footer>
 
 
-<!-- ==========================================
+<!-- ========================================
      JAVASCRIPT
-=========================================== -->
+========================================= -->
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
@@ -1345,7 +1446,6 @@
 
   const burger = document.getElementById('burger');
   const mobileMenu = document.getElementById('mobileMenu');
-  const burgerLines = burger.querySelectorAll('.burger-line');
 
   function closeMenu() {
 
@@ -1353,9 +1453,9 @@
 
     burger.setAttribute('aria-expanded', 'false');
 
-    burgerLines[0].style.transform = '';
-    burgerLines[1].style.opacity = '1';
-    burgerLines[2].style.transform = '';
+    burger.querySelector('.line1').style.transform = '';
+    burger.querySelector('.line3').style.transform = '';
+    burger.querySelector('.line2').style.opacity = '1';
 
   }
 
@@ -1365,23 +1465,31 @@
 
     burger.setAttribute('aria-expanded', String(isOpen));
 
-    burgerLines[0].style.transform =
+    burger.querySelector('.line1').style.transform =
       isOpen ? 'translateY(4px) rotate(45deg)' : '';
 
-    burgerLines[1].style.opacity =
-      isOpen ? '0' : '1';
-
-    burgerLines[2].style.transform =
+    burger.querySelector('.line3').style.transform =
       isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
 
+    burger.querySelector('.line2').style.opacity =
+      isOpen ? '0' : '1';
+
   });
+
 
   mobileMenu.querySelectorAll('a').forEach(link => {
+
     link.addEventListener('click', closeMenu);
+
   });
 
+
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
+
+    if (event.key === 'Escape') {
+      closeMenu();
+    }
+
   });
 
 
@@ -1391,13 +1499,11 @@
     new Date().getFullYear();
 
 
-  // 5. TELEGRAM CONTACT FORM
+  // 5. CONTACT FORM
 
   const form = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
 
-  // Твой Telegram username
-  const telegramUsername = 'RFmajorka';
+  const formStatus = document.getElementById('formStatus');
 
   form.addEventListener('submit', function(event) {
 
@@ -1406,7 +1512,9 @@
     if (!form.reportValidity()) return;
 
     const name = document.getElementById('name').value.trim();
+
     const contact = document.getElementById('contact').value.trim();
+
     const message = document.getElementById('message').value.trim();
 
     if (!name || !contact) return;
@@ -1419,23 +1527,33 @@
       'Задача: ' + (message || 'Не указана')
     ].join('\n');
 
+    // Открываем Telegram с подготовленным сообщением.
+    // Пользователь сам выбирает чат и нажимает отправить.
+
     const telegramUrl =
-      'https://t.me/' +
-      telegramUsername +
-      '?text=' +
+      'https://t.me/share/url?url=' +
+      encodeURIComponent('https://t.me/RFmajorka') +
+      '&text=' +
       encodeURIComponent(text);
 
-    window.open(
+    const telegramWindow = window.open(
       telegramUrl,
-      '_blank',
-      'noopener,noreferrer'
+      '_blank'
     );
 
+    if (!telegramWindow) {
+      formStatus.textContent =
+        'Браузер заблокировал новое окно. Напишите мне напрямую: @RFmajorka';
+
+      return;
+    }
+
     formStatus.textContent =
-      'Telegram открыт с подготовленным сообщением. Проверьте текст и нажмите «Отправить» в Telegram.';
+      'Telegram открыт. Выберите чат и отправьте подготовленное сообщение.';
 
     formStatus.classList.remove('text-red-500');
-    formStatus.classList.add('text-emerald-700');
+
+    form.reset();
 
   });
 

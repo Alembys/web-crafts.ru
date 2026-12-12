@@ -1,1337 +1,1231 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Сайт для бьюти-мастера — Web Crafts</title>
+  <title>Web Crafts — Создание сайтов для бизнеса</title>
+  <meta name="description" content="Разработка современных сайтов для бизнеса. Лендинги, сайты-визитки, автоматизация заявок и Telegram-боты.">
 
-    <meta name="description" content="Кейс Web Crafts: разработка современного сайта для бьюти-мастера с онлайн-записью, адаптивным дизайном и интеграцией с социальными сетями.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <meta name="theme-color" content="#0D1117">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#0D1117',
-                        card: '#151B23',
-                        border: '#252D38',
-                        muted: '#8B949E',
-                        indigo: '#4F46E5',
-                        emerald: '#0D9488'
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        display: ['Playfair Display', 'serif']
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1E293B',
+            muted: '#64748B',
+            indigo: '#4F46E5',
+            emerald: '#0D9488',
+            paper: '#F8FAFC',
+            soft: '#EEF2F7'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Playfair Display', 'serif']
+          }
         }
-    </script>
-
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-    <style>
-
-        /* =====================================
-           GLOBAL
-        ===================================== */
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-
-        body {
-            margin: 0;
-            background: #0D1117;
-            color: #E6EDF3;
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-        }
-
-        ::selection {
-            background: #4F46E5;
-            color: white;
-        }
-
-        .display-font {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .container-custom {
-            width: 100%;
-            max-width: 1240px;
-            margin: 0 auto;
-            padding-left: 28px;
-            padding-right: 28px;
-        }
-
-        /* =====================================
-           BACKGROUND EFFECTS
-        ===================================== */
-
-        .hero-section {
-            background:
-                radial-gradient(
-                    ellipse at 80% 10%,
-                    rgba(79, 70, 229, 0.13),
-                    transparent 40%
-                ),
-                radial-gradient(
-                    ellipse at 10% 70%,
-                    rgba(13, 148, 136, 0.07),
-                    transparent 35%
-                );
-        }
-
-        .grid-background {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(255,255,255,0.025) 1px,
-                    transparent 1px
-                );
-            background-size: 65px 65px;
-            mask-image: linear-gradient(
-                to bottom,
-                black,
-                transparent 85%
-            );
-            pointer-events: none;
-        }
-
-        .gradient-text {
-            background: linear-gradient(
-                110deg,
-                #818CF8,
-                #0D9488
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* =====================================
-           HEADER
-        ===================================== */
-
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            transition: all .35s ease;
-            border-bottom: 1px solid transparent;
-        }
-
-        .header.scrolled {
-            background: rgba(13, 17, 23, .88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom-color: #252D38;
-        }
-
-        .back-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 18px;
-            border: 1px solid #303946;
-            border-radius: 12px;
-            color: #C9D1D9;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all .3s ease;
-        }
-
-        .back-button:hover {
-            background: #151B23;
-            border-color: #4F46E5;
-            color: white;
-            transform: translateX(-3px);
-        }
-
-        /* =====================================
-           HERO
-        ===================================== */
-
-        .hero-section {
-            position: relative;
-            padding-top: 190px;
-            padding-bottom: 90px;
-        }
-
-        .case-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 16px;
-            border: 1px solid rgba(79,70,229,.35);
-            border-radius: 100px;
-            background: rgba(79,70,229,.08);
-            color: #A5B4FC;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-        }
-
-        .case-dot {
-            width: 7px;
-            height: 7px;
-            background: #0D9488;
-            border-radius: 50%;
-            box-shadow: 0 0 12px #0D9488;
-        }
-
-        .hero-title {
-            font-size: clamp(42px, 7vw, 82px);
-            line-height: 1.08;
-            letter-spacing: -3px;
-            font-weight: 600;
-        }
-
-        .hero-description {
-            max-width: 650px;
-            color: #8B949E;
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        /* =====================================
-           PROJECT IMAGE
-        ===================================== */
-
-        .mockup-wrapper {
-            position: relative;
-            margin-top: 85px;
-        }
-
-        .mockup-glow {
-            position: absolute;
-            inset: 10% 10%;
-            background: #4F46E5;
-            filter: blur(110px);
-            opacity: .13;
-            pointer-events: none;
-        }
-
-        .mockup-frame {
-            position: relative;
-            border: 1px solid #303946;
-            border-radius: 24px;
-            overflow: hidden;
-            background: #151B23;
-            box-shadow: 0 35px 100px rgba(0,0,0,.4);
-        }
-
-        .mockup-topbar {
-            height: 48px;
-            background: #151B23;
-            border-bottom: 1px solid #252D38;
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
-            gap: 8px;
-        }
-
-        .browser-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #394352;
-        }
-
-        .browser-address {
-            margin-left: auto;
-            margin-right: auto;
-            font-size: 11px;
-            color: #64748B;
-            padding: 6px 45px;
-            background: #0D1117;
-            border-radius: 7px;
-        }
-
-        .mockup-image {
-            width: 100%;
-            height: auto;
-            min-height: 280px;
-            max-height: 700px;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            transition: transform .8s ease;
-        }
-
-        .mockup-frame:hover .mockup-image {
-            transform: scale(1.015);
-        }
-
-        /* =====================================
-           SECTION TITLES
-        ===================================== */
-
-        .section-label {
-            color: #818CF8;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-size: clamp(34px, 5vw, 52px);
-            line-height: 1.15;
-            letter-spacing: -1.5px;
-            font-weight: 600;
-        }
-
-        .section-description {
-            color: #8B949E;
-            font-size: 16px;
-            line-height: 1.9;
-        }
-
-        /* =====================================
-           TASK SECTION
-        ===================================== */
-
-        .task-section {
-            padding-top: 125px;
-            padding-bottom: 125px;
-        }
-
-        .task-card {
-            background: linear-gradient(
-                135deg,
-                #151B23,
-                #111820
-            );
-            border: 1px solid #252D38;
-            border-radius: 24px;
-            padding: 42px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .task-card::after {
-            content: '';
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            background: #4F46E5;
-            filter: blur(120px);
-            opacity: .12;
-            right: -80px;
-            top: -80px;
-            pointer-events: none;
-        }
-
-        .task-number {
-            font-size: 70px;
-            line-height: 1;
-            color: rgba(129,140,248,.15);
-            font-weight: 800;
-        }
-
-        /* =====================================
-           SOLUTIONS
-        ===================================== */
-
-        .solutions-section {
-            padding-top: 100px;
-            padding-bottom: 140px;
-            background: #10161E;
-        }
-
-        .solution-card {
-            background: #151B23;
-            border: 1px solid #252D38;
-            border-radius: 22px;
-            padding: 35px;
-            transition: all .4s ease;
-            height: 100%;
-        }
-
-        .solution-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(79,70,229,.55);
-            box-shadow: 0 25px 60px rgba(0,0,0,.2);
-        }
-
-        .solution-icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 28px;
-            background: rgba(79,70,229,.12);
-            color: #818CF8;
-            transition: transform .35s ease;
-        }
-
-        .solution-card:hover .solution-icon {
-            transform: rotate(-8deg) scale(1.1);
-        }
-
-        .solution-icon svg {
-            width: 25px;
-            height: 25px;
-        }
-
-        /* =====================================
-           RESULT SECTION
-        ===================================== */
-
-        .result-section {
-            padding: 140px 0;
-        }
-
-        .result-card {
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #303946;
-            border-radius: 30px;
-            background:
-                radial-gradient(
-                    ellipse at 90% 20%,
-                    rgba(79,70,229,.2),
-                    transparent 45%
-                ),
-                radial-gradient(
-                    ellipse at 10% 100%,
-                    rgba(13,148,136,.12),
-                    transparent 40%
-                ),
-                #151B23;
-            padding: 70px;
-        }
-
-        .result-mark {
-            color: #818CF8;
-            font-size: 100px;
-            line-height: 1;
-            font-family: 'Playfair Display', serif;
-            opacity: .6;
-        }
-
-        /* =====================================
-           CTA
-        ===================================== */
-
-        .cta-section {
-            padding: 100px 0 130px;
-            background: #10161E;
-        }
-
-        .cta-card {
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-radius: 30px;
-            border: 1px solid #303946;
-            padding: 85px 30px;
-            background:
-                radial-gradient(
-                    ellipse at 50% 100%,
-                    rgba(79,70,229,.17),
-                    transparent 60%
-                ),
-                #151B23;
-        }
-
-        .telegram-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 17px 30px;
-            border-radius: 14px;
-            color: white;
-            font-weight: 700;
-            font-size: 14px;
-            background: linear-gradient(
-                110deg,
-                #4F46E5,
-                #0D9488
-            );
-            box-shadow: 0 12px 35px rgba(79,70,229,.2);
-            transition: all .35s ease;
-        }
-
-        .telegram-button:hover {
-            transform: translateY(-5px) scale(1.03);
-            box-shadow: 0 18px 45px rgba(79,70,229,.35);
-        }
-
-        /* =====================================
-           FOOTER
-        ===================================== */
-
-        .footer {
-            border-top: 1px solid #252D38;
-            padding: 30px 0;
-        }
-
-        /* =====================================
-           RESPONSIVE
-        ===================================== */
-
-        @media(max-width: 768px) {
-
-            .container-custom {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .hero-section {
-                padding-top: 145px;
-                padding-bottom: 55px;
-            }
-
-            .hero-title {
-                letter-spacing: -1.8px;
-            }
-
-            .hero-description {
-                font-size: 16px;
-            }
-
-            .mockup-wrapper {
-                margin-top: 55px;
-            }
-
-            .mockup-frame {
-                border-radius: 15px;
-            }
-
-            .mockup-topbar {
-                height: 38px;
-            }
-
-            .browser-address {
-                padding: 5px 15px;
-            }
-
-            .mockup-image {
-                min-height: 220px;
-            }
-
-            .task-section,
-            .solutions-section {
-                padding-top: 80px;
-                padding-bottom: 85px;
-            }
-
-            .task-card {
-                padding: 28px;
-            }
-
-            .task-number {
-                font-size: 50px;
-            }
-
-            .solution-card {
-                padding: 27px;
-            }
-
-            .result-section {
-                padding: 85px 0;
-            }
-
-            .result-card {
-                padding: 38px 27px;
-                border-radius: 22px;
-            }
-
-            .result-mark {
-                font-size: 65px;
-            }
-
-            .cta-section {
-                padding: 70px 0 90px;
-            }
-
-            .cta-card {
-                padding: 60px 23px;
-            }
-        }
-
-        @media(prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-    </style>
+      }
+    }
+  </script>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #F8FAFC;
+      --ink: #1E293B;
+      --indigo: #4F46E5;
+      --emerald: #0D9488;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #C7D2FE;
+      color: #1E1B4B;
+    }
+
+    .display-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #4F46E5, #0D9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      transition: background .35s ease, box-shadow .35s ease,
+                  padding .35s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(248,250,252,.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 5px 30px rgba(30,41,59,.06);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--indigo);
+      transition: width .3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--indigo);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* BUTTONS */
+
+    .btn-primary {
+      background: var(--indigo);
+      color: white;
+      transition: all .3s ease;
+      box-shadow: 0 8px 24px rgba(79,70,229,.16);
+    }
+
+    .btn-primary:hover {
+      background: #3730A3;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(79,70,229,.23);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #E2E8F0;
+      transition: all .3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      transform: translateY(-3px);
+    }
+
+    .btn-telegram {
+      background: linear-gradient(120deg, #0D9488, #0F766E);
+      color: white;
+      transition: all .3s ease;
+      box-shadow: 0 10px 25px rgba(13,148,136,.2);
+    }
+
+    .btn-telegram:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: 0 15px 32px rgba(13,148,136,.3);
+    }
+
+    /* BACKGROUNDS */
+
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(79,70,229,.09), transparent 35%),
+        radial-gradient(ellipse at 10% 85%, rgba(13,148,136,.07), transparent 35%);
+    }
+
+    .grid-pattern {
+      background-image: linear-gradient(rgba(79,70,229,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(79,70,229,.035) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    /* CARDS */
+
+    .service-card {
+      background: white;
+      border: 1px solid #E9EDF3;
+      border-radius: 24px;
+      transition: all .4s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(79,70,229,.3);
+      box-shadow: 0 24px 60px rgba(30,41,59,.09);
+    }
+
+    .service-icon {
+      transition: transform .4s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid #E9EDF3;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all .4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 25px 65px rgba(30,41,59,.10);
+    }
+
+    .project-visual {
+      transition: transform .6s ease;
+    }
+
+    .project-card:hover .project-visual {
+      transform: scale(1.025);
+    }
+
+    /* PROJECT MOCKUPS */
+
+    .beauty-bg {
+      background: linear-gradient(135deg, #E9D5D0, #D8C8BC, #B5A69A);
+    }
+
+    .auto-bg {
+      background: linear-gradient(135deg, #253C4C, #152C3C, #0F172A);
+    }
+
+    /* ABOUT */
+
+    .about-visual {
+      background: linear-gradient(145deg, #E0E7FF, #CCFBF1);
+    }
+
+    /* FORM */
+
+    .form-field {
+      width: 100%;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 15px 17px;
+      color: #1E293B;
+      font: inherit;
+      font-size: 14px;
+      transition: all .25s ease;
+    }
+
+    .form-field:focus {
+      outline: none;
+      border-color: #4F46E5;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(79,70,229,.08);
+    }
+
+    .form-field::placeholder {
+      color: #94A3B8;
+    }
+
+    /* MOBILE MENU */
+
+    .mobile-menu {
+      display: none;
+      background: rgba(248,250,252,.98);
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    /* DECORATION */
+
+    .floating {
+      animation: floating 6s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #0D9488;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        letter-spacing: -1.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
-    <!-- =====================================
-         HEADER
-    ====================================== -->
+<!-- ==========================================
+     HEADER
+=========================================== -->
 
-    <header class="header" id="header">
+<header id="header" class="site-header fixed top-0 left-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="h-20 flex items-center justify-between">
 
-        <div class="container-custom">
+      <!-- LOGO -->
+      <a href="#home" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo flex items-center justify-center text-white font-bold text-lg">
+          W
+        </div>
+        <span class="font-bold text-xl tracking-tight">
+          Web<span class="text-indigo">Crafts.</span>
+        </span>
+      </a>
 
-            <div class="h-20 flex items-center justify-between">
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-600">
+        <a href="#home" class="nav-link">Главная</a>
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#portfolio" class="nav-link">Портфолио</a>
+        <a href="#about" class="nav-link">Обо мне</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
 
-                <!-- LOGO -->
-                <a href="../" class="text-xl md:text-2xl font-bold tracking-tight">
-                    <span class="text-white">&lt;</span>Web
-                    <span class="text-indigo-400">Crafts</span>
-                    <span class="text-white">/&gt;</span>
-                </a>
+      <!-- CTA -->
+      <a href="#contacts"
+         class="hidden sm:inline-flex btn-primary px-6 py-3 rounded-xl text-sm font-semibold">
+        Обсудить проект <span class="ml-2">↗</span>
+      </a>
 
-                <!-- BACK BUTTON -->
-                <a href="../#portfolio" class="back-button">
+      <!-- BURGER -->
+      <button id="burger"
+              class="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200"
+              aria-label="Открыть меню"
+              aria-expanded="false">
+        <span class="line1 w-5 h-0.5 bg-slate-800 transition-all"></span>
+        <span class="line2 w-5 h-0.5 bg-slate-800 transition-all"></span>
+        <span class="line3 w-5 h-0.5 bg-slate-800 transition-all"></span>
+      </button>
 
-                    <span class="text-lg">←</span>
+    </div>
+  </div>
 
-                    <span class="hidden sm:inline">
-                        Назад в портфолио
-                    </span>
+  <!-- MOBILE NAV -->
+  <nav id="mobileMenu" class="mobile-menu flex-col px-6 py-6 gap-5 lg:hidden">
+    <a href="#home" class="font-medium text-slate-700">Главная</a>
+    <a href="#services" class="font-medium text-slate-700">Услуги</a>
+    <a href="#portfolio" class="font-medium text-slate-700">Портфолио</a>
+    <a href="#about" class="font-medium text-slate-700">Обо мне</a>
+    <a href="#contacts" class="font-medium text-indigo">Обсудить проект ↗</a>
+  </nav>
+</header>
 
-                    <span class="sm:hidden">
-                        Назад
-                    </span>
 
-                </a>
+<!-- ==========================================
+     HERO
+=========================================== -->
 
-            </div>
+<section id="home" class="hero-bg relative min-h-screen pt-32 pb-24 flex items-center overflow-hidden">
+
+  <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+
+  <div class="absolute top-40 right-10 lg:right-32 w-64 h-64 bg-indigo/5 blur-3xl rounded-full"></div>
+  <div class="absolute bottom-10 left-0 w-64 h-64 bg-emerald/5 blur-3xl rounded-full"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full relative z-10">
+
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-8">
+
+        <div data-aos="fade-up"
+             class="inline-flex items-center gap-3 bg-white border border-slate-200 shadow-sm rounded-full px-4 py-2 mb-9">
+          <span class="dot"></span>
+          <span class="text-xs sm:text-sm text-slate-600 font-medium">
+            Веб-разработка · Дизайн · Автоматизация
+          </span>
+        </div>
+
+        <h1 data-aos="fade-up"
+            data-aos-delay="100"
+            class="hero-title text-5xl sm:text-6xl lg:text-7xl xl:text-[82px] leading-[1.08] font-semibold tracking-tight text-ink mb-8">
+
+          Создаю сайты,<br>
+          которые <span class="gradient-text display-font italic">приводят</span><br>
+          клиентов.
+
+        </h1>
+
+        <p data-aos="fade-up"
+           data-aos-delay="200"
+           class="text-lg md:text-xl leading-relaxed text-slate-500 max-w-2xl mb-10">
+
+          Разрабатываю современные сайты для бизнеса,
+          которые помогают привлекать клиентов, собирать заявки
+          и автоматизировать общение с аудиторией.
+
+        </p>
+
+        <div data-aos="fade-up"
+             data-aos-delay="300"
+             class="flex flex-col sm:flex-row gap-4">
+
+          <a href="#portfolio"
+             class="btn-primary px-8 py-4 rounded-xl font-semibold text-center">
+            Посмотреть работы <span class="ml-2">↗</span>
+          </a>
+
+          <a href="#services"
+             class="btn-secondary px-8 py-4 rounded-xl font-semibold text-center">
+            Мои услуги
+          </a>
 
         </div>
 
-    </header>
-
-
-    <!-- =====================================
-         HERO
-    ====================================== -->
-
-    <main>
-
-        <section class="hero-section">
-
-            <div class="grid-background"></div>
-
-            <div class="container-custom relative z-10">
-
-                <!-- CASE LABEL -->
-                <div data-aos="fade-up" class="mb-9">
-
-                    <div class="case-label">
-
-                        <span class="case-dot"></span>
-
-                        КЕЙС 01 · BEAUTY / SERVICES
-
-                    </div>
-
-                </div>
-
-
-                <!-- TITLE -->
-                <div data-aos="fade-up" data-aos-delay="100">
-
-                    <h1 class="hero-title mb-8">
-
-                        Сайт для<br>
-
-                        <span class="gradient-text display-font italic">
-                            бьюти-мастера.
-                        </span>
-
-                    </h1>
-
-                </div>
-
-
-                <!-- DESCRIPTION -->
-                <div data-aos="fade-up" data-aos-delay="200">
-
-                    <p class="hero-description">
-
-                        Современный сайт с акцентом на эстетику,
-                        доверие и удобную онлайн-запись.
-
-                        Продуманный дизайн, понятная структура
-                        и комфортное взаимодействие с клиентами.
-
-                    </p>
-
-                </div>
-
-
-                <!-- PROJECT INFO -->
-                <div data-aos="fade-up"
-                     data-aos-delay="300"
-                     class="flex flex-wrap gap-10 mt-12 pt-8 border-t border-border max-w-2xl">
-
-                    <div>
-                        <p class="text-xs text-muted mb-2 uppercase tracking-wider">
-                            Направление
-                        </p>
-                        <p class="text-sm font-semibold text-white">
-                            Beauty / Services
-                        </p>
-                    </div>
-
-                    <div>
-                        <p class="text-xs text-muted mb-2 uppercase tracking-wider">
-                            Тип проекта
-                        </p>
-                        <p class="text-sm font-semibold text-white">
-                            Landing Page
-                        </p>
-                    </div>
-
-                    <div>
-                        <p class="text-xs text-muted mb-2 uppercase tracking-wider">
-                            Реализация
-                        </p>
-                        <p class="text-sm font-semibold text-white">
-                            Design & Development
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <!-- PROJECT MOCKUP -->
-                <div class="mockup-wrapper" data-aos="fade-up" data-aos-delay="200">
-
-                    <div class="mockup-glow"></div>
-
-                    <div class="mockup-frame">
-
-                        <!-- BROWSER TOPBAR -->
-                        <div class="mockup-topbar">
-
-                            <span class="browser-dot"></span>
-                            <span class="browser-dot"></span>
-                            <span class="browser-dot"></span>
-
-                            <div class="browser-address">
-                                beauty-studio.ru
-                            </div>
-
-                        </div>
-
-                        <!-- IMAGE -->
-                        <img
-                            class="mockup-image"
-                            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&auto=format&fit=crop&q=85"
-                            alt="Современный интерьер салона красоты"
-                            fetchpriority="high">
-
-                    </div>
-
-                    <p class="text-center text-xs text-muted mt-5">
-                        Визуальная концепция проекта · Beauty Studio
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             CLIENT TASK
-        ====================================== -->
-
-        <section class="task-section">
-
-            <div class="container-custom">
-
-                <div class="grid lg:grid-cols-12 gap-12 items-center">
-
-                    <!-- LEFT -->
-                    <div class="lg:col-span-4" data-aos="fade-up">
-
-                        <p class="section-label">
-                            01 / ЗАДАЧА
-                        </p>
-
-                        <h2 class="section-title display-font">
-
-                            Задача<br>
-                            клиента<span class="text-indigo-400">.</span>
-
-                        </h2>
-
-                    </div>
-
-
-                    <!-- RIGHT -->
-                    <div class="lg:col-span-8" data-aos="fade-up" data-aos-delay="150">
-
-                        <div class="task-card">
-
-                            <div class="flex justify-between items-start mb-8">
-
-                                <div class="w-12 h-12 rounded-2xl bg-indigo/15 flex items-center justify-center text-indigo-400">
-
-                                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-
-                                        <circle cx="12" cy="12" r="9"></circle>
-                                        <path d="M12 8v4l3 2"></path>
-
-                                    </svg>
-
-                                </div>
-
-                                <span class="task-number">01</span>
-
-                            </div>
-
-
-                            <h3 class="text-2xl md:text-3xl font-semibold mb-6 leading-snug">
-
-                                Бизнесу нужен был собственный
-                                инструмент для привлечения клиентов.
-
-                            </h3>
-
-
-                            <p class="section-description">
-
-                                До разработки сайта мастер принимал
-                                обращения преимущественно по телефону
-                                и через социальные сети.
-
-                                У потенциальных клиентов не было
-                                единого места, где можно посмотреть
-                                услуги, познакомиться с мастером
-                                и удобно записаться.
-
-                            </p>
-
-
-                            <div class="mt-8 pt-7 border-t border-border grid sm:grid-cols-2 gap-6">
-
-                                <div>
-
-                                    <p class="text-xs text-muted uppercase tracking-wider mb-2">
-                                        Проблема №1
-                                    </p>
-
-                                    <p class="text-sm font-medium text-slate-300">
-                                        Отсутствие единой площадки
-                                        с информацией об услугах.
-                                    </p>
-
-                                </div>
-
-                                <div>
-
-                                    <p class="text-xs text-muted uppercase tracking-wider mb-2">
-                                        Проблема №2
-                                    </p>
-
-                                    <p class="text-sm font-medium text-slate-300">
-                                        Неудобный процесс записи
-                                        и обработки обращений.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             WHAT WAS DONE
-        ====================================== -->
-
-        <section class="solutions-section">
-
-            <div class="container-custom">
-
-                <div class="max-w-2xl mb-16" data-aos="fade-up">
-
-                    <p class="section-label">
-                        02 / РЕАЛИЗАЦИЯ
-                    </p>
-
-                    <h2 class="section-title display-font mb-7">
-
-                        Что было<br>
-                        <span class="gradient-text italic">сделано.</span>
-
-                    </h2>
-
-                    <p class="section-description">
-
-                        Каждый элемент сайта продуман с точки
-                        зрения удобства пользователя, визуальной
-                        эстетики и бизнес-задач мастера.
-
-                    </p>
-
-                </div>
-
-
-                <!-- SOLUTIONS GRID -->
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-
-                    <!-- CARD 1 -->
-                    <div class="solution-card"
-                         data-aos="fade-up">
-
-                        <div class="solution-icon">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-
-                                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                                <path d="M3 9h18M9 21V9"></path>
-                                <path d="M13 13h4M13 17h4"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <p class="text-xs text-indigo-400 font-bold tracking-widest mb-4">
-                            01 / DESIGN
-                        </p>
-
-                        <h3 class="text-xl font-bold mb-4">
-                            Разработка дизайна
-                        </h3>
-
-                        <p class="text-sm text-muted leading-7">
-
-                            Создан визуальный стиль, который
-                            передаёт атмосферу бьюти-сферы:
-                            эстетика, мягкие тона, аккуратная
-                            типографика и визуальная гармония.
-
-                        </p>
-
-                    </div>
-
-
-                    <!-- CARD 2 -->
-                    <div class="solution-card"
-                         data-aos="fade-up"
-                         data-aos-delay="100">
-
-                        <div class="solution-icon"
-                             style="background:rgba(13,148,136,.12); color:#2DD4BF;">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-
-                                <rect x="3" y="4" width="18" height="13" rx="2"></rect>
-                                <path d="M8 21h8M12 17v4"></path>
-                                <path d="M7 8h10M7 12h6"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <p class="text-xs text-emerald-400 font-bold tracking-widest mb-4">
-                            02 / DEVELOPMENT
-                        </p>
-
-                        <h3 class="text-xl font-bold mb-4">
-                            Адаптивная верстка
-                        </h3>
-
-                        <p class="text-sm text-muted leading-7">
-
-                            Реализована корректная работа сайта
-                            на смартфонах, планшетах и компьютерах.
-                            Оптимизирована структура и загрузка
-                            страниц.
-
-                        </p>
-
-                    </div>
-
-
-                    <!-- CARD 3 -->
-                    <div class="solution-card"
-                         data-aos="fade-up"
-                         data-aos-delay="200">
-
-                        <div class="solution-icon"
-                             style="background:rgba(13,148,136,.12); color:#2DD4BF;">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-
-                                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
-                                <path d="M16 2v4M8 2v4M3 10h18"></path>
-                                <path d="M8 14h2M8 17h5"></path>
-
-                            </svg>
-
-                        </div>
-
-                        <p class="text-xs text-emerald-400 font-bold tracking-widest mb-4">
-                            03 / AUTOMATION
-                        </p>
-
-                        <h3 class="text-xl font-bold mb-4">
-                            Онлайн-запись
-                        </h3>
-
-                        <p class="text-sm text-muted leading-7">
-
-                            Предусмотрен удобный сценарий записи
-                            на услуги с возможностью интеграции
-                            с сервисами онлайн-записи и социальными
-                            сетями.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             RESULT
-        ====================================== -->
-
-        <section class="result-section">
-
-            <div class="container-custom">
-
-                <div class="result-card" data-aos="fade-up">
-
-                    <div class="grid lg:grid-cols-12 gap-10 items-center">
-
-                        <div class="lg:col-span-2 hidden lg:block">
-
-                            <div class="result-mark">“</div>
-
-                        </div>
-
-
-                        <div class="lg:col-span-10">
-
-                            <p class="section-label">
-                                03 / РЕЗУЛЬТАТ
-                            </p>
-
-
-                            <h2 class="display-font text-3xl md:text-4xl lg:text-5xl leading-tight mb-8">
-
-                                У мастера появился удобный
-                                цифровой инструмент, который
-                                <span class="gradient-text italic">
-                                    работает 24/7.
-                                </span>
-
-                            </h2>
-
-
-                            <p class="section-description max-w-2xl">
-
-                                Теперь потенциальный клиент может
-                                в любое время познакомиться с услугами,
-                                изучить информацию о мастере и перейти
-                                к записи.
-
-                                Сайт формирует первое впечатление
-                                о специалисте и делает взаимодействие
-                                с бизнесом проще.
-
-                            </p>
-
-
-                            <div class="grid sm:grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
-
-                                <div>
-
-                                    <div class="text-2xl font-bold text-white mb-2">
-                                        24/7
-                                    </div>
-
-                                    <p class="text-xs text-muted">
-                                        Доступность информации
-                                    </p>
-
-                                </div>
-
-
-                                <div>
-
-                                    <div class="text-2xl font-bold text-white mb-2">
-                                        Mobile
-                                    </div>
-
-                                    <p class="text-xs text-muted">
-                                        Удобство на смартфонах
-                                    </p>
-
-                                </div>
-
-
-                                <div>
-
-                                    <div class="text-2xl font-bold text-white mb-2">
-                                        Online
-                                    </div>
-
-                                    <p class="text-xs text-muted">
-                                        Путь к записи через сайт
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             CTA
-        ====================================== -->
-
-        <section class="cta-section">
-
-            <div class="container-custom">
-
-                <div class="cta-card" data-aos="fade-up">
-
-                    <!-- DECORATION -->
-                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-72 bg-indigo/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-
-                    <div class="relative z-10">
-
-                        <div class="case-label mb-8">
-
-                            <span class="case-dot"></span>
-
-                            ВАШ ПРОЕКТ МОЖЕТ БЫТЬ СЛЕДУЮЩИМ
-
-                        </div>
-
-
-                        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl leading-tight mb-7">
-
-                            Хочу такой же<br>
-
-                            <span class="gradient-text italic">
-                                сайт.
-                            </span>
-
-                        </h2>
-
-
-                        <p class="text-muted text-base md:text-lg max-w-xl mx-auto leading-8 mb-10">
-
-                            Расскажите о своём бизнесе и задачах.
-                            Обсудим идею, подберём подходящее решение
-                            и создадим сайт, который будет работать
-                            на развитие вашего дела.
-
-                        </p>
-
-
-                        <!-- TELEGRAM BUTTON -->
-                        <a
-                            href="https://t.me/RFmajorka"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="telegram-button">
-
-                            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-
-                                <path d="M21.5 3.5L18.3 20c-.2 1.1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.4-.1-.6-.6-.2L7.8 14l-4.6-1.4c-1-.3-1-1 .2-1.5L20.7 4c.8-.3 1.2.2.8 1z"/>
-
-                            </svg>
-
-                            Обсудить проект в Telegram
-
-                            <span>↗</span>
-
-                        </a>
-
-
-                        <p class="text-xs text-slate-500 mt-6">
-                            Telegram: @RFmajorka
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
-
-    <footer class="footer">
-
-        <div class="container-custom">
-
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-
-                <a href="../" class="text-lg font-bold">
-
-                    <span class="text-white">&lt;</span>Web
-                    <span class="text-indigo-400">Crafts</span>
-                    <span class="text-white">/&gt;</span>
-
-                </a>
-
-
-                <p class="text-xs text-muted text-center">
-
-                    Создаю сайты, которые помогают бизнесу расти.
-
-                </p>
-
-
-                <div class="flex items-center gap-2 text-xs text-muted">
-
-                    © <span id="year"></span> Web Crafts
-
-                    <span class="w-1 h-1 rounded-full bg-emerald"></span>
-
-                    Made with purpose.
-
-                </div>
-
-            </div>
+        <div data-aos="fade-up"
+             data-aos-delay="400"
+             class="mt-16 pt-8 border-t border-slate-200 flex flex-wrap gap-x-12 gap-y-5">
+
+          <div>
+            <p class="text-2xl font-bold text-ink">01</p>
+            <p class="text-sm text-slate-500 mt-1">Индивидуальный подход</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-ink">02</p>
+            <p class="text-sm text-slate-500 mt-1">Продуманный UX/UI</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-ink">03</p>
+            <p class="text-sm text-slate-500 mt-1">Автоматизация заявок</p>
+          </div>
 
         </div>
 
-    </footer>
+      </div>
+
+      <!-- RIGHT DECORATIVE VISUAL -->
+      <div class="lg:col-span-4 hidden lg:block" data-aos="fade-left" data-aos-delay="300">
+
+        <div class="relative floating">
+
+          <div class="absolute inset-0 bg-indigo/10 rounded-[40px] blur-3xl"></div>
+
+          <div class="relative bg-white rounded-[32px] p-5 shadow-2xl border border-white">
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+              </div>
+              <span class="text-xs text-slate-400">your-business.ru</span>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-teal-50 p-6 mb-5">
+              <div class="text-xs text-indigo font-bold tracking-widest mb-4">
+                DIGITAL EXPERIENCE
+              </div>
+              <div class="display-font text-3xl text-ink leading-tight mb-5">
+                Ваш бизнес.<br>
+                Новые возможности.
+              </div>
+              <div class="w-28 h-9 bg-indigo rounded-lg"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-slate-50 p-4 rounded-xl">
+                <div class="w-7 h-7 bg-indigo/10 rounded-lg mb-3"></div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+                <div class="h-2 w-10 bg-slate-100 rounded-full mt-2"></div>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl">
+                <div class="w-7 h-7 bg-teal-100 rounded-lg mb-3"></div>
+                <div class="h-2 w-16 bg-slate-200 rounded-full"></div>
+                <div class="h-2 w-10 bg-slate-100 rounded-full mt-2"></div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Новая заявка</p>
+                <p class="text-sm font-bold text-ink mt-1">Клиент заинтересован</p>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-emerald/10 text-emerald flex items-center justify-center">
+                ✓
+              </div>
+            </div>
+
+          </div>
+
+          <div class="absolute -bottom-6 -left-10 bg-white rounded-2xl shadow-xl px-5 py-4 border border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 bg-emerald/10 rounded-xl flex items-center justify-center text-emerald">
+                ↗
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Фокус работы</p>
+                <p class="text-sm font-bold">Результат для бизнеса</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
+<!-- ==========================================
+     SERVICES
+=========================================== -->
 
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<section id="services" class="py-28 lg:py-36 bg-white">
 
-    <script>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-        // AOS INITIALIZATION
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
 
-        AOS.init({
+      <div data-aos="fade-up">
+        <p class="text-indigo uppercase tracking-[.2em] text-xs font-bold mb-5">
+          ЧЕМ Я МОГУ ПОМОЧЬ
+        </p>
 
-            duration: 900,
+        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
+          Мои услуги<span class="text-indigo">.</span>
+        </h2>
+      </div>
 
-            easing: 'ease-out-cubic',
+      <p data-aos="fade-up" data-aos-delay="100"
+         class="text-slate-500 max-w-md leading-7">
+        От первой идеи до готового инструмента,
+        который помогает вашему бизнесу развиваться в интернете.
+      </p>
 
-            once: true,
+    </div>
 
-            offset: 80,
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            delay: 0,
+      <!-- CARD 1 -->
+      <div data-aos="fade-up" class="service-card p-8 lg:p-9">
 
-            mirror: false
+        <div class="service-icon w-14 h-14 bg-indigo/10 rounded-2xl flex items-center justify-center text-indigo mb-9">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 9h18M8 4v5"/>
+            <path d="M7 14h4M7 17h8"/>
+          </svg>
+        </div>
 
-        });
+        <h3 class="text-2xl font-bold mb-4">Сайт-визитка</h3>
+
+        <p class="text-slate-500 leading-7 text-sm">
+          Компактный и стильный сайт, который презентует
+          вашу компанию, услуги, преимущества и контакты.
+          Всё самое важное в одном месте.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для бизнеса и экспертов</span>
+          <span class="text-indigo text-xl">↗</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div data-aos="fade-up" data-aos-delay="100" class="service-card p-8 lg:p-9">
+
+        <div class="service-icon w-14 h-14 bg-emerald/10 rounded-2xl flex items-center justify-center text-emerald mb-9">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 5h16v14H4z"/>
+            <path d="M8 9h8M8 13h5"/>
+            <path d="M15 17l2 2 4-5"/>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4">Landing Page</h3>
+
+        <p class="text-slate-500 leading-7 text-sm">
+          Одностраничный сайт с продуманной структурой,
+          сильным предложением и понятными призывами
+          к действию. Создан для получения заявок.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для привлечения клиентов</span>
+          <span class="text-indigo text-xl">↗</span>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div data-aos="fade-up" data-aos-delay="200" class="service-card p-8 lg:p-9">
+
+        <div class="service-icon w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center text-violet-600 mb-9">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/>
+            <path d="M19 16v5M16.5 18.5h5"/>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4">Автоматизация и боты</h3>
+
+        <p class="text-slate-500 leading-7 text-sm">
+          Формы заявок, Telegram-боты, онлайн-запись
+          и автоматические уведомления. Помогаю
+          сократить рутину и не терять обращения.
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для экономии времени</span>
+          <span class="text-indigo text-xl">↗</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
-        // HEADER SCROLL EFFECT
+<!-- ==========================================
+     PORTFOLIO
+=========================================== -->
 
-        const header = document.getElementById('header');
+<section id="portfolio" class="py-28 lg:py-36 bg-paper">
 
-        function updateHeader() {
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-            if (window.scrollY > 40) {
+    <div data-aos="fade-up" class="mb-16">
+      <p class="text-indigo uppercase tracking-[.2em] text-xs font-bold mb-5">
+        ИЗБРАННЫЕ ПРОЕКТЫ
+      </p>
 
-                header.classList.add('scrolled');
+      <h2 class="display-font text-4xl md:text-5xl lg:text-6xl text-ink">
+        Мои работы<span class="text-indigo">.</span>
+      </h2>
+    </div>
 
-            } else {
+    <div class="grid lg:grid-cols-2 gap-8">
 
-                header.classList.remove('scrolled');
+      <!-- PROJECT 1 -->
+      <article data-aos="fade-up" class="project-card">
 
-            }
+        <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
-        }
+          <div class="project-visual h-full flex items-center justify-center">
 
-        window.addEventListener(
-            'scroll',
-            updateHeader,
-            { passive: true }
-        );
+            <div class="bg-[#FBF7F2] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-[#413A37]">
 
-        updateHeader();
+              <div class="flex justify-between items-center text-xs mb-8">
+                <span class="font-bold tracking-widest">ELENA STUDIO</span>
+                <span>MENU ☰</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 h-[78%]">
+
+                <div class="flex flex-col justify-center">
+                  <p class="text-[9px] tracking-[.2em] mb-3">BEAUTY & CARE</p>
+                  <h3 class="display-font text-3xl md:text-4xl leading-tight">
+                    Красота<br>в деталях.
+                  </h3>
+                  <p class="text-[9px] mt-3 text-gray-500">Индивидуальный подход к каждому</p>
+                  <div class="mt-5 bg-[#413A37] text-white rounded-full px-4 py-2 text-[9px] w-fit">
+                    ЗАПИСАТЬСЯ
+                  </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&auto=format&fit=crop&q=85"
+                    alt="Интерьер салона красоты"
+                    class="w-full h-full object-cover"
+                    loading="lazy">
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <div class="absolute top-5 right-5 bg-white/80 backdrop-blur rounded-full px-4 py-2 text-xs font-semibold">
+            BEAUTY
+          </div>
+
+        </div>
+
+        <div class="p-7 md:p-9">
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 01</span>
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="text-xs text-slate-400">Beauty / Services</span>
+          </div>
+
+          <h3 class="text-2xl md:text-3xl font-bold mb-5">
+            Сайт для бьюти-мастера
+          </h3>
+
+          <p class="text-slate-500 text-sm leading-7 mb-6">
+            Элегантный сайт для специалиста в сфере красоты.
+            Акцент на визуальной подаче услуг, доверии
+            и удобстве взаимодействия с клиентом.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+
+            <div class="bg-slate-50 rounded-xl p-4">
+              <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
+              <p class="text-sm font-semibold text-ink">
+                Презентация услуг и привлечение записей.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4">
+              <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
+              <p class="text-sm font-semibold text-ink">
+                Онлайн-запись и интеграция с соцсетями.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Адаптивный дизайн</span>
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Онлайн-запись</span>
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Соцсети</span>
+          </div>
+
+        </div>
+      </article>
 
 
-        // CURRENT YEAR
+      <!-- PROJECT 2 -->
+      <article data-aos="fade-up" data-aos-delay="150" class="project-card">
 
-        document.getElementById('year').textContent =
-            new Date().getFullYear();
+        <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
+
+          <div class="project-visual h-full flex items-center justify-center">
+
+            <div class="bg-[#F8FAFC] w-full max-w-md h-full rounded-2xl shadow-2xl p-5 md:p-7 text-slate-800">
+
+              <div class="flex justify-between items-center text-xs mb-7">
+                <span class="font-extrabold tracking-widest">GARAGE.PRO</span>
+                <span class="text-emerald font-bold">АВТОСЕРВИС</span>
+              </div>
+
+              <div class="relative h-[80%] rounded-xl overflow-hidden">
+
+                <img
+                  src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&auto=format&fit=crop&q=85"
+                  alt="Автомобиль в автосервисе"
+                  class="w-full h-full object-cover"
+                  loading="lazy">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+
+                <div class="absolute bottom-5 left-5 right-5 text-white">
+                  <p class="text-[9px] text-teal-300 tracking-widest mb-2">ЗАЩИТА АВТОМОБИЛЯ</p>
+                  <h3 class="text-2xl md:text-3xl font-bold leading-tight">
+                    Забота о вашем автомобиле.
+                  </h3>
+                  <div class="mt-4 bg-emerald text-white text-[9px] font-bold rounded-full px-4 py-2 inline-block">
+                    ОСТАВИТЬ ЗАЯВКУ
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <div class="absolute top-5 right-5 bg-white/10 backdrop-blur text-white rounded-full px-4 py-2 text-xs font-semibold">
+            AUTOMOTIVE
+          </div>
+
+        </div>
+
+        <div class="p-7 md:p-9">
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 02</span>
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="text-xs text-slate-400">Auto / Service</span>
+          </div>
+
+          <h3 class="text-2xl md:text-3xl font-bold mb-5">
+            Сайт для СТО / Антикор
+          </h3>
+
+          <p class="text-slate-500 text-sm leading-7 mb-6">
+            Современный сайт автосервиса с акцентом на услугах,
+            преимуществах и быстром обращении.
+            Структура помогает клиенту понять предложение
+            и оставить заявку.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+
+            <div class="bg-slate-50 rounded-xl p-4">
+              <p class="text-xs text-slate-400 mb-2">ЗАДАЧА</p>
+              <p class="text-sm font-semibold text-ink">
+                Презентация услуг и сбор обращений.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4">
+              <p class="text-xs text-slate-400 mb-2">РЕШЕНИЕ</p>
+              <p class="text-sm font-semibold text-ink">
+                Форма заявки с отправкой в Telegram.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">UX/UI</span>
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Сбор заявок</span>
+            <span class="text-xs bg-indigo/5 text-indigo px-3 py-2 rounded-full">Telegram</span>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
 
-    </script>
+<!-- ==========================================
+     ABOUT
+=========================================== -->
+
+<section id="about" class="py-28 lg:py-36 bg-white">
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <div data-aos="fade-up">
+
+        <p class="text-indigo uppercase tracking-[.2em] text-xs font-bold mb-5">
+          ОБО МНЕ
+        </p>
+
+        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl leading-tight mb-9">
+          Понимаю бизнес.<br>
+          Создаю <span class="gradient-text italic">решения.</span>
+        </h2>
+
+        <p class="text-slate-600 text-lg leading-8 mb-6">
+          Я начинал с продвижения бизнеса на картах
+          (Яндекс, 2ГИС), поэтому знаю, как привлекать клиентов.
+          Теперь я создаю сайты, которые работают как полноценный
+          менеджер по продажам 24/7.
+        </p>
+
+        <p class="text-slate-500 leading-8 mb-9">
+          Для меня разработка — это не только код и визуальная
+          составляющая. Это понимание аудитории, грамотная структура,
+          удобство взаимодействия и продуманный путь клиента
+          от первого знакомства с компанией до обращения.
+        </p>
+
+        <a href="#contacts"
+           class="inline-flex items-center gap-3 text-indigo font-bold group">
+          Давайте работать вместе
+          <span class="transition-transform group-hover:translate-x-2">→</span>
+        </a>
+
+      </div>
+
+      <div data-aos="fade-left" class="relative">
+
+        <div class="about-visual rounded-[32px] p-8 md:p-12 min-h-[440px] relative overflow-hidden">
+
+          <div class="absolute top-0 right-0 w-72 h-72 bg-white/40 blur-3xl rounded-full"></div>
+
+          <div class="relative z-10">
+
+            <div class="text-xs font-bold tracking-[.2em] text-indigo mb-5">
+              MY PHILOSOPHY
+            </div>
+
+            <div class="display-font text-4xl md:text-5xl leading-tight text-slate-800 mb-12">
+              Хороший сайт<br>
+              начинается<br>
+              с понимания<br>
+              <span class="italic text-indigo">клиента.</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+              <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-indigo text-xl shadow-sm">
+                ✳
+              </div>
+
+              <div>
+                <p class="font-bold text-slate-800">Web Crafts</p>
+                <p class="text-sm text-slate-500">Design with purpose.</p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="absolute -bottom-12 -right-10 w-64 h-64 border-[35px] border-white/30 rounded-full"></div>
+
+        </div>
+
+        <div class="absolute -bottom-6 -left-5 bg-white rounded-2xl shadow-xl p-5 border border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald/10 rounded-xl flex items-center justify-center text-emerald text-lg">
+              ✓
+            </div>
+            <div>
+              <p class="text-sm font-bold">Подход с фокусом</p>
+              <p class="text-xs text-slate-400">На результат бизнеса</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     CTA / CONTACTS
+=========================================== -->
+
+<section id="contacts" class="py-28 lg:py-36 bg-paper">
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+      <div data-aos="fade-up">
+
+        <p class="text-indigo uppercase tracking-[.2em] text-xs font-bold mb-5">
+          СЛЕДУЮЩИЙ ШАГ
+        </p>
+
+        <h2 class="display-font text-4xl md:text-5xl lg:text-6xl leading-tight mb-8">
+          Давайте обсудим<br>
+          ваш <span class="gradient-text italic">проект.</span>
+        </h2>
+
+        <p class="text-slate-500 text-lg leading-8 max-w-md mb-10">
+          Расскажите, чем занимается ваш бизнес
+          и какой сайт вам нужен. Вместе найдём
+          решение, которое будет работать на ваши цели.
+        </p>
+
+        <!-- TELEGRAM CTA -->
+        <a href="https://t.me/RFmajorka"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-telegram inline-flex items-center gap-4 rounded-2xl px-7 py-5">
+
+          <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.5 3.5L18.3 20c-.2 1.1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.4-.1-.6-.6-.2L7.8 14l-4.6-1.4c-1-.3-1-1 .2-1.5L20.7 4c.8-.3 1.2.2.8 1z"/>
+            </svg>
+          </div>
+
+          <div>
+            <p class="text-xs text-white/70">Быстрая связь</p>
+            <p class="font-bold text-lg">Написать в Telegram ↗</p>
+          </div>
+
+        </a>
+
+        <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-500">
+          <a href="https://t.me/RFmajorka" target="_blank" rel="noopener noreferrer" class="hover:text-indigo transition">
+            Telegram
+          </a>
+          <a href="https://wa.me/000000000000" target="_blank" rel="noopener noreferrer" class="hover:text-indigo transition">
+            WhatsApp
+          </a>
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: FORM -->
+      <div data-aos="fade-up" data-aos-delay="150">
+
+        <div class="bg-white rounded-[28px] p-7 md:p-10 border border-slate-100 shadow-[0_20px_70px_rgba(30,41,59,.05)]">
+
+          <h3 class="text-2xl font-bold mb-3">
+            Расскажите о проекте
+          </h3>
+
+          <p class="text-slate-400 text-sm mb-9">
+            Заполните форму — я свяжусь с вами.
+          </p>
+
+          <form id="contactForm" class="space-y-6">
+
+            <div>
+              <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">
+                Ваше имя
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-field"
+                placeholder="Как к вам обращаться?"
+                required
+                maxlength="100">
+            </div>
+
+            <div>
+              <label for="contact" class="block text-sm font-semibold text-slate-700 mb-2">
+                Телефон или Telegram
+              </label>
+              <input
+                type="text"
+                id="contact"
+                name="contact"
+                class="form-field"
+                placeholder="+7 900 000-00-00 или @username"
+                required
+                maxlength="150">
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">
+                Кратко о задаче
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                class="form-field resize-none"
+                placeholder="Какой сайт вам нужен?"
+                maxlength="2000"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn-primary w-full rounded-xl py-4 font-bold">
+              Отправить заявку <span class="ml-2">↗</span>
+            </button>
+
+            <p id="formStatus" class="text-xs text-slate-400 leading-5" role="status" aria-live="polite">
+              Нажимая кнопку, вы соглашаетесь на использование
+              указанных данных для связи с вами.
+            </p>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     FOOTER
+=========================================== -->
+
+<footer class="bg-white border-t border-slate-100 py-9">
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+      <a href="#home" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-indigo flex items-center justify-center text-white font-bold">
+          W
+        </div>
+        <span class="font-bold text-lg">
+          Web<span class="text-indigo">Crafts.</span>
+        </span>
+      </a>
+
+      <p class="text-sm text-slate-400 text-center">
+        Создаю сайты, которые помогают бизнесу расти.
+      </p>
+
+      <p class="text-xs text-slate-400">
+        © <span id="year"></span> Web Crafts. Все права защищены.
+      </p>
+
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+  // 1. AOS INITIALIZATION
+
+  AOS.init({
+    duration: 900,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80,
+    delay: 0,
+    mirror: false
+  });
+
+
+  // 2. HEADER SCROLL EFFECT
+
+  const header = document.getElementById('header');
+
+  function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+
+  // 3. MOBILE MENU
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+
+    burger.querySelector('.line1').style.transform = '';
+    burger.querySelector('.line3').style.transform = '';
+    burger.querySelector('.line2').style.opacity = '1';
+  }
+
+  burger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+
+    burger.setAttribute('aria-expanded', String(isOpen));
+
+    burger.querySelector('.line1').style.transform =
+      isOpen ? 'translateY(4px) rotate(45deg)' : '';
+
+    burger.querySelector('.line3').style.transform =
+      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
+
+    burger.querySelector('.line2').style.opacity =
+      isOpen ? '0' : '1';
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+
+  // 4. CURRENT YEAR
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+
+  // 5. CONTACT FORM
+
+  const form = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  // Telegram username
+  const telegramUsername = 'RFmajorka';
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !contact) return;
+
+    const text = [
+      'Здравствуйте! Новая заявка с сайта Web Crafts.',
+      '',
+      'Имя: ' + name,
+      'Контакт: ' + contact,
+      'Задача: ' + (message || 'Не указана')
+    ].join('\n');
+
+    const telegramUrl =
+      'https://t.me/' + encodeURIComponent(telegramUsername) +
+      '?text=' + encodeURIComponent(text);
+
+    window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+
+    formStatus.textContent =
+      'Открылся Telegram с подготовленным сообщением. Проверьте текст и отправьте его.';
+
+    formStatus.classList.remove('text-red-500');
+    form.reset();
+  });
+
+</script>
 
 </body>
 </html>

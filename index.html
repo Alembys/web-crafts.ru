@@ -41,6 +41,20 @@
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
   <style>
+    /* Prevent horizontal page overflow on iOS Safari and Telegram WebView. */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      position: relative;
+    }
+    @supports (overflow: clip) {
+      html, body {
+        overflow-x: clip;
+      }
+    }
+
     :root {
       --paper: #F8FAFC;
       --ink: #1E293B;
@@ -310,7 +324,7 @@
 </style>
 </head>
 
-<body>
+<body class="overflow-x-hidden">
 
 <!-- ==========================================
      HEADER
@@ -325,7 +339,7 @@
           W
         </div>
         <span class="font-bold text-xl tracking-tight">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 
@@ -917,7 +931,7 @@
             <div class="flex items-center gap-4">
 
               <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-indigo text-xl shadow-sm">
-                ✳
+                <svg class="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l-5 7 5 7"></path><path d="M16 5l5 7-5 7"></path><path d="M14 4l-4 16"></path></svg>
               </div>
 
               <div>
@@ -929,7 +943,7 @@
 
           </div>
 
-          <div class="absolute -bottom-12 -right-10 w-64 h-64 border-[35px] border-white/30 rounded-full"></div>
+          <div class="absolute -bottom-12 -right-10 w-64 h-64 border-[35px] border-white/30 rounded-full hidden md:block"></div>
 
         </div>
 
@@ -1099,7 +1113,7 @@
           W
         </div>
         <span class="font-bold text-lg">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 

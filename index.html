@@ -340,7 +340,7 @@
           W
         </div>
         <span class="font-bold text-xl tracking-tight">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 
@@ -1104,7 +1104,7 @@
           W
         </div>
         <span class="font-bold text-lg">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 
@@ -1332,26 +1332,51 @@
   function openProject(url) {
     const modal = document.getElementById('iframeModal');
     const iframe = document.getElementById('modalIframe');
-    if (!modal || !iframe) return;
+    const modalContent = document.getElementById('iframeModalContent');
 
+    if (!modal || !iframe || !modalContent) return;
+
+    // Загружаем сайт проекта до показа модального окна.
     iframe.src = url;
-    modal.classList.remove('hidden');
+
+    // Запускаем плавное появление и увеличение из центра.
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+
+    modalContent.classList.remove('scale-95');
+    modalContent.classList.add('scale-100');
+
     document.body.style.overflow = 'hidden';
   }
 
   function closeProject() {
     const modal = document.getElementById('iframeModal');
     const iframe = document.getElementById('modalIframe');
-    if (!modal || !iframe) return;
+    const modalContent = document.getElementById('iframeModalContent');
 
-    iframe.src = '';
-    modal.classList.add('hidden');
+    if (!modal || !iframe || !modalContent) return;
+
+    // Сначала запускаем плавное исчезновение.
+    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+
+    modalContent.classList.remove('scale-100');
+    modalContent.classList.add('scale-95');
+
+    // Очищаем iframe после завершения CSS-перехода.
+    window.setTimeout(() => {
+      if (modal.classList.contains('opacity-0')) {
+        iframe.src = 'about:blank';
+        iframe.removeAttribute('src');
+      }
+    }, 320);
+
     document.body.style.overflow = 'auto';
   }
 
   document.addEventListener('keydown', function(event) {
     const modal = document.getElementById('iframeModal');
-    if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+    if (event.key === 'Escape' && modal && modal.classList.contains('pointer-events-auto')) {
       closeProject();
     }
   });
@@ -1374,7 +1399,7 @@
      LIVE PROJECT IFRAME MODAL
 =========================================== -->
 <div id="iframeModal"
-     class="hidden fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex flex-col p-4 md:p-8">
+     class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex flex-col p-4 md:p-8 transition-all duration-300 ease-out opacity-0 pointer-events-none">
 
   <div class="flex items-center justify-between mb-4 flex-shrink-0">
     <button
@@ -1387,7 +1412,7 @@
     <span class="hidden sm:block text-sm text-white/70">Предпросмотр проекта</span>
   </div>
 
-  <div class="flex-grow w-full h-full bg-white rounded-2xl overflow-hidden shadow-2xl relative min-h-0">
+  <div id="iframeModalContent" class="flex-grow w-full h-full bg-white rounded-2xl overflow-hidden shadow-2xl relative min-h-0 transform transition-all duration-300 ease-out scale-95">
     <iframe
       id="modalIframe"
       class="w-full h-full border-0"

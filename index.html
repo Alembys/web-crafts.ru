@@ -309,120 +309,20 @@
     }
   
 
-        /* PROJECT LIGHTBOX */
-    #projectModal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3vh 3vw;
-      background: rgba(0, 0, 0, .60);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity .35s ease, visibility .35s ease;
+
+    /* LIVE PROJECT MODAL */
+    @keyframes modalFadeScale {
+      from { opacity: 0; transform: scale(.95); }
+      to { opacity: 1; transform: scale(1); }
     }
-
-    #projectModal.is-visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+    #iframeModal:not(.hidden) {
+      animation: modalFadeScale .32s ease-out both;
     }
-
-    .project-modal-window {
-      width: 90vw;
-      height: 90vh;
-      max-width: 1800px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: #fff;
-      border-radius: 1rem;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
-      transform: scale(.95);
-      opacity: 0;
-      transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
-    }
-
-    #projectModal.is-visible .project-modal-window {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    .project-modal-toolbar {
-      flex: 0 0 auto;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      padding: 10px 16px;
-      background: #fff;
-      border-bottom: 1px solid #E2E8F0;
-    }
-
-    .project-modal-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: #4F46E5;
-      color: #fff;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .project-modal-back:hover {
-      background: #4338CA;
-      transform: translateY(-1px);
-    }
-
-    #projectIframe {
-      display: block;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 0;
-      border: 0;
-      background: #fff;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    @media (max-width: 640px) {
-      #projectModal {
-        padding: 1vh 2vw;
-      }
-
-      .project-modal-window {
-        width: 96vw;
-        height: 96vh;
-        border-radius: 14px;
-      }
-
-      .project-modal-toolbar {
-        min-height: 58px;
-        padding: 8px 12px;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      #projectModal,
-      .project-modal-window,
-      .project-modal-back {
-        transition-duration: .01ms !important;
-      }
+      #iframeModal:not(.hidden) { animation-duration: .01ms; }
     }
 
-  </style>
+</style>
 </head>
 
 <body>
@@ -440,7 +340,7 @@
           W
         </div>
         <span class="font-bold text-xl tracking-tight">
-          Web<span class="text-indigo">Crafts</span>
+          Web<span class="text-indigo">Crafts.</span>
         </span>
       </a>
 
@@ -764,9 +664,9 @@
 
       <!-- PROJECT 1 -->
 
-      <a href="/beauty/" class="block group no-underline">
-
-        <article data-aos="fade-up" class="project-card cursor-pointer h-full flex flex-col">
+      <article data-aos="fade-up" class="project-card cursor-pointer h-full flex flex-col"
+               onclick="openProject('https://heroic-boba-15179e.netlify.app/')"
+               role="button" tabindex="0" aria-label="Открыть сайт для бьюти-мастера">
 
           <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
@@ -857,14 +757,12 @@
 
         </article>
 
-      </a>
-
 
       <!-- PROJECT 2 -->
 
-      <a href="/AUTOMOTIVE/" class="block group no-underline">
-
-      <article data-aos="fade-up" data-aos-delay="150" class="project-card cursor-pointer h-full flex flex-col">
+      <article data-aos="fade-up" data-aos-delay="150" class="project-card cursor-pointer h-full flex flex-col"
+               onclick="openProject('https://harmonious-cupcake-ccdff7.netlify.app/')"
+               role="button" tabindex="0" aria-label="Открыть сайт для СТО и антикоррозийной обработки">
 
         <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
@@ -953,8 +851,6 @@
 
         </div>
       </article>
-
-      </a>
 
     </div>
   </div>
@@ -1208,7 +1104,7 @@
           W
         </div>
         <span class="font-bold text-lg">
-          Web<span class="text-indigo">Crafts</span>
+          Web<span class="text-indigo">Crafts.</span>
         </span>
       </a>
 
@@ -1428,100 +1324,75 @@
   });
 
 
+
   // ==========================================
-  // 6. PROJECT LIGHTBOX — PREVIEW IN IFRAME
+  // LIVE PROJECT LIGHTBOX — IFRAME
   // ==========================================
 
-  const projectModal = document.getElementById('projectModal');
-  const projectIframe = document.getElementById('projectIframe');
-  const closeProjectModalBtn = document.getElementById('closeProjectModal');
+  function openProject(url) {
+    const modal = document.getElementById('iframeModal');
+    const iframe = document.getElementById('modalIframe');
+    if (!modal || !iframe) return;
 
-  let modalCloseTimer = null;
-
-  function openProjectModal(url) {
-    if (!projectModal || !projectIframe) return;
-    window.clearTimeout(modalCloseTimer);
-
-    projectIframe.src = url;
-    projectModal.classList.add('is-visible');
-    projectModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-
-    if (closeProjectModalBtn) closeProjectModalBtn.focus();
+    iframe.src = url;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
   }
 
-  function closeProjectModal() {
-    if (!projectModal || !projectIframe) return;
-    if (!projectModal.classList.contains('is-visible')) return;
+  function closeProject() {
+    const modal = document.getElementById('iframeModal');
+    const iframe = document.getElementById('modalIframe');
+    if (!modal || !iframe) return;
 
-    projectModal.classList.remove('is-visible');
-    projectModal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-
-    // Очищаем iframe после анимации, чтобы остановить процессы внутри сайта.
-    window.clearTimeout(modalCloseTimer);
-    modalCloseTimer = window.setTimeout(() => {
-      if (!projectModal.classList.contains('is-visible')) {
-        projectIframe.src = 'about:blank';
-        projectIframe.removeAttribute('src');
-      }
-    }, 380);
+    iframe.src = '';
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
   }
-
-  // Открываем Lightbox только для двух карточек портфолио.
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-
-    const projectLink = target.closest(
-      'a[href="/beauty/"], a[href="/AUTOMOTIVE/"]'
-    );
-    if (!projectLink) return;
-
-    event.preventDefault();
-    openProjectModal(projectLink.getAttribute('href'));
-  });
-
-  closeProjectModalBtn.addEventListener('click', closeProjectModal);
-
-  projectModal.addEventListener('click', function(event) {
-    if (event.target === projectModal) closeProjectModal();
-  });
 
   document.addEventListener('keydown', function(event) {
-    if (
-      event.key === 'Escape' &&
-      projectModal.classList.contains('is-visible')
-    ) {
-      closeProjectModal();
+    const modal = document.getElementById('iframeModal');
+    if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeProject();
     }
   });
 
+  // Keyboard activation for accessible project cards.
+  document.querySelectorAll('.project-card[role="button"]').forEach(card => {
+    card.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+
 </script>
 
-<!-- ==========================================
-     PROJECT LIGHTBOX MODAL
-=========================================== -->
-<div id="projectModal"
-     aria-hidden="true"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Просмотр проекта">
-  <div class="project-modal-window">
-    <div class="project-modal-toolbar">
-      <button type="button"
-              id="closeProjectModal"
-              class="project-modal-back"
-              aria-label="Закрыть просмотр проекта и вернуться назад">
-        <span aria-hidden="true">←</span>
-        Вернуться назад
-      </button>
-    </div>
 
-    <iframe id="projectIframe"
-            title="Сайт проекта"
-            loading="lazy"
-            allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+<!-- ==========================================
+     LIVE PROJECT IFRAME MODAL
+=========================================== -->
+<div id="iframeModal"
+     class="hidden fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex flex-col p-4 md:p-8">
+
+  <div class="flex items-center justify-between mb-4 flex-shrink-0">
+    <button
+      type="button"
+      onclick="closeProject()"
+      class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-3 font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/30">
+      <span aria-hidden="true">←</span>
+      Вернуться назад
+    </button>
+    <span class="hidden sm:block text-sm text-white/70">Предпросмотр проекта</span>
+  </div>
+
+  <div class="flex-grow w-full h-full bg-white rounded-2xl overflow-hidden shadow-2xl relative min-h-0">
+    <iframe
+      id="modalIframe"
+      class="w-full h-full border-0"
+      title="Предпросмотр сайта проекта"
+      allowfullscreen></iframe>
   </div>
 </div>
 

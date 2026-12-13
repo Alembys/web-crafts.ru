@@ -325,7 +325,7 @@
           W
         </div>
         <span class="font-bold text-xl tracking-tight">
-          Web<span class="text-indigo">Crafts</span>
+          Web<span class="text-indigo">Crafts.</span>
         </span>
       </a>
 
@@ -649,8 +649,8 @@
 
       <!-- PROJECT 1 -->
 
-      <article data-aos="fade-up" class="project-card cursor-pointer h-full flex flex-col"
-               onclick="openProject('https://heroic-boba-15179e.netlify.app/')"
+      <article data-aos="fade-up" class="project-card group relative cursor-pointer h-full flex flex-col"
+               onclick="openProject('beauty-screen.jpg', 'https://heroic-boba-15179e.netlify.app/')"
                role="button" tabindex="0" aria-label="Открыть сайт для бьюти-мастера">
 
           <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
@@ -689,6 +689,11 @@
               </div>
 
             </div>
+
+            <img src="beauty-screen.jpg"
+                 alt="Скриншот сайта для бьюти-мастера"
+                 class="absolute inset-0 w-full h-full object-cover object-top opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+                 loading="lazy">
 
             <div class="absolute top-5 right-5 bg-white/80 backdrop-blur rounded-full px-4 py-2 text-xs font-semibold">
               BEAUTY
@@ -745,8 +750,8 @@
 
       <!-- PROJECT 2 -->
 
-      <article data-aos="fade-up" data-aos-delay="150" class="project-card cursor-pointer h-full flex flex-col"
-               onclick="openProject('https://harmonious-cupcake-ccdff7.netlify.app/')"
+      <article data-aos="fade-up" data-aos-delay="150" class="project-card group relative cursor-pointer h-full flex flex-col"
+               onclick="openProject('auto-screen.jpg', 'https://harmonious-cupcake-ccdff7.netlify.app/')"
                role="button" tabindex="0" aria-label="Открыть сайт для СТО и антикоррозийной обработки">
 
         <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
@@ -784,6 +789,11 @@
             </div>
 
           </div>
+
+          <img src="auto-screen.jpg"
+               alt="Скриншот сайта автосервиса"
+               class="absolute inset-0 w-full h-full object-cover object-top opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+               loading="lazy">
 
           <div class="absolute top-5 right-5 bg-white/10 backdrop-blur text-white rounded-full px-4 py-2 text-xs font-semibold">
             AUTOMOTIVE
@@ -1089,7 +1099,7 @@
           W
         </div>
         <span class="font-bold text-lg">
-          Web<span class="text-indigo">Crafts</span>
+          Web<span class="text-indigo">Crafts.</span>
         </span>
       </a>
 
@@ -1311,64 +1321,98 @@
 
 
   // ==========================================
-  // LIVE PROJECT LIGHTBOX — IFRAME
+  // PROJECT MODAL — SCREENSHOT TO LIVE WEBSITE
   // ==========================================
 
-  function openProject(url) {
-    const modal = document.getElementById('iframeModal');
-    const iframe = document.getElementById('modalIframe');
-    const modalContent = document.getElementById('iframeModalContent');
+  let projectRevealTimer = null;
+  let projectCloseTimer = null;
 
-    if (!modal || !iframe || !modalContent) return;
+  function openProject(imageSrc, siteUrl) {
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('projectModalContent');
+    const modalImage = document.getElementById('modalImage');
+    const modalIframe = document.getElementById('modalIframe');
 
-    // Загружаем выбранный проект.
-    iframe.src = url;
+    if (!modal || !modalContent || !modalImage || !modalIframe) return;
 
-    // Показываем модальное окно.
-    modal.classList.remove('opacity-0', 'pointer-events-none');
-    modal.classList.add('opacity-100', 'pointer-events-auto');
+    // Отменяем незавершённые таймеры предыдущего открытия/закрытия.
+    window.clearTimeout(projectRevealTimer);
+    window.clearTimeout(projectCloseTimer);
 
-    // Плавно увеличиваем белый контейнер.
+    // Сначала показываем скриншот, а сайт загружаем под ним.
+    modalImage.src = imageSrc;
+    modalImage.classList.remove('opacity-0');
+    modalImage.classList.add('opacity-100');
+
+    modalIframe.classList.remove('opacity-100');
+    modalIframe.classList.add('opacity-0');
+    modalIframe.src = siteUrl;
+
+    // Делаем модальное окно видимым и запускаем увеличение рамки.
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
     modalContent.classList.remove('scale-95');
     modalContent.classList.add('scale-100');
 
-    // Блокируем прокрутку основной страницы.
+    // Следующий кадр нужен, чтобы браузер применил начальное скрытое состояние
+    // до запуска transition по opacity.
+    requestAnimationFrame(() => {
+      modal.classList.remove('opacity-0');
+      modal.classList.add('opacity-100');
+    });
+
     document.body.style.overflow = 'hidden';
+
+    // Через секунду скриншот растворяется, открывая загруженный сайт.
+    projectRevealTimer = window.setTimeout(() => {
+      modalImage.classList.remove('opacity-100');
+      modalImage.classList.add('opacity-0');
+
+      modalIframe.classList.remove('opacity-0');
+      modalIframe.classList.add('opacity-100');
+    }, 1000);
   }
 
   function closeProject() {
-    const modal = document.getElementById('iframeModal');
-    const iframe = document.getElementById('modalIframe');
-    const modalContent = document.getElementById('iframeModalContent');
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('projectModalContent');
+    const modalImage = document.getElementById('modalImage');
+    const modalIframe = document.getElementById('modalIframe');
 
-    if (!modal || !iframe || !modalContent) return;
+    if (!modal || !modalContent || !modalImage || !modalIframe || modal.classList.contains('hidden')) {
+      return;
+    }
 
-    // Скрываем окно и возвращаем контейнер к исходному масштабу.
-    modal.classList.remove('opacity-100', 'pointer-events-auto');
-    modal.classList.add('opacity-0', 'pointer-events-none');
+    // Не даём таймеру превращения сработать во время закрытия.
+    window.clearTimeout(projectRevealTimer);
+
+    modal.classList.remove('opacity-100');
+    modal.classList.add('opacity-0');
 
     modalContent.classList.remove('scale-100');
     modalContent.classList.add('scale-95');
 
-    // Возвращаем прокрутку странице.
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
 
-    // Очищаем iframe после завершения анимации.
-    // Проверка не даст очистить новый проект, если окно успели открыть повторно.
-    window.setTimeout(() => {
-      if (
-        modal.classList.contains('opacity-0') &&
-        modal.classList.contains('pointer-events-none')
-      ) {
-        iframe.src = 'about:blank';
-        iframe.removeAttribute('src');
-      }
-    }, 300);
+    // После завершения анимации останавливаем сайт и полностью скрываем окно.
+    projectCloseTimer = window.setTimeout(() => {
+      modalIframe.src = 'about:blank';
+      modalIframe.removeAttribute('src');
+      modalImage.removeAttribute('src');
+
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+      modalImage.classList.remove('opacity-0');
+      modalImage.classList.add('opacity-100');
+      modalIframe.classList.remove('opacity-100');
+      modalIframe.classList.add('opacity-0');
+    }, 500);
   }
 
   document.addEventListener('keydown', function(event) {
-    const modal = document.getElementById('iframeModal');
-    if (event.key === 'Escape' && modal && modal.classList.contains('pointer-events-auto')) {
+    const modal = document.getElementById('projectModal');
+    if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
       closeProject();
     }
   });
@@ -1388,27 +1432,32 @@
 
 
 <!-- ==========================================
-     LIVE PROJECT IFRAME MODAL
+     PROJECT MODAL — GLASSMORPHISM
 =========================================== -->
-<div id="iframeModal"
-     class="fixed inset-0 z-[100] bg-slate-900/95 backdrop-blur-md flex flex-col p-4 md:p-8 transition-all duration-300 ease-out opacity-0 pointer-events-none">
+<div id="projectModal"
+     class="hidden opacity-0 fixed inset-0 z-[100] items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 md:p-8 transition-opacity duration-500"
+     aria-hidden="true" onclick="if (event.target === this) closeProject()">
 
-  <div class="flex items-center justify-between mb-4 flex-shrink-0">
+  <div id="projectModalContent"
+       class="bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-[32px] p-2 md:p-4 relative w-full max-w-6xl h-[90vh] transform scale-95 transition-all duration-500">
+
     <button
       type="button"
       onclick="closeProject()"
-      class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-5 py-3 font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-white/30">
+      class="absolute -top-14 left-0 inline-flex items-center gap-2 rounded-xl bg-white/10 text-white backdrop-blur-md border border-white/20 px-5 py-3 font-semibold shadow-lg transition-all duration-200 hover:bg-white/20 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-white/30">
       <span aria-hidden="true">←</span>
       Вернуться назад
     </button>
-    <span class="hidden sm:block text-sm text-white/70">Предпросмотр проекта</span>
-  </div>
 
-  <div id="iframeModalContent" class="flex-grow w-full h-full bg-white rounded-2xl overflow-hidden shadow-2xl relative min-h-0 transform transition-all duration-300 ease-out scale-95">
+    <img
+      id="modalImage"
+      alt="Предпросмотр скриншота проекта"
+      class="absolute inset-2 md:inset-4 w-[calc(100%-1rem)] md:w-[calc(100%-2rem)] h-[calc(100%-1rem)] md:h-[calc(100%-2rem)] object-cover object-top rounded-2xl transition-opacity duration-500 z-10 opacity-100">
+
     <iframe
       id="modalIframe"
-      class="w-full h-full border-0"
-      title="Предпросмотр сайта проекта"
+      class="w-full h-full rounded-2xl bg-white border-none opacity-0 transition-opacity duration-500 z-0"
+      title="Интерактивный предпросмотр сайта проекта"
       allowfullscreen></iframe>
   </div>
 </div>

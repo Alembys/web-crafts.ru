@@ -2,706 +2,587 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
 
-<title>AUTO-SHIELD — Антикор и защита кузова</title>
+  <title>AUTO-SHIELD — Профессиональный антикор и кузовной ремонт</title>
+  <meta name="description" content="Профессиональная антикоррозийная обработка днища, скрытых полостей и кузовной ремонт автомобилей в Москве.">
 
-<script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Teko:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        black: '#0B0D10',
-        graphite: '#14171C',
-        orange: '#F97316',
-        steel: '#A1A1AA'
-      },
-      fontFamily: {
-        heading: ['Oswald', 'sans-serif'],
-        display: ['Teko', 'sans-serif'],
-        body: ['Inter', 'sans-serif']
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            black: '#0A0A0A',
+            dark: '#111111',
+            panel: '#171717',
+            orange: '#FF5A00',
+            metal: '#353535',
+            muted: '#9CA3AF'
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
       }
     }
-  }
-}
-</script>
-
-<style>
-
-/* =================================
-   GLOBAL
-================================= */
-
-* {
-  box-sizing: border-box;
-  border-radius: 0 !important;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  margin: 0;
-  background: #0B0D10;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-}
-
-.heading {
-  font-family: 'Oswald', sans-serif;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.display {
-  font-family: 'Teko', sans-serif;
-  text-transform: uppercase;
-}
-
-.container-main {
-  width: min(1400px, 92%);
-  margin: auto;
-}
-
-.orange {
-  color: #F97316;
-}
-
-.section-number {
-  color: #F97316;
-  font-family: 'Teko', sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.section-tag {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #F97316;
-}
-
-.line {
-  height: 1px;
-  background: rgba(255,255,255,.2);
-  width: 100%;
-}
-
-/* =================================
-   HEADER
-================================= */
-
-header {
-  background: rgba(11,13,16,.96);
-  border-bottom: 1px solid rgba(255,255,255,.15);
-  backdrop-filter: blur(12px);
-}
-
-.logo {
-  font-family: 'Oswald', sans-serif;
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #F97316;
-}
-
-.nav-link {
-  color: #A1A1AA;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: .2s;
-}
-
-.nav-link:hover {
-  color: #F97316;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 17px 30px;
-  background: #F97316;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: .25s;
-  border: none;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: #FB923C;
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.5);
-}
-
-.btn-outline:hover {
-  background: white;
-  color: #0B0D10;
-  border-color: white;
-}
-
-/* =================================
-   HERO
-================================= */
-
-.hero {
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  align-items: center;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(11,13,16,.96) 0%,
-      rgba(11,13,16,.78) 45%,
-      rgba(11,13,16,.35) 100%
-    ),
-    linear-gradient(
-      0deg,
-      #0B0D10 0%,
-      transparent 30%
-    ),
-    url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2000&auto=format&fit=crop')
-    center/cover no-repeat;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding-top: 100px;
-  padding-bottom: 100px;
-}
-
-/* Размер заголовка задаётся Tailwind-классами в HTML */
-
-.hero-title {
-  font-family: 'Teko', sans-serif;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0;
-}
-
-.hero-title .accent {
-  color: #F97316;
-}
-
-.hero-description {
-  max-width: 550px;
-  color: #C4C4C4;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.hero-index {
-  position: absolute;
-  right: 4%;
-  bottom: 45px;
-  font-family: 'Teko', sans-serif;
-  font-size: 20px;
-  color: rgba(255,255,255,.4);
-  letter-spacing: 4px;
-}
-
-/* =================================
-   MARQUEE
-================================= */
-
-.marquee {
-  background: #F97316;
-  color: #0B0D10;
-  overflow: hidden;
-  padding: 13px 0;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: scrollText 28s linear infinite;
-}
-
-.marquee-item {
-  font-family: 'Oswald', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 3px;
-  padding: 0 35px;
-  text-transform: uppercase;
-}
-
-@keyframes scrollText {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* =================================
-   ABOUT
-================================= */
-
-.about {
-  padding: 130px 0;
-}
-
-.about-title {
-  font-size: clamp(45px, 7vw, 90px);
-  line-height: .95;
-}
-
-.about-text {
-  color: #A1A1AA;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.about-photo {
-  width: 100%;
-  height: 450px;
-  object-fit: cover;
-  filter: grayscale(100%) contrast(1.1);
-  transition: .5s;
-}
-
-.about-photo:hover {
-  filter: grayscale(0%) contrast(1.1);
-}
-
-/* =================================
-   SERVICES
-================================= */
-
-.services {
-  padding: 120px 0;
-  background: #14171C;
-}
-
-.services-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 30px;
-  margin-bottom: 65px;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid rgba(255,255,255,.2);
-}
-
-.service-item {
-  display: grid;
-  grid-template-columns: 55px 1fr auto;
-  align-items: center;
-  gap: 20px;
-  padding: 35px 20px 35px 0;
-  border-bottom: 1px solid rgba(255,255,255,.2);
-  transition: .25s;
-}
-
-.service-item:nth-child(odd) {
-  border-right: 1px solid rgba(255,255,255,.2);
-  padding-right: 35px;
-}
-
-.service-item:nth-child(even) {
-  padding-left: 35px;
-}
-
-.service-item:hover .service-name {
-  color: #F97316;
-}
-
-.service-number {
-  font-family: 'Teko', sans-serif;
-  font-size: 32px;
-  color: #F97316;
-}
-
-.service-name {
-  font-family: 'Oswald', sans-serif;
-  font-size: 25px;
-  text-transform: uppercase;
-  font-weight: 600;
-  transition: .2s;
-}
-
-.service-description {
-  color: #8A8D94;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 8px;
-  max-width: 340px;
-}
-
-/* ОБНОВЛЕНО: строгий шрифт и аккуратное выравнивание цен */
-
-.service-price {
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .3px;
-  white-space: nowrap;
-  color: #F97316;
-  text-align: right;
-  justify-self: end;
-}
-
-/* =================================
-   WHY US - ORANGE STRIPE
-================================= */
-
-.why {
-  background: #F97316;
-  color: #0B0D10;
-  padding: 90px 0;
-}
-
-.why-title {
-  font-family: 'Teko', sans-serif;
-  font-size: clamp(55px, 8vw, 105px);
-  line-height: .9;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 65px;
-  border-top: 1px solid rgba(11,13,16,.35);
-}
-
-.why-item {
-  padding: 30px 20px 10px 0;
-  border-right: 1px solid rgba(11,13,16,.3);
-}
-
-.why-item:not(:first-child) {
-  padding-left: 25px;
-}
-
-.why-item:last-child {
-  border-right: none;
-}
-
-.why-number {
-  font-family: 'Teko', sans-serif;
-  font-size: 65px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.why-label {
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 12px;
-}
-
-/* =================================
-   PROCESS
-================================= */
-
-.process {
-  padding: 130px 0;
-}
-
-.process-list {
-  border-top: 1px solid rgba(255,255,255,.2);
-  margin-top: 60px;
-}
-
-.process-item {
-  display: grid;
-  grid-template-columns: 100px 1fr 1fr;
-  align-items: center;
-  gap: 30px;
-  padding: 30px 0;
-  border-bottom: 1px solid rgba(255,255,255,.2);
-}
-
-.process-num {
-  font-family: 'Teko', sans-serif;
-  color: #F97316;
-  font-size: 48px;
-}
-
-.process-name {
-  font-family: 'Oswald', sans-serif;
-  font-size: 27px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.process-description {
-  color: #8A8D94;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* =================================
-   MATERIALS
-================================= */
-
-.materials {
-  background: #14171C;
-  padding: 110px 0;
-}
-
-.material-brand {
-  font-family: 'Oswald', sans-serif;
-  font-size: 40px;
-  font-weight: 700;
-  border-bottom: 1px solid rgba(255,255,255,.25);
-  padding: 18px 0;
-  letter-spacing: 2px;
-}
-
-.material-brand span {
-  color: #F97316;
-}
-
-/* =================================
-   CONTACTS
-================================= */
-
-.contacts {
-  padding: 130px 0;
-}
-
-.form-field {
-  width: 100%;
-  padding: 18px 0;
-  color: #fff;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(255,255,255,.35);
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  outline: none;
-  transition: .25s;
-}
-
-.form-field:focus {
-  border-bottom-color: #F97316;
-}
-
-.form-field::placeholder {
-  color: #70747C;
-}
-
-.form-label {
-  display: block;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #F97316;
-  margin-top: 30px;
-  text-transform: uppercase;
-}
-
-.contact-info {
-  border-top: 1px solid rgba(255,255,255,.2);
-}
-
-.contact-row {
-  padding: 25px 0;
-  border-bottom: 1px solid rgba(255,255,255,.2);
-}
-
-.contact-label {
-  color: #F97316;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-}
-
-.contact-value {
-  font-family: 'Oswald', sans-serif;
-  font-size: 25px;
-  text-transform: uppercase;
-}
-
-/* =================================
-   FOOTER
-================================= */
-
-footer {
-  padding: 35px 0;
-  background: #080A0D;
-  border-top: 1px solid rgba(255,255,255,.15);
-}
-
-.mobile-call {
-  display: none;
-}
-
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media(max-width: 900px) {
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-item:nth-child(odd) {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .service-item:nth-child(even) {
-    padding-left: 0;
-  }
-
-  .why-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .why-item:nth-child(2) {
-    border-right: none;
-  }
-
-  .why-item:nth-child(3),
-  .why-item:nth-child(4) {
-    border-top: 1px solid rgba(11,13,16,.3);
-  }
-
-  .process-item {
-    grid-template-columns: 65px 1fr;
-  }
-
-  .process-description {
-    grid-column: 2;
-  }
-
-  .mobile-call {
-    display: block;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 8px;
-    background: #0B0D10;
-    border-top: 1px solid rgba(255,255,255,.2);
-  }
-
-  body {
-    padding-bottom: 65px;
-  }
-}
-
-@media(max-width: 600px) {
-
-  .hero-title {
-    letter-spacing: 0;
-  }
-
-  .hero {
-    background:
-      linear-gradient(
-        rgba(11,13,16,.84),
-        rgba(11,13,16,.90)
-      ),
-      url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=2000&auto=format&fit=crop')
-      center/cover no-repeat;
-  }
-
-  .services-header {
-    display: block;
-  }
-
-  .service-item {
-    grid-template-columns: 35px 1fr;
-    gap: 12px;
-  }
-
-  .service-price {
-    grid-column: 2;
-    font-size: 12px;
-    text-align: left;
-    justify-self: start;
-  }
-
-  .why-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .why-number {
-    font-size: 48px;
-  }
-
-  .about-photo {
-    height: 300px;
-  }
-
-  .material-brand {
-    font-size: 32px;
-  }
-
-  .hero-description {
-    font-size: 13px;
-  }
-
-}
-
-</style>
+  </script>
+
+  <style>
+    :root {
+      --black: #0A0A0A;
+      --dark: #111111;
+      --panel: #171717;
+      --orange: #FF5A00;
+      --metal: #353535;
+      --gray: #9CA3AF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .heading {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .container-custom {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Background texture */
+
+    .industrial-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
+
+    .noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      opacity: .13;
+      pointer-events: none;
+    }
+
+    /* Buttons */
+
+    .btn-orange {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--orange);
+      color: white;
+      padding: 18px 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      clip-path: polygon(8% 0, 100% 0, 100% 75%, 92% 100%, 0 100%, 0 25%);
+      transition: background .3s, transform .3s, filter .3s;
+    }
+
+    .btn-orange:hover {
+      background: #FF762E;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 12px rgba(255,90,0,.65));
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 17px 28px;
+      border: 1px solid #444;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: rgba(255,90,0,.06);
+    }
+
+    /* Header */
+
+    .header {
+      background: rgba(10,10,10,.94);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%);
+    }
+
+    .nav-link {
+      color: #A3A3A3;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .nav-link:hover {
+      color: var(--orange);
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 790px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, #0A0A0A 0%, rgba(10,10,10,.96) 24%, rgba(10,10,10,.68) 58%, rgba(10,10,10,.2) 100%),
+        linear-gradient(0deg, #0A0A0A 0%, transparent 35%),
+        url('https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 65%, rgba(255,90,0,.07));
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 1.04;
+      letter-spacing: -1px;
+    }
+
+    .hero-orange {
+      color: var(--orange);
+      text-shadow: 0 0 30px rgba(255,90,0,.25);
+    }
+
+    .hero-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 38px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    /* General sections */
+
+    .section-label {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.12;
+    }
+
+    .orange-text {
+      color: var(--orange);
+    }
+
+    .description {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .metal-line {
+      border-color: rgba(255,255,255,.10);
+    }
+
+    /* Benefit cards */
+
+    .benefit-card {
+      background: linear-gradient(145deg, #191919, #101010);
+      border: 1px solid #292929;
+      padding: 30px;
+      transition: .35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--orange);
+      box-shadow: 0 0 15px rgba(255,90,0,.3);
+    }
+
+    .benefit-card::after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      right: -55px;
+      bottom: -55px;
+      border: 1px solid rgba(255,90,0,.12);
+      transform: rotate(45deg);
+    }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange);
+      background: rgba(255,90,0,.09);
+      border: 1px solid rgba(255,90,0,.25);
+    }
+
+    /* Services */
+
+    .service-card {
+      background: #151515;
+      border: 1px solid #303030;
+      transition: .35s ease;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange);
+      box-shadow: 0 0 15px rgba(255,90,0,.3);
+    }
+
+    .service-number {
+      color: rgba(255,90,0,.22);
+      font-family: 'Oswald', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .service-price {
+      color: var(--orange);
+      font-family: 'Oswald', sans-serif;
+      font-size: 29px;
+      font-weight: 600;
+    }
+
+    /* Technology */
+
+    .technology-image {
+      position: relative;
+      overflow: hidden;
+      min-height: 430px;
+    }
+
+    .technology-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      object-fit: cover;
+      transition: transform .7s;
+    }
+
+    .technology-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .technology-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 65%);
+    }
+
+    /* Timeline */
+
+    .timeline-line {
+      background: linear-gradient(to bottom, var(--orange), rgba(255,90,0,.08));
+    }
+
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border: 2px solid var(--orange);
+      background: var(--black);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 15px rgba(255,90,0,.15);
+    }
+
+    /* Gallery */
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      background: #171717;
+      border: 1px solid #292929;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform .7s;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-card::after {
+      content: '';
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      pointer-events: none;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      z-index: 2;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+    }
+
+    /* Materials */
+
+    .material-logo {
+      border: 1px solid #454545;
+      padding: 19px 25px;
+      background: #111;
+      transition: .3s;
+    }
+
+    .material-logo:hover {
+      border-color: var(--orange);
+      box-shadow: 0 0 15px rgba(255,90,0,.18);
+    }
+
+    /* Contact form */
+
+    .form-input {
+      width: 100%;
+      background: #151515;
+      border: 1px solid #363636;
+      color: white;
+      padding: 17px 16px;
+      font-size: 13px;
+      transition: .3s;
+      border-radius: 0;
+    }
+
+    .form-input::placeholder {
+      color: #666;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 12px rgba(255,90,0,.1);
+    }
+
+    .contact-map {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      filter: grayscale(1) invert(.9) contrast(.85);
+    }
+
+    /* Footer */
+
+    .footer {
+      background: #070707;
+      border-top: 1px solid #292929;
+    }
+
+    /* Mobile */
+
+    .mobile-call {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .container-custom {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero {
+        min-height: 730px;
+        background:
+          linear-gradient(90deg, rgba(10,10,10,.94), rgba(10,10,10,.74)),
+          linear-gradient(0deg, #0A0A0A 0%, transparent 45%),
+          url('https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+      }
+
+      .hero-title {
+        font-size: clamp(45px, 11vw, 68px);
+      }
+
+      .mobile-call {
+        display: block;
+      }
+
+      body {
+        padding-bottom: 72px;
+      }
+
+      .gallery-card img {
+        height: 250px;
+      }
+
+      .technology-image,
+      .technology-image img {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero-title {
+        font-size: 42px;
+      }
+
+      .btn-orange,
+      .btn-outline {
+        padding: 16px 18px;
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
-<body>
+<body class="industrial-bg">
 
-<!-- =================================
-     HEADER
-================================= -->
+<!-- HEADER -->
+<header class="header fixed top-0 left-0 w-full z-50">
+  <div class="container-custom h-[82px] flex items-center justify-between">
 
-<header class="fixed top-0 left-0 w-full z-50">
-  <div class="container-main h-20 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 shrink-0">
+      <div class="logo-mark">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M12 2L4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3z"/>
+          <path d="M8 12l3 3 5-6"/>
+        </svg>
+      </div>
 
-    <a href="#" class="logo">
-      AUTO<span>-SHIELD</span>
+      <div>
+        <div class="heading text-2xl font-bold tracking-wider leading-none">
+          AUTO<span class="orange-text">-SHIELD</span>
+        </div>
+        <div class="text-[9px] text-gray-500 tracking-[2.5px] mt-1">
+          PREMIUM AUTO SERVICE
+        </div>
+      </div>
     </a>
 
     <nav class="hidden lg:flex items-center gap-8">
+      <a href="#about" class="nav-link">О компании</a>
       <a href="#services" class="nav-link">Услуги</a>
-      <a href="#process" class="nav-link">Технология</a>
-      <a href="#materials" class="nav-link">Материалы</a>
+      <a href="#technology" class="nav-link">Технологии</a>
+      <a href="#works" class="nav-link">Наши работы</a>
       <a href="#contacts" class="nav-link">Контакты</a>
     </nav>
 
     <div class="flex items-center gap-5">
-      <a href="tel:+79990000000" class="hidden md:block text-sm font-bold">
-        +7 999 000-00-00
-      </a>
+      <div class="hidden md:block text-right">
+        <a href="tel:+74950000000" class="font-bold text-base hover:text-orange transition">
+          +7 (495) 000-00-00
+        </a>
+        <div class="text-[10px] text-gray-500 mt-1">
+          Ежедневно 09:00–20:00
+        </div>
+      </div>
 
-      <a href="#contacts" class="btn">
+      <a href="#contacts" class="btn-orange !py-4 !px-5">
         Записаться
       </a>
     </div>
@@ -710,541 +591,696 @@ footer {
 </header>
 
 
-<!-- =================================
-     HERO
-================================= -->
-
+<!-- HERO -->
 <section class="hero">
 
-  <div class="container-main hero-content">
+  <div class="noise absolute inset-0"></div>
 
-    <div class="section-tag mb-8" data-aos="fade-right">
-      AUTO PROTECTION / EST. 2026
-    </div>
+  <div class="container-custom pt-36 pb-24">
 
-    <!-- ИЗМЕНЕНО: text-5xl md:text-7xl + leading-tight -->
+    <div class="hero-content max-w-4xl" data-aos="fade-up">
 
-    <h1 class="hero-title text-5xl md:text-7xl leading-tight mb-9" data-aos="fade-up">
-      ЗАЩИТА<br>
-      <span class="accent">МЕТАЛЛА.</span><br>
-      СИЛА<br>
-      <span class="accent">ТЕХНОЛОГИЙ.</span>
-    </h1>
+      <div class="hero-label mb-7">
+        Профессиональный центр защиты кузова
+      </div>
 
-    <p class="hero-description mb-10" data-aos="fade-up" data-aos-delay="150">
-      Профессиональный антикоррозийный комплекс
-      в [Ваш город]. Защита днища, скрытых полостей,
-      кузовной ремонт и восстановление металла.
-      Работаем на результат, а не на видимость.
-    </p>
+      <h1 class="heading hero-title font-bold mb-8">
+        ЗАЩИТА<br>
+        КУЗОВА <span class="hero-orange">ОТ</span><br>
+        КОРРОЗИИ<br>
+        <span class="hero-orange">НА 100%</span>
+      </h1>
 
-    <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="250">
+      <p class="description max-w-xl text-base md:text-lg mb-9">
+        Профессиональный антикор, обработка скрытых полостей
+        и кузовной ремонт в Москве. Современные технологии,
+        проверенные материалы и внимание к каждой детали.
+      </p>
 
-      <a href="#contacts" class="btn">
-        Рассчитать стоимость →
-      </a>
+      <div class="flex flex-col sm:flex-row gap-4">
 
-      <a href="#services" class="btn btn-outline">
-        Наши услуги
-      </a>
+        <a href="#contacts" class="btn-orange">
+          Рассчитать стоимость
+          <span>→</span>
+        </a>
 
-    </div>
-
-  </div>
-
-  <div class="hero-index hidden md:block">
-    AUTO-SHIELD / 001
-  </div>
-
-</section>
-
-
-<!-- =================================
-     RUNNING STRIPE
-================================= -->
-
-<div class="marquee">
-  <div class="marquee-track">
-    <div class="marquee-item">
-      АНТИКОР • ЗАЩИТА КУЗОВА • DINITROL • NOXUDOL •
-    </div>
-    <div class="marquee-item">
-      АНТИКОР • ЗАЩИТА КУЗОВА • DINITROL • NOXUDOL •
-    </div>
-    <div class="marquee-item">
-      АНТИКОР • ЗАЩИТА КУЗОВА • DINITROL • NOXUDOL •
-    </div>
-    <div class="marquee-item">
-      АНТИКОР • ЗАЩИТА КУЗОВА • DINITROL • NOXUDOL •
-    </div>
-  </div>
-</div>
-
-
-<!-- =================================
-     ABOUT
-================================= -->
-
-<section class="about" id="about">
-
-  <div class="container-main">
-
-    <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-      <div data-aos="fade-right">
-
-        <div class="section-tag mb-7">
-          01 / НАША ФИЛОСОФИЯ
-        </div>
-
-        <h2 class="heading about-title mb-8">
-          МЕТАЛЛ<br>
-          ДОЛЖЕН<br>
-          <span class="orange">ЖИТЬ ДОЛЬШЕ.</span>
-        </h2>
-
-        <p class="about-text mb-5">
-          Коррозия не предупреждает о своём появлении.
-          Влага, соль и дорожные реагенты постепенно
-          разрушают металл даже там, где этого не видно.
-        </p>
-
-        <p class="about-text mb-8">
-          AUTO-SHIELD — это профессиональный подход
-          к защите кузова. Мы проводим диагностику,
-          подготавливаем поверхности и используем
-          специализированные антикоррозийные составы.
-        </p>
-
-        <a href="#contacts" class="btn">
-          Защитить автомобиль →
+        <a href="#services" class="btn-outline">
+          Смотреть услуги
         </a>
 
       </div>
 
-      <div data-aos="fade-left">
+      <div class="grid grid-cols-3 gap-5 max-w-xl mt-16 pt-7 border-t border-white/15">
 
-        <!-- ИЗМЕНЕНО: фотография днища / подвески -->
+        <div>
+          <div class="heading text-4xl font-bold orange-text">5 ЛЕТ</div>
+          <div class="text-[10px] text-gray-400 mt-2 uppercase tracking-wider">Гарантия*</div>
+        </div>
 
-        <img
-          class="about-photo"
-          src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=1000&auto=format&fit=crop"
-          alt="Днище автомобиля и элементы автомобильной подвески"
-          loading="lazy"
-        >
+        <div>
+          <div class="heading text-4xl font-bold">PRO</div>
+          <div class="text-[10px] text-gray-400 mt-2 uppercase tracking-wider">Материалы</div>
+        </div>
 
-        <div class="flex justify-between border-b border-white/30 py-4">
-          <span class="text-gray-500 text-xs tracking-widest">
-            PROFESSIONAL WORKSHOP
-          </span>
-          <span class="orange text-xs tracking-widest">
-            AUTO-SHIELD / 2026
-          </span>
+        <div>
+          <div class="heading text-4xl font-bold">360°</div>
+          <div class="text-[10px] text-gray-400 mt-2 uppercase tracking-wider">Контроль</div>
         </div>
 
       </div>
 
     </div>
+  </div>
 
+  <div class="absolute bottom-8 right-8 hidden lg:block text-[10px] tracking-[4px] text-gray-500">
+    ENGINEERED PROTECTION / 2026
   </div>
 
 </section>
 
 
-<!-- =================================
-     SERVICES CATALOG
-================================= -->
+<!-- ABOUT -->
+<section id="about" class="py-24 md:py-32">
 
-<section class="services" id="services">
+  <div class="container-custom">
 
-  <div class="container-main">
+    <div class="grid lg:grid-cols-2 gap-14 items-end mb-14">
 
-    <div class="services-header" data-aos="fade-up">
+      <div data-aos="fade-right">
+        <div class="section-label mb-5">01 / Философия защиты</div>
 
-      <div>
-        <div class="section-tag mb-5">
-          02 / ТЕХНИЧЕСКИЙ КАТАЛОГ
-        </div>
-
-        <h2 class="heading text-6xl md:text-8xl leading-none">
-          НАШИ <span class="orange">УСЛУГИ</span>
+        <h2 class="section-title">
+          МЕТАЛЛ ДОЛЖЕН<br>
+          <span class="orange-text">ОСТАВАТЬСЯ</span><br>
+          МЕТАЛЛОМ.
         </h2>
       </div>
 
-      <p class="text-gray-500 text-sm leading-7 max-w-sm">
-        Комплексная защита автомобиля.
-        Каждая работа выполняется с учётом
-        состояния кузова и рекомендаций
-        производителя материалов.
+      <p class="description max-w-xl" data-aos="fade-left">
+        Коррозия незаметно разрушает автомобиль изнутри.
+        Влага, соль и реагенты воздействуют на днище,
+        сварные швы и скрытые полости.
+        Мы используем комплексный подход к защите кузова,
+        чтобы продлить срок службы автомобиля.
       </p>
 
     </div>
 
-    <div class="services-grid">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">01</div>
-        <div>
-          <h3 class="service-name">АНТИКОР ДНИЩА</h3>
-          <p class="service-description">
-            Обработка днища, колёсных арок и открытых металлических элементов.
-          </p>
+      <article class="benefit-card" data-aos="fade-up">
+        <div class="icon-box mb-8">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="M12 3L2.5 20h19L12 3z"/>
+            <path d="M12 9v5m0 3v.1"/>
+          </svg>
         </div>
-        <div class="service-price">ОТ 12 000 ₽</div>
+        <h3 class="heading text-2xl mb-3">АНТИКОРРОЗИЙНАЯ ЗАЩИТА</h3>
+        <p class="description text-xs">
+          Защищаем металлические поверхности от влаги, соли и агрессивной среды.
+        </p>
+      </article>
+
+      <article class="benefit-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-8">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="M3 11l9-8 9 8v10H3V11z"/>
+            <path d="M9 21v-7h6v7"/>
+          </svg>
+        </div>
+        <h3 class="heading text-2xl mb-3">СОХРАНЕНИЕ СТОИМОСТИ</h3>
+        <p class="description text-xs">
+          Поддерживаем состояние кузова и помогаем сохранить привлекательность автомобиля.
+        </p>
+      </article>
+
+      <article class="benefit-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mb-8">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l4 2"/>
+          </svg>
+        </div>
+        <h3 class="heading text-2xl mb-3">ДОЛГОВЕЧНОСТЬ</h3>
+        <p class="description text-xs">
+          Комплексная обработка помогает замедлить процессы разрушения металла.
+        </p>
+      </article>
+
+      <article class="benefit-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mb-8">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="M4 13a8 8 0 0116 0"/>
+            <path d="M12 13l4-4M5 18h14"/>
+            <path d="M7 21h10"/>
+          </svg>
+        </div>
+        <h3 class="heading text-2xl mb-3">КОМФОРТ В САЛОНЕ</h3>
+        <p class="description text-xs">
+          Дополнительная шумоизоляция помогает снизить дорожный шум и вибрации.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services" class="py-24 bg-dark border-y border-white/10">
+
+  <div class="container-custom">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14" data-aos="fade-up">
+
+      <div>
+        <div class="section-label mb-5">02 / Направления работы</div>
+        <h2 class="section-title">
+          НАШИ <span class="orange-text">УСЛУГИ</span>
+        </h2>
       </div>
 
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">02</div>
-        <div>
-          <h3 class="service-name">СКРЫТЫЕ ПОЛОСТИ</h3>
-          <p class="service-description">
-            Защита порогов, дверей, стоек и труднодоступных участков.
-          </p>
-        </div>
-        <div class="service-price">ОТ 6 000 ₽</div>
-      </div>
-
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">03</div>
-        <div>
-          <h3 class="service-name">ШУМОИЗОЛЯЦИЯ</h3>
-          <p class="service-description">
-            Снижение вибраций и дорожного шума в салоне автомобиля.
-          </p>
-        </div>
-        <div class="service-price">ОТ 15 000 ₽</div>
-      </div>
-
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">04</div>
-        <div>
-          <h3 class="service-name">АНТИГРАВИЙНАЯ ПЛЁНКА</h3>
-          <p class="service-description">
-            Защита лакокрасочного покрытия от сколов и царапин.
-          </p>
-        </div>
-        <div class="service-price">ОТ 8 000 ₽</div>
-      </div>
-
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">05</div>
-        <div>
-          <h3 class="service-name">КУЗОВНОЙ РЕМОНТ</h3>
-          <p class="service-description">
-            Восстановление повреждённых элементов кузова и металла.
-          </p>
-        </div>
-        <div class="service-price">ПО ОСМОТРУ</div>
-      </div>
-
-      <div class="service-item" data-aos="fade-up">
-        <div class="service-number">06</div>
-        <div>
-          <h3 class="service-name">ДИАГНОСТИКА КУЗОВА</h3>
-          <p class="service-description">
-            Осмотр днища, выявление очагов коррозии и оценка состояния металла.
-          </p>
-        </div>
-        <div class="service-price">ПО ЗАПИСИ</div>
-      </div>
+      <p class="description max-w-md">
+        От локальной обработки до комплексной защиты
+        автомобиля. Подбираем решение под состояние
+        кузова и задачи владельца.
+      </p>
 
     </div>
 
-    <p class="text-gray-500 text-xs mt-8">
-      * Цены ориентировочные. Итоговая стоимость зависит от марки,
-      модели и состояния автомобиля.
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <article class="service-card p-7 md:p-9" data-aos="fade-up">
+        <div class="flex justify-between items-start mb-8">
+          <span class="section-label">01 / Protection</span>
+          <span class="service-number">01</span>
+        </div>
+        <h3 class="heading text-3xl mb-4">АНТИКОР ДНИЩА</h3>
+        <p class="description text-xs max-w-lg mb-8">
+          Обработка днища, колесных арок и металлических элементов
+          специализированными антикоррозийными составами.
+        </p>
+        <div class="flex justify-between items-center pt-6 border-t metal-line">
+          <span class="text-xs text-gray-500 uppercase">Стоимость от</span>
+          <span class="service-price">12 000 ₽</span>
+        </div>
+      </article>
+
+      <article class="service-card p-7 md:p-9" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex justify-between items-start mb-8">
+          <span class="section-label">02 / Hidden areas</span>
+          <span class="service-number">02</span>
+        </div>
+        <h3 class="heading text-3xl mb-4">СКРЫТЫЕ ПОЛОСТИ</h3>
+        <p class="description text-xs max-w-lg mb-8">
+          Защита внутренних поверхностей дверей, порогов,
+          стоек и других труднодоступных элементов кузова.
+        </p>
+        <div class="flex justify-between items-center pt-6 border-t metal-line">
+          <span class="text-xs text-gray-500 uppercase">Стоимость от</span>
+          <span class="service-price">6 000 ₽</span>
+        </div>
+      </article>
+
+      <article class="service-card p-7 md:p-9" data-aos="fade-up">
+        <div class="flex justify-between items-start mb-8">
+          <span class="section-label">03 / Comfort</span>
+          <span class="service-number">03</span>
+        </div>
+        <h3 class="heading text-3xl mb-4">ШУМОИЗОЛЯЦИЯ</h3>
+        <p class="description text-xs max-w-lg mb-8">
+          Комплексная шумо- и виброизоляция элементов кузова
+          для более комфортного передвижения.
+        </p>
+        <div class="flex justify-between items-center pt-6 border-t metal-line">
+          <span class="text-xs text-gray-500 uppercase">Стоимость от</span>
+          <span class="service-price">15 000 ₽</span>
+        </div>
+      </article>
+
+      <article class="service-card p-7 md:p-9" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex justify-between items-start mb-8">
+          <span class="section-label">04 / Body protection</span>
+          <span class="service-number">04</span>
+        </div>
+        <h3 class="heading text-3xl mb-4">АНТИГРАВИЙНАЯ ПЛЁНКА</h3>
+        <p class="description text-xs max-w-lg mb-8">
+          Защита лакокрасочного покрытия от сколов,
+          царапин и механических повреждений.
+        </p>
+        <div class="flex justify-between items-center pt-6 border-t metal-line">
+          <span class="text-xs text-gray-500 uppercase">Стоимость от</span>
+          <span class="service-price">8 000 ₽</span>
+        </div>
+      </article>
+
+      <article class="service-card p-7 md:p-9 md:col-span-2" data-aos="fade-up">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-7">
+          <div>
+            <div class="section-label mb-5">05 / Body repair</div>
+            <h3 class="heading text-3xl mb-3">КУЗОВНОЙ РЕМОНТ</h3>
+            <p class="description text-xs max-w-xl">
+              Восстановление геометрии, устранение повреждений
+              кузова и подготовка поверхностей к окрашиванию.
+            </p>
+          </div>
+          <div class="md:text-right shrink-0">
+            <div class="text-xs text-gray-500 uppercase mb-2">Стоимость от</div>
+            <div class="service-price">По запросу</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="text-xs text-gray-600 mt-7">
+      Стоимость указана ориентировочно. Точный расчёт производится после осмотра автомобиля.
     </p>
 
   </div>
-
 </section>
 
 
-<!-- =================================
-     WHY US / ORANGE STRIPE
-================================= -->
+<!-- TECHNOLOGY -->
+<section id="technology" class="py-24 md:py-32">
 
-<section class="why">
+  <div class="container-custom">
 
-  <div class="container-main">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
 
-    <div class="section-tag !text-black mb-7">
-      03 / ПОЧЕМУ AUTO-SHIELD
+      <div data-aos="fade-right">
+
+        <div class="section-label mb-5">03 / Технологии обработки</div>
+
+        <h2 class="section-title mb-7">
+          ТЕХНОЛОГИИ<br>
+          <span class="orange-text">ЗАЩИТЫ</span><br>
+          БЕЗ КОМПРОМИССОВ.
+        </h2>
+
+        <p class="description mb-8">
+          Качественная антикоррозийная обработка начинается
+          с правильной подготовки. Мы уделяем внимание
+          диагностике, очистке, сушке и равномерному нанесению
+          защитных материалов.
+        </p>
+
+        <div class="space-y-6">
+
+          <div class="flex gap-4 items-start">
+            <div class="text-orange heading text-2xl">01</div>
+            <div>
+              <h3 class="font-bold text-sm mb-2">ДЕТАЛЬНАЯ ДИАГНОСТИКА</h3>
+              <p class="description text-xs">
+                Осмотр днища, швов, арок и скрытых участков.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="text-orange heading text-2xl">02</div>
+            <div>
+              <h3 class="font-bold text-sm mb-2">ПОДГОТОВКА ПОВЕРХНОСТИ</h3>
+              <p class="description text-xs">
+                Очистка, мойка и тщательная сушка.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="text-orange heading text-2xl">03</div>
+            <div>
+              <h3 class="font-bold text-sm mb-2">ПРОФЕССИОНАЛЬНОЕ НАНЕСЕНИЕ</h3>
+              <p class="description text-xs">
+                Обработка с учётом особенностей конструкции автомобиля.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <a href="#contacts" class="btn-orange mt-10">
+          Записаться на диагностику →
+        </a>
+
+      </div>
+
+      <div class="technology-image" data-aos="fade-left">
+        <img
+          src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=1000&auto=format&fit=crop"
+          alt="Профессиональное обслуживание автомобиля в автосервисе"
+          loading="lazy"
+        >
+
+        <div class="absolute bottom-7 left-7 z-10">
+          <div class="section-label mb-2">AUTO-SHIELD TECHNOLOGY</div>
+          <div class="heading text-3xl font-semibold">ТОЧНОСТЬ. ЗАЩИТА. РЕЗУЛЬТАТ.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PROCESS -->
+<section class="py-24 bg-dark border-y border-white/10">
+
+  <div class="container-custom">
+
+    <div class="text-center mb-16" data-aos="fade-up">
+      <div class="section-label mb-5">04 / Рабочий процесс</div>
+      <h2 class="section-title">
+        ПЯТЬ ЭТАПОВ <span class="orange-text">ЗАЩИТЫ</span>
+      </h2>
+      <p class="description max-w-xl mx-auto mt-5">
+        Чёткая последовательность работ и контроль качества на каждом этапе.
+      </p>
     </div>
 
-    <h2 class="why-title" data-aos="fade-up">
-      НЕ ПРОСТО<br>
-      ОБРАБОТКА.<br>
-      <span class="text-white">ЗАЩИТА НА ГОДЫ.</span>
-    </h2>
+    <div class="relative max-w-4xl mx-auto">
 
-    <div class="why-grid">
+      <div class="timeline-line absolute left-[20px] md:left-1/2 top-5 bottom-5 w-[2px]"></div>
 
-      <div class="why-item" data-aos="fade-up">
-        <div class="why-number">05</div>
-        <div class="why-label">ЛЕТ ГАРАНТИИ*</div>
+      <div class="space-y-12">
+
+        <div class="relative flex gap-7 md:gap-0" data-aos="fade-up">
+          <div class="timeline-dot">01</div>
+          <div class="md:w-1/2 md:pr-16 pt-1">
+            <h3 class="heading text-2xl mb-2">ДИАГНОСТИКА</h3>
+            <p class="description text-xs">Осматриваем автомобиль, оцениваем состояние металла и определяем объём работ.</p>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <div class="relative flex gap-7 md:gap-0 md:flex-row-reverse" data-aos="fade-up">
+          <div class="timeline-dot">02</div>
+          <div class="md:w-1/2 md:pl-16 pt-1">
+            <h3 class="heading text-2xl mb-2">МОЙКА И ОЧИСТКА</h3>
+            <p class="description text-xs">Удаляем грязь, пыль, остатки дорожных реагентов и загрязнения.</p>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <div class="relative flex gap-7 md:gap-0" data-aos="fade-up">
+          <div class="timeline-dot">03</div>
+          <div class="md:w-1/2 md:pr-16 pt-1">
+            <h3 class="heading text-2xl mb-2">СУШКА</h3>
+            <p class="description text-xs">Тщательно высушиваем подготовленные поверхности перед нанесением состава.</p>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <div class="relative flex gap-7 md:gap-0 md:flex-row-reverse" data-aos="fade-up">
+          <div class="timeline-dot">04</div>
+          <div class="md:w-1/2 md:pl-16 pt-1">
+            <h3 class="heading text-2xl mb-2">НАНЕСЕНИЕ АНТИКОРА</h3>
+            <p class="description text-xs">Обрабатываем днище и скрытые полости подходящими защитными составами.</p>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <div class="relative flex gap-7 md:gap-0" data-aos="fade-up">
+          <div class="timeline-dot">05</div>
+          <div class="md:w-1/2 md:pr-16 pt-1">
+            <h3 class="heading text-2xl mb-2">КОНТРОЛЬ И ГАРАНТИЯ</h3>
+            <p class="description text-xs">Проверяем результат, предоставляем фотоотчёт и документы на выполненные работы.</p>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WORKS -->
+<section id="works" class="py-24 md:py-32">
+
+  <div class="container-custom">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14" data-aos="fade-up">
+
+      <div>
+        <div class="section-label mb-5">05 / Визуальный контроль</div>
+        <h2 class="section-title">
+          РАБОТАЕМ <span class="orange-text">С ДЕТАЛЯМИ</span>
+        </h2>
       </div>
 
-      <div class="why-item" data-aos="fade-up">
-        <div class="why-number">100%</div>
-        <div class="why-label">КОНТРОЛЬ РАБОТ</div>
-      </div>
-
-      <div class="why-item" data-aos="fade-up">
-        <div class="why-number">PRO</div>
-        <div class="why-label">ПРОФЕССИОНАЛЬНЫЕ МАТЕРИАЛЫ</div>
-      </div>
-
-      <div class="why-item" data-aos="fade-up">
-        <div class="why-number">01:01</div>
-        <div class="why-label">ИНДИВИДУАЛЬНЫЙ ПОДХОД</div>
-      </div>
+      <p class="description max-w-md">
+        Современное оборудование, профессиональные инструменты
+        и внимание к техническим особенностям каждого автомобиля.
+      </p>
 
     </div>
 
-    <p class="text-xs mt-8 opacity-70">
-      * Срок и условия гарантии определяются видом работ и договором.
+    <div class="grid md:grid-cols-3 gap-5">
+
+      <article class="gallery-card" data-aos="fade-up">
+        <img
+          src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1000&auto=format&fit=crop"
+          alt="Работы по техническому обслуживанию автомобиля"
+          loading="lazy"
+        >
+        <div class="gallery-caption">
+          <div class="section-label mb-2">01 / Service</div>
+          <h3 class="heading text-2xl">ТЕХНИЧЕСКАЯ ПОДГОТОВКА</h3>
+        </div>
+      </article>
+
+      <article class="gallery-card" data-aos="fade-up" data-aos-delay="100">
+        <img
+          src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1000&auto=format&fit=crop"
+          alt="Автомобиль в мастерской"
+          loading="lazy"
+        >
+        <div class="gallery-caption">
+          <div class="section-label mb-2">02 / Workshop</div>
+          <h3 class="heading text-2xl">РАБОТА В МАСТЕРСКОЙ</h3>
+        </div>
+      </article>
+
+      <article class="gallery-card" data-aos="fade-up" data-aos-delay="200">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop"
+          alt="Автомобиль после профессионального обслуживания"
+          loading="lazy"
+        >
+        <div class="gallery-caption">
+          <div class="section-label mb-2">03 / Result</div>
+          <h3 class="heading text-2xl">ЗАЩИТА АВТОМОБИЛЯ</h3>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="text-gray-600 text-xs mt-6">
+      Фотографии иллюстрируют направления работ сервиса.
     </p>
 
   </div>
-
 </section>
 
 
-<!-- =================================
-     PROCESS
-================================= -->
+<!-- MATERIALS -->
+<section class="py-24 bg-dark border-y border-white/10">
 
-<section class="process" id="process">
-
-  <div class="container-main">
-
-    <div class="section-tag mb-6">
-      04 / ТЕХНОЛОГИЯ
-    </div>
-
-    <h2 class="heading text-6xl md:text-8xl leading-none" data-aos="fade-up">
-      РАБОТАЕМ<br>
-      <span class="orange">ПО РЕГЛАМЕНТУ.</span>
-    </h2>
-
-    <div class="process-list">
-
-      <div class="process-item" data-aos="fade-up">
-        <div class="process-num">01</div>
-        <div class="process-name">ДИАГНОСТИКА</div>
-        <div class="process-description">
-          Осматриваем кузов и днище, выявляем очаги коррозии
-          и определяем необходимый объём работ.
-        </div>
-      </div>
-
-      <div class="process-item" data-aos="fade-up">
-        <div class="process-num">02</div>
-        <div class="process-name">МОЙКА</div>
-        <div class="process-description">
-          Удаляем загрязнения, грязь и дорожные реагенты
-          с обрабатываемых поверхностей.
-        </div>
-      </div>
-
-      <div class="process-item" data-aos="fade-up">
-        <div class="process-num">03</div>
-        <div class="process-name">СУШКА</div>
-        <div class="process-description">
-          Подготавливаем металл и обеспечиваем
-          необходимые условия перед нанесением состава.
-        </div>
-      </div>
-
-      <div class="process-item" data-aos="fade-up">
-        <div class="process-num">04</div>
-        <div class="process-name">НАНЕСЕНИЕ СОСТАВА</div>
-        <div class="process-description">
-          Обрабатываем днище и скрытые полости
-          специализированными защитными материалами.
-        </div>
-      </div>
-
-      <div class="process-item" data-aos="fade-up">
-        <div class="process-num">05</div>
-        <div class="process-name">КОНТРОЛЬ И ГАРАНТИЯ</div>
-        <div class="process-description">
-          Проверяем результат, демонстрируем выполненные
-          работы и предоставляем гарантийные документы.
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =================================
-     MATERIALS
-================================= -->
-
-<section class="materials" id="materials">
-
-  <div class="container-main">
+  <div class="container-custom">
 
     <div class="grid lg:grid-cols-2 gap-16 items-center">
 
       <div data-aos="fade-right">
 
-        <div class="section-tag mb-6">
-          05 / ПРОФЕССИОНАЛЬНЫЕ МАТЕРИАЛЫ
-        </div>
+        <div class="section-label mb-5">06 / Профессиональные материалы</div>
 
-        <h2 class="heading text-6xl md:text-8xl leading-none mb-9">
-          МЫ НЕ<br>
-          ЭКОНОМИМ<br>
-          <span class="orange">НА ЗАЩИТЕ.</span>
+        <h2 class="section-title">
+          ЗАЩИТА<br>
+          <span class="orange-text">НА УРОВНЕ</span><br>
+          ТЕХНОЛОГИЙ.
         </h2>
 
-        <p class="text-gray-400 text-sm leading-8 max-w-lg">
-          Используем профессиональные антикоррозийные
-          составы. Подбираем технологию нанесения
-          в зависимости от состояния металла,
-          конструкции автомобиля и условий эксплуатации.
+        <p class="description mt-7 max-w-lg">
+          Подбираем материалы с учётом состояния кузова,
+          условий эксплуатации и требований производителя.
+          Работаем с профессиональными антикоррозийными системами.
         </p>
 
-        <div class="mt-10">
-          <div class="material-brand">DINI<span>TROL</span></div>
-          <div class="material-brand">NOX<span>UDOL</span></div>
+        <div class="flex flex-wrap gap-4 mt-9">
+
+          <div class="material-logo">
+            <div class="heading text-3xl font-bold">DINITROL</div>
+            <div class="text-[9px] tracking-[2px] text-gray-500 mt-1">CORROSION PROTECTION</div>
+          </div>
+
+          <div class="material-logo">
+            <div class="heading text-3xl font-bold">NOXUDOL</div>
+            <div class="text-[9px] tracking-[2px] text-gray-500 mt-1">ANTI-CORROSION SYSTEM</div>
+          </div>
+
         </div>
 
       </div>
 
       <div data-aos="fade-left">
 
-        <img
-          src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85"
-          alt="Профессиональная автомобильная мастерская"
-          class="w-full h-[450px] object-cover grayscale"
-          loading="lazy"
-        >
+        <div class="relative border border-white/10 p-8 md:p-10 bg-black">
 
-        <div class="flex justify-between py-5 border-b border-white/20">
-          <span class="text-xs text-gray-500 tracking-widest">
-            INDUSTRIAL QUALITY
-          </span>
-          <span class="text-xs orange tracking-widest">
-            VERIFIED MATERIALS
-          </span>
+          <div class="absolute top-0 left-0 w-20 h-[3px] bg-orange"></div>
+
+          <div class="heading text-7xl font-bold orange-text">05</div>
+
+          <div class="heading text-3xl font-semibold mt-3">
+            ЛЕТ ГАРАНТИИ
+          </div>
+
+          <p class="description mt-5">
+            Гарантийные обязательства оформляются документально
+            и зависят от вида работ, выбранного материала
+            и условий эксплуатации автомобиля.
+          </p>
+
+          <div class="border-t border-white/10 mt-8 pt-6">
+            <div class="flex justify-between text-xs mb-4">
+              <span class="text-gray-500">Материалы</span>
+              <span class="text-white">Профессиональные</span>
+            </div>
+            <div class="flex justify-between text-xs mb-4">
+              <span class="text-gray-500">Контроль</span>
+              <span class="text-white">На каждом этапе</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-gray-500">Документы</span>
+              <span class="text-orange">Гарантийные</span>
+            </div>
+          </div>
+
         </div>
 
       </div>
 
     </div>
-
   </div>
-
 </section>
 
 
-<!-- =================================
-     CTA
-================================= -->
+<!-- CTA -->
+<section class="py-24 relative overflow-hidden">
 
-<section class="py-28 text-center bg-black">
+  <div class="absolute inset-0 bg-gradient-to-r from-orange/10 via-transparent to-transparent"></div>
+  <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full border border-orange/10"></div>
+  <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full border border-orange/10"></div>
 
-  <div class="container-main" data-aos="zoom-in">
+  <div class="container-custom relative z-10 text-center" data-aos="zoom-in">
 
-    <div class="section-tag mb-6">
-      06 / ВРЕМЯ ЗАЩИЩАТЬ
-    </div>
+    <div class="section-label mb-6">Ваш автомобиль заслуживает защиты</div>
 
-    <h2 class="heading text-6xl md:text-9xl leading-none">
-      НЕ ЖДИ<br>
-      <span class="orange">РЖАВЧИНУ.</span>
+    <h2 class="section-title text-4xl md:text-6xl">
+      НЕ ЖДИТЕ <span class="orange-text">РЖАВЧИНЫ.</span><br>
+      ДЕЙСТВУЙТЕ СЕЙЧАС.
     </h2>
 
-    <p class="text-gray-400 max-w-xl mx-auto mt-8 mb-10 text-sm leading-7">
-      Запишись на диагностику. Проверим состояние
-      кузова, подберём комплекс обработки
-      и рассчитаем стоимость.
+    <p class="description max-w-2xl mx-auto mt-7">
+      Запишитесь на осмотр. Оценим состояние автомобиля,
+      подберём технологию защиты и рассчитаем стоимость.
     </p>
 
-    <a href="#contacts" class="btn px-12 py-6">
-      Записаться на осмотр →
+    <a href="#contacts" class="btn-orange mt-10">
+      Рассчитать стоимость →
     </a>
 
   </div>
-
 </section>
 
 
-<!-- =================================
-     CONTACTS
-================================= -->
+<!-- CONTACTS -->
+<section id="contacts" class="py-24 bg-dark border-t border-white/10">
 
-<section class="contacts" id="contacts">
+  <div class="container-custom">
 
-  <div class="container-main">
-
-    <div class="section-tag mb-6">
-      07 / КОНТАКТЫ И ЗАПИСЬ
+    <div class="mb-14" data-aos="fade-up">
+      <div class="section-label mb-5">07 / Контакты</div>
+      <h2 class="section-title">
+        НАЧНЁМ <span class="orange-text">С ЗАЩИТЫ?</span>
+      </h2>
     </div>
 
-    <h2 class="heading text-6xl md:text-8xl mb-16">
-      НАЧНЁМ <span class="orange">С ОСМОТРА.</span>
-    </h2>
-
-    <div class="grid lg:grid-cols-2 gap-20">
+    <div class="grid lg:grid-cols-2 gap-12">
 
       <!-- FORM -->
+      <div class="bg-black border border-white/10 p-7 md:p-10" data-aos="fade-right">
 
-      <div data-aos="fade-right">
+        <h3 class="heading text-3xl mb-3">ЗАПИСЬ НА ОСМОТР</h3>
 
-        <h3 class="heading text-3xl mb-5">
-          ЗАЯВКА НА ОБРАБОТКУ
-        </h3>
-
-        <p class="text-gray-500 text-sm mb-9">
-          Заполни данные. Мы свяжемся с тобой для уточнения деталей.
+        <p class="description text-xs mb-9">
+          Оставьте контакты, и наш специалист свяжется с вами.
         </p>
 
-        <form id="contactForm">
+        <form id="contactForm" class="space-y-5">
 
-          <label class="form-label">01 / ТВОЁ ИМЯ</label>
-          <input
-            class="form-field"
-            type="text"
-            name="name"
-            placeholder="Введите имя"
-            required
-          >
+          <div>
+            <label class="block text-[10px] text-gray-400 tracking-widest font-bold mb-3">
+              ВАШЕ ИМЯ
+            </label>
+            <input
+              type="text"
+              name="name"
+              class="form-input"
+              placeholder="Введите имя"
+              required
+            >
+          </div>
 
-          <label class="form-label">02 / НОМЕР ТЕЛЕФОНА</label>
-          <input
-            class="form-field"
-            type="tel"
-            name="phone"
-            placeholder="+7 (___) ___-__-__"
-            required
-          >
+          <div>
+            <label class="block text-[10px] text-gray-400 tracking-widest font-bold mb-3">
+              НОМЕР ТЕЛЕФОНА
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              class="form-input"
+              placeholder="+7 (___) ___-__-__"
+              required
+            >
+          </div>
 
-          <label class="form-label">03 / МАРКА АВТОМОБИЛЯ</label>
-          <input
-            class="form-field"
-            type="text"
-            name="car"
-            placeholder="Марка и модель"
-          >
+          <div>
+            <label class="block text-[10px] text-gray-400 tracking-widest font-bold mb-3">
+              МАРКА И МОДЕЛЬ АВТОМОБИЛЯ
+            </label>
+            <input
+              type="text"
+              name="car"
+              class="form-input"
+              placeholder="Например, Toyota Camry"
+            >
+          </div>
 
-          <button type="submit" class="btn w-full mt-10 py-6">
+          <div>
+            <label class="block text-[10px] text-gray-400 tracking-widest font-bold mb-3">
+              ИНТЕРЕСУЮЩАЯ УСЛУГА
+            </label>
+            <select name="service" class="form-input">
+              <option value="Антикор днища">Антикор днища</option>
+              <option value="Скрытые полости">Обработка скрытых полостей</option>
+              <option value="Шумоизоляция">Шумоизоляция</option>
+              <option value="Антигравийная пленка">Антигравийная плёнка</option>
+              <option value="Кузовной ремонт">Кузовной ремонт</option>
+              <option value="Консультация">Нужна консультация</option>
+            </select>
+          </div>
+
+          <label class="flex gap-3 items-start text-xs text-gray-500 leading-5">
+            <input type="checkbox" required class="mt-1 accent-orange">
+            <span>Согласен на обработку персональных данных.</span>
+          </label>
+
+          <button type="submit" class="btn-orange w-full">
             ОТПРАВИТЬ ЗАЯВКУ →
           </button>
 
-          <div id="formMessage" class="hidden mt-5 text-orange text-sm"></div>
-
-          <p class="text-gray-600 text-xs mt-6 leading-6">
-            Отправляя форму, вы соглашаетесь
-            на обработку персональных данных.
-          </p>
+          <div id="formMessage" class="hidden text-sm text-orange border border-orange/30 p-4"></div>
 
         </form>
 
@@ -1252,167 +1288,173 @@ footer {
 
 
       <!-- CONTACT INFORMATION -->
-
       <div data-aos="fade-left">
 
-        <div class="contact-info">
+        <h3 class="heading text-3xl mb-9">МЫ НА СВЯЗИ</h3>
 
-          <div class="contact-row">
-            <div class="contact-label">ТЕЛЕФОН</div>
-            <a href="tel:+79990000000" class="contact-value">
-              +7 999 000-00-00
+        <div class="space-y-8">
+
+          <div>
+            <div class="section-label mb-3">Телефон</div>
+            <a href="tel:+74950000000" class="heading text-3xl hover:text-orange transition">
+              +7 (495) 000-00-00
             </a>
           </div>
 
-          <div class="contact-row">
-            <div class="contact-label">АДРЕС МАСТЕРСКОЙ</div>
-            <div class="contact-value">
-              [ВАШ ГОРОД], [ВАШ АДРЕС]
-            </div>
+          <div>
+            <div class="section-label mb-3">Адрес автосервиса</div>
+            <p class="text-gray-300 text-sm">
+              г. Москва, ул. Промышленная, 5
+            </p>
           </div>
 
-          <div class="contact-row">
-            <div class="contact-label">РЕЖИМ РАБОТЫ</div>
-            <div class="contact-value">
+          <div>
+            <div class="section-label mb-3">График работы</div>
+            <p class="text-gray-300 text-sm">
+              Понедельник — воскресенье<br>
               09:00 — 20:00
-            </div>
+            </p>
           </div>
 
-          <div class="contact-row">
-            <div class="contact-label">МЕССЕНДЖЕРЫ</div>
+          <div>
+            <div class="section-label mb-3">Мессенджеры</div>
 
-            <div class="flex gap-7 mt-4">
-              <a href="https://wa.me/79990000000"
+            <div class="flex flex-wrap gap-3">
+
+              <a href="https://wa.me/74950000000"
                  target="_blank"
                  rel="noopener noreferrer"
-                 class="text-white text-sm hover:text-orange">
+                 class="btn-outline">
                 WHATSAPP ↗
               </a>
 
-              <a href="https://t.me/your_username"
+              <a href="https://t.me/"
                  target="_blank"
                  rel="noopener noreferrer"
-                 class="text-white text-sm hover:text-orange">
+                 class="btn-outline">
                 TELEGRAM ↗
               </a>
-            </div>
 
+            </div>
           </div>
 
         </div>
 
-        <!-- MAP PLACEHOLDER -->
-
-        <div class="mt-10 h-64 bg-graphite border border-white/10 flex items-center justify-center relative overflow-hidden">
-
-          <div class="absolute inset-0 opacity-20"
-               style="background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);background-size:35px 35px">
-          </div>
-
-          <div class="relative text-center">
-            <div class="text-orange text-4xl mb-3">+</div>
-            <div class="heading text-2xl">НАШ АДРЕС</div>
-            <div class="text-gray-500 text-xs mt-2">
-              [УКАЖИТЕ АДРЕС]
-            </div>
-          </div>
-
+        <!-- MAP -->
+        <div class="mt-10 border border-white/10 overflow-hidden">
+          <iframe
+            class="contact-map"
+            src="https://maps.google.com/maps?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%2C%205&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            title="Расположение автосервиса"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
         </div>
 
       </div>
 
     </div>
-
   </div>
-
 </section>
 
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
+<footer class="footer py-9">
 
-<footer>
+  <div class="container-custom">
 
-  <div class="container-main flex flex-col md:flex-row justify-between items-center gap-5">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-7">
 
-    <div class="logo">
-      AUTO<span>-SHIELD</span>
+      <a href="#" class="flex items-center gap-3">
+        <div class="logo-mark w-10 h-10">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M12 2L4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3z"/>
+            <path d="M8 12l3 3 5-6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="heading text-xl font-bold">
+            AUTO<span class="orange-text">-SHIELD</span>
+          </div>
+          <div class="text-[8px] tracking-[2px] text-gray-600">
+            PREMIUM AUTO SERVICE
+          </div>
+        </div>
+      </a>
+
+      <div class="text-xs text-gray-600 text-center">
+        © 2026 AUTO-SHIELD. Все права защищены.
+      </div>
+
+      <a href="#contacts" class="text-xs text-gray-400 hover:text-orange transition">
+        ЗАПИСАТЬСЯ НА ОСМОТР ↑
+      </a>
+
     </div>
-
-    <div class="text-gray-500 text-xs tracking-widest">
-      INDUSTRIAL AUTOMOTIVE PROTECTION © 2026
-    </div>
-
-    <a href="#about" class="text-orange text-xs tracking-widest">
-      НАВЕРХ ↑
-    </a>
 
   </div>
-
 </footer>
 
 
-<!-- MOBILE CALL -->
+<!-- MOBILE CALL BUTTON -->
+<div class="mobile-call fixed bottom-0 left-0 w-full z-50 bg-black/95 backdrop-blur-md p-2 border-t border-white/10">
 
-<div class="mobile-call">
-  <a href="tel:+79990000000" class="btn w-full">
-    ☎ ПОЗВОНИТЬ СЕЙЧАС
+  <a href="tel:+74950000000" class="btn-orange w-full py-4">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.4 19.4 0 01-6-6A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.8 2z"/>
+    </svg>
+    ПОЗВОНИТЬ В АВТОСЕРВИС
   </a>
+
 </div>
 
 
-<!-- =================================
-     AOS + JAVASCRIPT
-================================= -->
-
+<!-- AOS -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
 <script>
-
-AOS.init({
-  duration: 850,
-  once: true,
-  offset: 70
-});
-
-// Демонстрационная форма
-const form = document.getElementById('contactForm');
-const message = document.getElementById('formMessage');
-
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  const data = new FormData(form);
-
-  const name = data.get('name');
-  const phone = data.get('phone');
-
-  if (!name || !phone) return;
-
-  message.textContent =
-    'Спасибо, ' + name +
-    '! Форма заполнена. Для реальной отправки подключите сервер или CRM.';
-
-  message.classList.remove('hidden');
-
-  form.reset();
-});
-
-// Плавная навигация
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({
-        behavior: 'smooth'
-      });
-    }
+  // Scroll animations
+  AOS.init({
+    duration: 750,
+    once: true,
+    offset: 70,
+    easing: 'ease-out-cubic'
   });
-});
 
+  // Contact form
+  const contactForm = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    const formData = new FormData(contactForm);
+    const name = formData.get('name');
+
+    formMessage.textContent =
+      'Спасибо, ' + name + '! Ваша заявка подготовлена. Для реальной отправки подключите CRM или сервер.';
+    formMessage.classList.remove('hidden');
+
+    contactForm.reset();
+  });
+
+  // Smooth anchor navigation
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(event) {
+      const selector = this.getAttribute('href');
+      const target = document.querySelector(selector);
+
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
 </script>
 
 </body>

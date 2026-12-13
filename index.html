@@ -307,21 +307,6 @@
         scroll-behavior: auto;
       }
     }
-  
-
-
-    /* LIVE PROJECT MODAL */
-    @keyframes modalFadeScale {
-      from { opacity: 0; transform: scale(.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    #iframeModal:not(.hidden) {
-      animation: modalFadeScale .32s ease-out both;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #iframeModal:not(.hidden) { animation-duration: .01ms; }
-    }
-
 </style>
 </head>
 
@@ -1336,16 +1321,18 @@
 
     if (!modal || !iframe || !modalContent) return;
 
-    // Загружаем сайт проекта до показа модального окна.
+    // Загружаем выбранный проект.
     iframe.src = url;
 
-    // Запускаем плавное появление и увеличение из центра.
+    // Показываем модальное окно.
     modal.classList.remove('opacity-0', 'pointer-events-none');
     modal.classList.add('opacity-100', 'pointer-events-auto');
 
+    // Плавно увеличиваем белый контейнер.
     modalContent.classList.remove('scale-95');
     modalContent.classList.add('scale-100');
 
+    // Блокируем прокрутку основной страницы.
     document.body.style.overflow = 'hidden';
   }
 
@@ -1356,22 +1343,27 @@
 
     if (!modal || !iframe || !modalContent) return;
 
-    // Сначала запускаем плавное исчезновение.
+    // Скрываем окно и возвращаем контейнер к исходному масштабу.
     modal.classList.remove('opacity-100', 'pointer-events-auto');
     modal.classList.add('opacity-0', 'pointer-events-none');
 
     modalContent.classList.remove('scale-100');
     modalContent.classList.add('scale-95');
 
-    // Очищаем iframe после завершения CSS-перехода.
+    // Возвращаем прокрутку странице.
+    document.body.style.overflow = 'auto';
+
+    // Очищаем iframe после завершения анимации.
+    // Проверка не даст очистить новый проект, если окно успели открыть повторно.
     window.setTimeout(() => {
-      if (modal.classList.contains('opacity-0')) {
+      if (
+        modal.classList.contains('opacity-0') &&
+        modal.classList.contains('pointer-events-none')
+      ) {
         iframe.src = 'about:blank';
         iframe.removeAttribute('src');
       }
-    }, 320);
-
-    document.body.style.overflow = 'auto';
+    }, 300);
   }
 
   document.addEventListener('keydown', function(event) {

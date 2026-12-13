@@ -307,6 +307,121 @@
         scroll-behavior: auto;
       }
     }
+  
+
+        /* PROJECT LIGHTBOX */
+    #projectModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3vh 3vw;
+      background: rgba(0, 0, 0, .60);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    #projectModal.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .project-modal-window {
+      width: 90vw;
+      height: 90vh;
+      max-width: 1800px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+      transform: scale(.95);
+      opacity: 0;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+    }
+
+    #projectModal.is-visible .project-modal-window {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .project-modal-toolbar {
+      flex: 0 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .project-modal-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #4F46E5;
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .project-modal-back:hover {
+      background: #4338CA;
+      transform: translateY(-1px);
+    }
+
+    #projectIframe {
+      display: block;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 0;
+      background: #fff;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      #projectModal {
+        padding: 1vh 2vw;
+      }
+
+      .project-modal-window {
+        width: 96vw;
+        height: 96vh;
+        border-radius: 14px;
+      }
+
+      .project-modal-toolbar {
+        min-height: 58px;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #projectModal,
+      .project-modal-window,
+      .project-modal-back {
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -325,7 +440,7 @@
           W
         </div>
         <span class="font-bold text-xl tracking-tight">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 
@@ -1093,7 +1208,7 @@
           W
         </div>
         <span class="font-bold text-lg">
-          Web<span class="text-indigo">Crafts.</span>
+          Web<span class="text-indigo">Crafts</span>
         </span>
       </a>
 
@@ -1124,8 +1239,8 @@
   // Вставьте сюда НОВЫЙ токен после перевыпуска старого через @BotFather.
   // Важно: токен в публичном HTML будет виден посетителям сайта.
   // Для рабочего сайта безопаснее отправлять заявки через серверную функцию.
-  const TG_TOKEN = '9031248426:AAEZPRT7K7fCx43AFPc_MEEFNyFsi2EFhsQ';
-  const TG_CHAT_ID = '8280235434';
+  const TG_TOKEN = 'YOUR_BOT_TOKEN';
+  const TG_CHAT_ID = 'YOUR_CHAT_ID';
 
   // Белый список разрешённых получателей Telegram.
   // Чтобы добавить получателя, внесите его Chat ID в этот массив.
@@ -1311,114 +1426,104 @@
       submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
     }
   });
-</script>
-
-  AOS.init({
-    duration: 900,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 80,
-    delay: 0,
-    mirror: false
-  });
 
 
-  // 2. HEADER SCROLL EFFECT
+  // ==========================================
+  // 6. PROJECT LIGHTBOX — PREVIEW IN IFRAME
+  // ==========================================
 
-  const header = document.getElementById('header');
+  const projectModal = document.getElementById('projectModal');
+  const projectIframe = document.getElementById('projectIframe');
+  const closeProjectModalBtn = document.getElementById('closeProjectModal');
 
-  function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 40);
+  let modalCloseTimer = null;
+
+  function openProjectModal(url) {
+    if (!projectModal || !projectIframe) return;
+    window.clearTimeout(modalCloseTimer);
+
+    projectIframe.src = url;
+    projectModal.classList.add('is-visible');
+    projectModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    if (closeProjectModalBtn) closeProjectModalBtn.focus();
   }
 
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
+  function closeProjectModal() {
+    if (!projectModal || !projectIframe) return;
+    if (!projectModal.classList.contains('is-visible')) return;
 
+    projectModal.classList.remove('is-visible');
+    projectModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
 
-  // 3. MOBILE MENU
-
-  const burger = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-
-    burger.querySelector('.line1').style.transform = '';
-    burger.querySelector('.line3').style.transform = '';
-    burger.querySelector('.line2').style.opacity = '1';
+    // Очищаем iframe после анимации, чтобы остановить процессы внутри сайта.
+    window.clearTimeout(modalCloseTimer);
+    modalCloseTimer = window.setTimeout(() => {
+      if (!projectModal.classList.contains('is-visible')) {
+        projectIframe.src = 'about:blank';
+        projectIframe.removeAttribute('src');
+      }
+    }, 380);
   }
 
-  burger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
+  // Открываем Lightbox только для двух карточек портфолио.
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
-    burger.setAttribute('aria-expanded', String(isOpen));
+    const projectLink = target.closest(
+      'a[href="/beauty/"], a[href="/AUTOMOTIVE/"]'
+    );
+    if (!projectLink) return;
 
-    burger.querySelector('.line1').style.transform =
-      isOpen ? 'translateY(4px) rotate(45deg)' : '';
-
-    burger.querySelector('.line3').style.transform =
-      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
-
-    burger.querySelector('.line2').style.opacity =
-      isOpen ? '0' : '1';
-  });
-
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-
-  // 4. CURRENT YEAR
-
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
-
-
-  // 5. CONTACT FORM
-
-  const form = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-
-  const telegramUsername = 'RFmajorka';
-
-  form.addEventListener('submit', function(event) {
     event.preventDefault();
+    openProjectModal(projectLink.getAttribute('href'));
+  });
 
-    if (!form.reportValidity()) return;
+  closeProjectModalBtn.addEventListener('click', closeProjectModal);
 
-    const name = document.getElementById('name').value.trim();
-    const contact = document.getElementById('contact').value.trim();
-    const message = document.getElementById('message').value.trim();
+  projectModal.addEventListener('click', function(event) {
+    if (event.target === projectModal) closeProjectModal();
+  });
 
-    if (!name || !contact) return;
-
-    const text = [
-      'Здравствуйте! Новая заявка с сайта Web Crafts.',
-      '',
-      'Имя: ' + name,
-      'Контакт: ' + contact,
-      'Задача: ' + (message || 'Не указана')
-    ].join('\n');
-
-    const telegramUrl =
-      'https://t.me/' + encodeURIComponent(telegramUsername) +
-      '?text=' + encodeURIComponent(text);
-
-    window.open(telegramUrl, '_blank', 'noopener,noreferrer');
-
-    formStatus.textContent =
-      'Открылся Telegram с подготовленным сообщением. Проверьте текст и отправьте его.';
-
-    formStatus.classList.remove('text-red-500');
-    form.reset();
+  document.addEventListener('keydown', function(event) {
+    if (
+      event.key === 'Escape' &&
+      projectModal.classList.contains('is-visible')
+    ) {
+      closeProjectModal();
+    }
   });
 
 </script>
+
+<!-- ==========================================
+     PROJECT LIGHTBOX MODAL
+=========================================== -->
+<div id="projectModal"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Просмотр проекта">
+  <div class="project-modal-window">
+    <div class="project-modal-toolbar">
+      <button type="button"
+              id="closeProjectModal"
+              class="project-modal-back"
+              aria-label="Закрыть просмотр проекта и вернуться назад">
+        <span aria-hidden="true">←</span>
+        Вернуться назад
+      </button>
+    </div>
+
+    <iframe id="projectIframe"
+            title="Сайт проекта"
+            loading="lazy"
+            allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+  </div>
+</div>
 
 </body>
 </html>

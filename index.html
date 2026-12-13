@@ -1127,6 +1127,10 @@
   const TG_TOKEN = '9031248426:AAEZPRT7K7fCx43AFPc_MEEFNyFsi2EFhsQ';
   const TG_CHAT_ID = '8280235434';
 
+  // Белый список разрешённых получателей Telegram.
+  // Чтобы добавить получателя, внесите его Chat ID в этот массив.
+  const ALLOWED_CHAT_IDS = ['8280235434'];
+
 
   // ==========================================
   // 1. AOS INITIALIZATION
@@ -1233,6 +1237,20 @@
       return;
     }
 
+    // Проверяем получателя по белому списку до обращения к Telegram API.
+    const recipientId = String(TG_CHAT_ID).trim();
+    const isAuthorized = ALLOWED_CHAT_IDS.some(
+      allowedId => String(allowedId).trim() === recipientId
+    );
+
+    if (!isAuthorized) {
+      formStatus.textContent =
+        'Этот получатель не авторизован для получения заявок';
+      formStatus.classList.remove('text-emerald-600');
+      formStatus.classList.add('text-red-500');
+      return;
+    }
+
     const text = [
       '🚀 *Новая заявка с сайта Web Crafts!*',
       '',
@@ -1258,7 +1276,7 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            chat_id: TG_CHAT_ID,
+            chat_id: recipientId,
             text: text,
             parse_mode: 'Markdown'
           })

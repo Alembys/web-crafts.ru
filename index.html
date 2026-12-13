@@ -1321,11 +1321,10 @@
 
 
   // ==========================================
-  // PROJECT MODAL — SMOOTH CENTER SCALE
+  // PROJECT MODAL — LARGE GLASS / CENTER SCALE
   // ==========================================
 
   let projectCloseTimer = null;
-  let projectOpenTimer = null;
 
   function openProject(url) {
     const modal = document.getElementById('projectModal');
@@ -1334,32 +1333,22 @@
 
     if (!modal || !modalContent || !iframe) return;
 
-    // Если закрытие ещё не завершилось — отменяем его.
+    // Если пользователь быстро переоткрывает проект, отменяем очистку.
     window.clearTimeout(projectCloseTimer);
-    window.clearTimeout(projectOpenTimer);
 
+    // Загружаем сайт до показа модального окна.
     iframe.src = url;
 
-    // Возвращаем стартовое состояние перед каждым открытием.
-    modal.classList.remove('hidden');
-    modal.classList.add('opacity-0', 'pointer-events-none');
-    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    // Важно: модальное окно постоянно остаётся в DOM и НЕ использует display:none.
+    // Меняются только opacity и pointer-events, поэтому transition срабатывает.
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
 
-    modalContent.classList.remove('scale-100');
-    modalContent.classList.add('scale-90');
+    // Масштабируется именно большая внутренняя рамка из центра экрана.
+    modalContent.classList.remove('scale-90');
+    modalContent.classList.add('scale-100');
 
     document.body.style.overflow = 'hidden';
-
-    // Даём браузеру отрисовать начальное состояние, затем запускаем переход.
-    // Класс scale-90 находится на самом контейнере рамки, поэтому она
-    // действительно вырастает из центра, а не просто проявляется.
-    projectOpenTimer = window.setTimeout(() => {
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.classList.add('opacity-100', 'pointer-events-auto');
-
-      modalContent.classList.remove('scale-90');
-      modalContent.classList.add('scale-100');
-    }, 20);
   }
 
   function closeProject() {
@@ -1367,11 +1356,7 @@
     const modalContent = document.getElementById('projectModalContent');
     const iframe = document.getElementById('modalIframe');
 
-    if (!modal || !modalContent || !iframe || modal.classList.contains('hidden')) {
-      return;
-    }
-
-    window.clearTimeout(projectOpenTimer);
+    if (!modal || !modalContent || !iframe) return;
 
     modal.classList.remove('opacity-100', 'pointer-events-auto');
     modal.classList.add('opacity-0', 'pointer-events-none');
@@ -1381,10 +1366,14 @@
 
     document.body.style.overflow = '';
 
+    // Не скрываем элемент через display:none: он остаётся в DOM,
+    // а iframe очищается только после завершения 500-мс анимации.
+    window.clearTimeout(projectCloseTimer);
     projectCloseTimer = window.setTimeout(() => {
-      iframe.src = 'about:blank';
-      iframe.removeAttribute('src');
-      modal.classList.add('hidden');
+      if (modal.classList.contains('opacity-0')) {
+        iframe.src = 'about:blank';
+        iframe.removeAttribute('src');
+      }
     }, 500);
   }
 
@@ -1410,15 +1399,16 @@
 
 
 <!-- ==========================================
-     PROJECT MODAL — GLASSMORPHISM + CENTER SCALE
+     PROJECT MODAL — LARGE GLASSMORPHISM OVERLAY
 =========================================== -->
 <div id="projectModal"
-     class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 md:p-8 opacity-0 pointer-events-none transition-opacity duration-500"
+     class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-gradient-to-br from-indigo-950/95 via-slate-900/95 to-emerald-950/95 backdrop-blur-lg opacity-0 pointer-events-none transition-all duration-500 ease-out"
      aria-hidden="true"
      onclick="if (event.target === this) closeProject()">
 
   <div id="projectModalContent"
-       class="bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-[32px] p-2 md:p-4 relative w-full max-w-6xl h-[90vh] transform scale-90 transition-all duration-500 ease-out">
+       class="relative w-[95vw] md:w-[90vw] max-w-[1400px] h-[90vh] bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-[28px] md:rounded-[32px] p-2 md:p-4 transform transition-transform duration-500 ease-out scale-90"
+       style="transform-origin: center center;">
 
     <button
       type="button"

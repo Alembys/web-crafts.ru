@@ -1118,8 +1118,182 @@
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
+  // ==========================================
+  // TELEGRAM BOT SETTINGS
+  // ==========================================
+  // Вставьте сюда НОВЫЙ токен после перевыпуска старого через @BotFather.
+  // Важно: токен в публичном HTML будет виден посетителям сайта.
+  // Для рабочего сайта безопаснее отправлять заявки через серверную функцию.
+  const TG_TOKEN = '9031248426:AAF-593LOWtSvBeWay1xuKnUNgZ59R8NB7s';
+  const TG_CHAT_ID = '8280235434';
 
+
+  // ==========================================
   // 1. AOS INITIALIZATION
+  // ==========================================
+  AOS.init({
+    duration: 900,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 80,
+    delay: 0,
+    mirror: false
+  });
+
+
+  // ==========================================
+  // 2. HEADER SCROLL EFFECT
+  // ==========================================
+  const header = document.getElementById('header');
+
+  function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+
+  // ==========================================
+  // 3. MOBILE MENU
+  // ==========================================
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+
+    burger.querySelector('.line1').style.transform = '';
+    burger.querySelector('.line3').style.transform = '';
+    burger.querySelector('.line2').style.opacity = '1';
+  }
+
+  burger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.querySelector('.line1').style.transform =
+      isOpen ? 'translateY(4px) rotate(45deg)' : '';
+    burger.querySelector('.line3').style.transform =
+      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
+    burger.querySelector('.line2').style.opacity = isOpen ? '0' : '1';
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+
+  // ==========================================
+  // 4. CURRENT YEAR
+  // ==========================================
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  // ==========================================
+  // 5. CONTACT FORM — TELEGRAM BOT API
+  // ==========================================
+  const form = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalButtonText = submitBtn.innerHTML;
+
+  // Экранируем символы Markdown, чтобы пользовательский ввод
+  // не ломал форматирование сообщения.
+  function escapeMarkdown(value) {
+    return value.replace(/([_*`\[])/g, '\\$1');
+  }
+
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !contact) return;
+
+    // Не отправляем форму, пока не указаны настройки бота.
+    if (
+      !TG_TOKEN ||
+      !TG_CHAT_ID ||
+      TG_TOKEN === '9031248426:AAF-593LOWtSvBeWay1xuKnUNgZ59R8NB7s' ||
+      TG_CHAT_ID === '8280235434'
+    ) {
+      formStatus.textContent = 'Сначала укажите настройки Telegram-бота в JavaScript.';
+      formStatus.classList.remove('text-emerald-600');
+      formStatus.classList.add('text-red-500');
+      return;
+    }
+
+    const text = [
+      '🚀 *Новая заявка с сайта Web Crafts!*',
+      '',
+      '👤 *Имя:* ' + escapeMarkdown(name),
+      '📱 *Контакт:* ' + escapeMarkdown(contact),
+      '💬 *Задача:* ' + escapeMarkdown(message || 'Не указана')
+    ].join('\n');
+
+    // Сохраняем исходное состояние и блокируем повторную отправку.
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Отправка...';
+    submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+    formStatus.textContent = 'Отправляем вашу заявку...';
+    formStatus.classList.remove('text-emerald-600', 'text-red-500');
+
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: TG_CHAT_ID,
+            text: text,
+            parse_mode: 'Markdown'
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.description || 'Telegram API вернул ошибку.');
+      }
+
+      formStatus.textContent =
+        'Заявка успешно отправлена! Я свяжусь с вами.';
+      formStatus.classList.remove('text-red-500');
+      formStatus.classList.add('text-emerald-600');
+
+      form.reset();
+
+    } catch (error) {
+      console.error('Ошибка отправки заявки в Telegram:', error);
+
+      formStatus.textContent =
+        'Ошибка отправки. Пожалуйста, напишите мне в Telegram напрямую.';
+      formStatus.classList.remove('text-emerald-600');
+      formStatus.classList.add('text-red-500');
+
+    } finally {
+      // Возвращаем кнопку в исходное состояние при успехе и ошибке.
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButtonText;
+      submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+    }
+  });
+</script>
 
   AOS.init({
     duration: 900,

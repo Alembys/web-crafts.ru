@@ -78,9 +78,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      /* Запас справа, чтобы крайняя курсивная буква не обрезалась */
-      padding-right: .14em;
-      margin-right: -.14em;
     }
 
     /* HEADER */
@@ -307,7 +304,122 @@
         scroll-behavior: auto;
       }
     }
-  </style>
+  
+
+    /* PROJECT LIGHTBOX */
+    #projectModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3vh 3vw;
+      background: rgba(0, 0, 0, .60);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    #projectModal.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .project-modal-window {
+      width: 90vw;
+      height: 90vh;
+      max-width: 1800px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+      transform: scale(.95);
+      opacity: 0;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+    }
+
+    #projectModal.is-visible .project-modal-window {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .project-modal-toolbar {
+      flex: 0 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .project-modal-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #4F46E5;
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .project-modal-back:hover {
+      background: #4338CA;
+      transform: translateY(-1px);
+    }
+
+    #projectIframe {
+      display: block;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 0;
+      background: #fff;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      #projectModal {
+        padding: 1vh 2vw;
+      }
+
+      .project-modal-window {
+        width: 96vw;
+        height: 96vh;
+        border-radius: 14px;
+      }
+
+      .project-modal-toolbar {
+        min-height: 58px;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #projectModal,
+      .project-modal-window,
+      .project-modal-back {
+        transition-duration: .01ms !important;
+      }
+    }
+
+</style>
 </head>
 
 <body>
@@ -339,7 +451,7 @@
 
       <a href="#contacts"
          class="hidden sm:inline-flex btn-primary px-6 py-3 rounded-xl text-sm font-semibold">
-        Обсудить проект
+        Обсудить проект <span class="ml-2">↗</span>
       </a>
 
       <button id="burger"
@@ -359,7 +471,7 @@
     <a href="#services" class="font-medium text-slate-700">Услуги</a>
     <a href="#portfolio" class="font-medium text-slate-700">Портфолио</a>
     <a href="#about" class="font-medium text-slate-700">Обо мне</a>
-    <a href="#contacts" class="font-medium text-indigo">Обсудить проект</a>
+    <a href="#contacts" class="font-medium text-indigo">Обсудить проект ↗</a>
   </nav>
 </header>
 
@@ -571,7 +683,7 @@
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для бизнеса и экспертов</span>
-          
+          <span class="text-indigo text-xl">↗</span>
         </div>
       </div>
 
@@ -595,7 +707,7 @@
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для привлечения клиентов</span>
-          
+          <span class="text-indigo text-xl">↗</span>
         </div>
       </div>
 
@@ -618,7 +730,7 @@
 
         <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Для экономии времени</span>
-          
+          <span class="text-indigo text-xl">↗</span>
         </div>
       </div>
 
@@ -651,7 +763,7 @@
 
       <a href="/beauty/" class="block group no-underline">
 
-        <article data-aos="fade-up" class="project-card cursor-pointer h-full flex flex-col">
+        <article data-aos="fade-up" class="project-card cursor-pointer">
 
           <div class="beauty-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
@@ -696,7 +808,7 @@
 
           </div>
 
-          <div class="p-7 md:p-9 flex-1">
+          <div class="p-7 md:p-9">
 
             <div class="flex items-center gap-3 mb-5">
               <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 01</span>
@@ -749,7 +861,7 @@
 
       <a href="/AUTOMOTIVE/" class="block group no-underline">
 
-      <article data-aos="fade-up" data-aos-delay="150" class="project-card cursor-pointer h-full flex flex-col">
+<article data-aos="fade-up" data-aos-delay="150" class="project-card">
 
         <div class="auto-bg h-72 md:h-96 relative overflow-hidden p-7 md:p-10">
 
@@ -793,7 +905,7 @@
 
         </div>
 
-        <div class="p-7 md:p-9 flex-1">
+        <div class="p-7 md:p-9">
 
           <div class="flex items-center gap-3 mb-5">
             <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 02</span>
@@ -868,8 +980,8 @@
         </h2>
 
         <p class="text-slate-600 text-lg leading-8 mb-6">
-          Я начинал с продвижения бизнеса, поэтому знаю,
-          как привлекать клиентов.
+          Я начинал с продвижения бизнеса на картах
+          (Яндекс, 2ГИС), поэтому знаю, как привлекать клиентов.
           Теперь я создаю сайты, которые работают как полноценный
           менеджер по продажам 24/7.
         </p>
@@ -986,7 +1098,7 @@
 
           <div>
             <p class="text-xs text-white/70">Быстрая связь</p>
-            <p class="font-bold text-lg">Написать в Telegram</p>
+            <p class="font-bold text-lg">Написать в Telegram ↗</p>
           </div>
 
         </a>
@@ -1060,7 +1172,7 @@
 
             <button type="submit"
                     class="btn-primary w-full rounded-xl py-4 font-bold">
-              Отправить заявку
+              Отправить заявку <span class="ml-2">↗</span>
             </button>
 
             <p id="formStatus" class="text-xs text-slate-400 leading-5" role="status" aria-live="polite">
@@ -1118,200 +1230,8 @@
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
-  // ==========================================
-  // TELEGRAM BOT SETTINGS
-  // ==========================================
-  // Вставьте сюда НОВЫЙ токен после перевыпуска старого через @BotFather.
-  // Важно: токен в публичном HTML будет виден посетителям сайта.
-  // Для рабочего сайта безопаснее отправлять заявки через серверную функцию.
-  const TG_TOKEN = '9031248426:AAEZPRT7K7fCx43AFPc_MEEFNyFsi2EFhsQ';
-  const TG_CHAT_ID = '8280235434';
 
-  // Белый список разрешённых получателей Telegram.
-  // Чтобы добавить получателя, внесите его Chat ID в этот массив.
-  const ALLOWED_CHAT_IDS = ['8280235434'];
-
-
-  // ==========================================
   // 1. AOS INITIALIZATION
-  // ==========================================
-  AOS.init({
-    duration: 900,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 80,
-    delay: 0,
-    mirror: false
-  });
-
-
-  // ==========================================
-  // 2. HEADER SCROLL EFFECT
-  // ==========================================
-  const header = document.getElementById('header');
-
-  function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 40);
-  }
-
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
-
-
-  // ==========================================
-  // 3. MOBILE MENU
-  // ==========================================
-  const burger = document.getElementById('burger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-
-    burger.querySelector('.line1').style.transform = '';
-    burger.querySelector('.line3').style.transform = '';
-    burger.querySelector('.line2').style.opacity = '1';
-  }
-
-  burger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-
-    burger.setAttribute('aria-expanded', String(isOpen));
-    burger.querySelector('.line1').style.transform =
-      isOpen ? 'translateY(4px) rotate(45deg)' : '';
-    burger.querySelector('.line3').style.transform =
-      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
-    burger.querySelector('.line2').style.opacity = isOpen ? '0' : '1';
-  });
-
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-
-  // ==========================================
-  // 4. CURRENT YEAR
-  // ==========================================
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-
-  // ==========================================
-  // 5. CONTACT FORM — TELEGRAM BOT API
-  // ==========================================
-  const form = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const originalButtonText = submitBtn.innerHTML;
-
-  // Экранируем символы Markdown, чтобы пользовательский ввод
-  // не ломал форматирование сообщения.
-  function escapeMarkdown(value) {
-    return value.replace(/([_*`\[])/g, '\\$1');
-  }
-
-  form.addEventListener('submit', async function(event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const name = document.getElementById('name').value.trim();
-    const contact = document.getElementById('contact').value.trim();
-    const message = document.getElementById('message').value.trim();
-
-    if (!name || !contact) return;
-
-    // Не отправляем форму, пока не указаны настройки бота.
-    if (
-      !TG_TOKEN ||
-      !TG_CHAT_ID ||
-      TG_TOKEN === 'YOUR_BOT_TOKEN' ||
-      TG_CHAT_ID === 'YOUR_CHAT_ID'
-    ) {
-      formStatus.textContent = 'Сначала укажите настройки Telegram-бота в JavaScript.';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
-      return;
-    }
-
-    // Проверяем получателя по белому списку до обращения к Telegram API.
-    const recipientId = String(TG_CHAT_ID).trim();
-    const isAuthorized = ALLOWED_CHAT_IDS.some(
-      allowedId => String(allowedId).trim() === recipientId
-    );
-
-    if (!isAuthorized) {
-      formStatus.textContent =
-        'Этот получатель не авторизован для получения заявок';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
-      return;
-    }
-
-    const text = [
-      '🚀 *Новая заявка с сайта Web Crafts!*',
-      '',
-      '👤 *Имя:* ' + escapeMarkdown(name),
-      '📱 *Контакт:* ' + escapeMarkdown(contact),
-      '💬 *Задача:* ' + escapeMarkdown(message || 'Не указана')
-    ].join('\n');
-
-    // Сохраняем исходное состояние и блокируем повторную отправку.
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Отправка...';
-    submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-
-    formStatus.textContent = 'Отправляем вашу заявку...';
-    formStatus.classList.remove('text-emerald-600', 'text-red-500');
-
-    try {
-      const response = await fetch(
-        `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            chat_id: recipientId,
-            text: text,
-            parse_mode: 'Markdown'
-          })
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.ok) {
-        throw new Error(result.description || 'Telegram API вернул ошибку.');
-      }
-
-      formStatus.textContent =
-        'Заявка успешно отправлена! Я свяжусь с вами.';
-      formStatus.classList.remove('text-red-500');
-      formStatus.classList.add('text-emerald-600');
-
-      form.reset();
-
-    } catch (error) {
-      console.error('Ошибка отправки заявки в Telegram:', error);
-
-      formStatus.textContent =
-        'Ошибка отправки. Пожалуйста, напишите мне в Telegram напрямую.';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
-
-    } finally {
-      // Возвращаем кнопку в исходное состояние при успехе и ошибке.
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalButtonText;
-      submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-    }
-  });
-</script>
 
   AOS.init({
     duration: 900,
@@ -1418,7 +1338,107 @@
     form.reset();
   });
 
+
+
+  // 6. PROJECT LIGHTBOX (iframe preview)
+
+  const projectModal = document.getElementById('projectModal');
+  const projectIframe = document.getElementById('projectIframe');
+  const closeProjectModalBtn = document.getElementById('closeProjectModal');
+
+  let modalCloseTimer = null;
+
+  function openProjectModal(url) {
+    if (!projectModal || !projectIframe) return;
+
+    window.clearTimeout(modalCloseTimer);
+
+    projectIframe.src = url;
+    projectModal.classList.add('is-visible');
+    projectModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    closeProjectModalBtn.focus();
+  }
+
+  function closeProjectModal() {
+    if (!projectModal || !projectIframe) return;
+    if (!projectModal.classList.contains('is-visible')) return;
+
+    projectModal.classList.remove('is-visible');
+    projectModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+
+    // Очищаем iframe после завершения анимации закрытия.
+    window.clearTimeout(modalCloseTimer);
+    modalCloseTimer = window.setTimeout(() => {
+      if (!projectModal.classList.contains('is-visible')) {
+        projectIframe.src = 'about:blank';
+        projectIframe.removeAttribute('src');
+      }
+    }, 380);
+  }
+
+  // Перехватываем переходы только по ссылкам проектов.
+  document.addEventListener('click', function(event) {
+    const projectLink = event.target.closest(
+      'a[href="/beauty/"], a[href="/AUTOMOTIVE/"]'
+    );
+
+    if (!projectLink) return;
+
+    event.preventDefault();
+    openProjectModal(projectLink.getAttribute('href'));
+  });
+
+  // Кнопка «Вернуться назад».
+  closeProjectModalBtn.addEventListener('click', closeProjectModal);
+
+  // Закрытие по нажатию на затемнённый фон.
+  projectModal.addEventListener('click', function(event) {
+    if (event.target === projectModal) {
+      closeProjectModal();
+    }
+  });
+
+  // Закрытие клавишей Escape.
+  document.addEventListener('keydown', function(event) {
+    if (
+      event.key === 'Escape' &&
+      projectModal.classList.contains('is-visible')
+    ) {
+      closeProjectModal();
+    }
+  });
+
 </script>
+
+
+<!-- ==========================================
+     PROJECT LIGHTBOX MODAL
+=========================================== -->
+<div id="projectModal"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Просмотр проекта">
+
+  <div class="project-modal-window">
+    <div class="project-modal-toolbar">
+      <button type="button" id="closeProjectModal" class="project-modal-back">
+        <span aria-hidden="true">←</span>
+        Вернуться назад
+      </button>
+    </div>
+
+    <iframe
+      id="projectIframe"
+      title="Сайт проекта"
+      loading="lazy"
+      allow="fullscreen; clipboard-read; clipboard-write">
+    </iframe>
+  </div>
+
+</div>
 
 </body>
 </html>

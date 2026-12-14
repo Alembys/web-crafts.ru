@@ -442,9 +442,8 @@
     }
 
     .service-visual {
-      width: 136px;
-      height: 136px;
-      flex: 0 0 136px;
+      width: 115px;
+      height: 115px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -456,20 +455,10 @@
     }
 
     .service-visual img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    @media (max-width: 480px) {
-      .service-visual {
-        width: 92px;
-        height: 92px;
-        flex-basis: 92px;
-        border-radius: 16px;
-      }
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(30,58,138,.12));
     }
 
     .service-price {
@@ -500,9 +489,6 @@
     /* DOCTORS */
 
     .doctor-card {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
       background: white;
       border: 1px solid #E5EDF6;
       border-radius: 12px;
@@ -516,49 +502,12 @@
       border-color: #BAE6FD;
     }
 
-    .doctor-photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      height: auto;
-      overflow: hidden;
-      background: linear-gradient(145deg, #EFF6FF, #E0F2FE);
-      flex: 0 0 auto;
-    }
-
     .doctor-image {
-      display: block;
       width: 100%;
-      height: 100%;
+      height: 290px;
       object-fit: cover;
-      object-position: top center;
-    }
-
-    .doctor-photo-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94A3B8;
-      background: linear-gradient(145deg, #F1F5F9, #E0F2FE);
-    }
-
-    .doctor-content {
-      display: flex;
-      flex: 1 1 auto;
-      flex-direction: column;
-      padding: 24px;
-      min-height: 190px;
-    }
-
-    .doctor-experience {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid #F1F5F9;
+      object-position: center top;
+      background: #EFF6FF;
     }
 
     /* CONTACT */
@@ -673,6 +622,9 @@
         height: 90px;
       }
 
+      .doctor-image {
+        height: 250px;
+      }
     }
 
     @media(prefers-reduced-motion: reduce) {
@@ -1617,49 +1569,42 @@
       name: 'Лечение кариеса',
       description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.',
       price: 'от 5 000 ₽',
-      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0VBRjdGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q3RUVGQyIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMThjLTYwIDAtOTggNDUtOTAgMTA1IDcgNDkgMjQgOTUgNDMgMTIyIDEyIDE3IDI0IDE0IDMxLTRsMTYtNDMgMTYgNDNjNyAxOCAxOSAyMSAzMSA0IDE5LTI3IDM2LTczIDQzLTEyMiA4LTYwLTMwLTEwNS05MC0xMDVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxNjg4QzkiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzA1IDIwNWMxMi0xMiAyNy0xMiAzOSAwbTIyIDBjMTItMTIgMjctMTIgMzkgMCIgc3Ryb2tlPSIjOENDQkVBIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
     },
 
     {
       name: 'Имплантация',
       description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.',
       price: 'от 35 000 ₽',
-      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=85'
+      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=85'
     },
 
     {
       name: 'Удаление зубов',
       description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.',
       price: 'от 4 000 ₽',
-      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0VFRjZGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0RDRUJGQSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMDV2OTVtMCAwYy00NiAwLTc1IDMxLTc1IDczdjgzbTc1LTE1NmM0NiAwIDc1IDMxIDc1IDczdjgzIiBzdHJva2U9IiMxNjg4QzkiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNzUgMjgwaDE1MG0tMTUwIDI3aDE1MG0tMTUwIDI3aDE1MG0tMTUwIDI3aDE1MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzE1IDEwNWg3MCIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+      image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=400&q=85'
     },
 
     {
       name: 'Отбеливание',
       description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.',
       price: 'от 18 000 ₽',
-      image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=85'
+      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
     },
 
     {
       name: 'Профессиональная гигиена',
       description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.',
       price: 'от 6 000 ₽',
-      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0U5RjhGNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q3RjFFRiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTI4MCAxMzVjLTM1IDAtNTggMjgtNTggNjIgMCA1NyA3MCAxNDUgMTI4IDE5OCA1OC01MyAxMjgtMTQxIDEyOC0xOTggMC0zNC0yMy02Mi01OC02Mi0yOSAwLTUxIDE4LTcwIDQ3LTE5LTI5LTQxLTQ3LTcwLTQ3WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTM1MCAxNzV2MTMwbS00MC02NWg4MCIgc3Ryb2tlPSIjOENDQkVBIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=85'
     },
 
     {
       name: 'Эстетическая реставрация',
       description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.',
       price: 'от 8 000 ₽',
-      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=85&sat=25'
-    },
-
-    {
-      name: 'Консультация стоматолога',
-      description: 'Первичный осмотр, оценка состояния полости рта и подробные рекомендации по дальнейшему лечению и профилактике.',
-      price: 'от 1 500 ₽',
-      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGRjdFOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjVGRiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMzVjLTc0IDAtMTMwIDU1LTEzMCAxMjQgMCA2NiA1OCAxMTUgMTMwIDExNXMxMzAtNDkgMTMwLTExNWMwLTY5LTU2LTEyNC0xMzAtMTI0WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTI4MiAyNDVjMTgtMjAgMzgtMjAgNTYgMG0yNCAwYzE4LTIwIDM4LTIwIDU2IDAiIHN0cm9rZT0iIzE2ODhDOSIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI5MCAyOTVjMzQgMzkgODYgMzkgMTIwIDAiIHN0cm9rZT0iIzM5QTlENiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTQ3NSAxMTUgMTAgMjQgMjQgMTAtMjQgMTAtMTAgMjQtMTAtMjQtMjQtMTAgMjQtMTBaIiBmaWxsPSIjRjdDODczIi8+PC9nPjwvc3ZnPg=='
+      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
     }
 
   ];
@@ -1673,11 +1618,7 @@
 
     try {
 
-      // Новая схема использует clinic_services. clinic_prices оставлен
-      // как fallback для совместимости с текущей версией админ-панели.
-      const savedServices = localStorage.getItem('clinic_services');
-      const savedPrices = localStorage.getItem('clinic_prices');
-      const saved = savedServices !== null ? savedServices : savedPrices;
+      const saved = localStorage.getItem('clinic_prices');
 
       if (saved === null) {
         return DEFAULT_SERVICES.map(service => ({ ...service }));
@@ -1696,20 +1637,16 @@
           typeof service.price === 'string'
         )
         .map((service, index) => {
-          const fallback = DEFAULT_SERVICES.find(item =>
-            item.name.toLowerCase() === service.name.trim().toLowerCase()
-          ) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
 
-          const customImage = typeof service.image === 'string' && service.image.trim()
-            ? service.image.trim()
-            : (typeof service.photo === 'string' && service.photo.trim() ? service.photo.trim() : '');
+          const fallback = DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
 
           return {
             ...fallback,
             ...service,
             description: service.description || fallback.description,
-            image: customImage || fallback.image
+            image: service.image || fallback.image
           };
+
         });
 
     } catch (error) {
@@ -1753,7 +1690,7 @@
 
   let changeTimer = null;
   let autoplayTimer = null;
-  const AUTOPLAY_DELAY = 6500;
+  const AUTOPLAY_DELAY = 1800;
 
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -1789,16 +1726,6 @@
 
     return '';
 
-  }
-
-
-  function safeServiceImage(value) {
-    if (typeof value !== 'string' || !value.trim()) return '';
-    const candidate = value.trim();
-    if (/^data:image\/(?:jpeg|jpg|webp|png|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(candidate)) {
-      return candidate;
-    }
-    return safeImageURL(candidate);
   }
 
 
@@ -1971,7 +1898,7 @@
       serviceNumber.textContent =
         `НАПРАВЛЕНИЕ ${String(activeIndex + 1).padStart(2, '0')}`;
 
-      const image = safeServiceImage(service.image || service.photo || '');
+      const image = safeImageURL(service.image || '');
 
       if (image) {
         serviceImage.src = image;
@@ -1980,12 +1907,6 @@
       }
 
       serviceImage.alt = service.name;
-      serviceImage.onerror = () => {
-        serviceImage.onerror = null;
-        const fallbackIndex = DEFAULT_SERVICES.findIndex(item => item.name === service.name);
-        const fallbackImage = DEFAULT_SERVICES[fallbackIndex >= 0 ? fallbackIndex : activeIndex % DEFAULT_SERVICES.length].image;
-        if (serviceImage.src !== fallbackImage) serviceImage.src = fallbackImage;
-      };
 
       detailsContent.classList.remove('is-changing');
 
@@ -2167,7 +2088,7 @@
 
   window.addEventListener('storage', event => {
 
-    if (event.key === 'clinic_prices' || event.key === 'clinic_services' || event.key === null) {
+    if (event.key === 'clinic_prices' || event.key === null) {
 
       const previousService = services[activeIndex]?.name;
 
@@ -2256,72 +2177,88 @@
   }
 
 
-  function doctorPlaceholderMarkup() {
-    return `
-      <div class="doctor-photo-placeholder" role="img" aria-label="Фото врача не добавлено">
-        <svg viewBox="0 0 160 160" width="112" height="112" fill="none" aria-hidden="true">
-          <circle cx="80" cy="53" r="27" fill="currentColor" opacity=".82"/>
-          <path d="M25 145c3-34 24-54 55-54s52 20 55 54" fill="currentColor" opacity=".82"/>
-          <path d="M52 93l28 22 28-22" stroke="#E2E8F0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>`;
-  }
-
-
   function renderDoctors() {
 
     const container = document.getElementById('doctorsContainer');
+
     const doctors = loadDoctors();
 
     if (!doctors.length) {
+
       container.innerHTML = `
         <div class="col-span-full text-center py-16 text-sm text-slate-400">
           Информация о специалистах скоро появится.
-        </div>`;
+        </div>
+      `;
+
       return;
+
     }
 
+
     container.innerHTML = doctors.map((doctor, index) => {
-      // Поле photo имеет приоритет; image используется только для старых записей.
+
+      // Новое поле photo содержит сжатый Base64 data URI.
+      // doctor.image оставлено для совместимости со старыми записями.
+      // Если поле photo уже существует, оно имеет приоритет даже когда пустое:
+      // пустая строка означает, что администратор намеренно удалил фото.
+      // doctor.image используется только для старых записей без поля photo.
       const rawPhoto = Object.prototype.hasOwnProperty.call(doctor, 'photo')
         ? (typeof doctor.photo === 'string' ? doctor.photo : '')
         : (typeof doctor.image === 'string' ? doctor.image : '');
       const photo = safeDoctorPhoto(rawPhoto);
       const photoMarkup = photo
-        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(doctor.name)}" class="doctor-image" loading="lazy">`
-        : doctorPlaceholderMarkup();
+        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(doctor.name)}" class="doctor-image object-cover w-full h-full" loading="lazy">`
+        : `
+          <div class="doctor-image flex items-center justify-center bg-slate-100" role="img" aria-label="Фото врача не добавлено">
+            <svg viewBox="0 0 120 120" class="w-28 h-28 text-slate-400" fill="none" aria-hidden="true">
+              <circle cx="60" cy="42" r="21" fill="currentColor"/>
+              <path d="M20 105c2-23 18-37 40-37s38 14 40 37" fill="currentColor"/>
+            </svg>
+          </div>`;
 
       return `
+
         <article class="doctor-card" data-aos="fade-up" data-aos-delay="${index * 100}">
-          <div class="doctor-photo-frame">
+
+          <div class="overflow-hidden bg-slate-100">
             ${photoMarkup}
           </div>
-          <div class="doctor-content">
+
+          <div class="p-6">
+
             <h3 class="text-lg font-bold text-medical-dark">
               ${escapeHTML(doctor.name)}
             </h3>
+
             <p class="text-xs text-sky-600 font-medium mt-2">
               ${escapeHTML(doctor.specialization)}
             </p>
-            <div class="doctor-experience">
-              <span class="text-[10px] text-slate-400">Опыт работы</span>
-              <span class="text-xs font-bold text-medical-dark">
-                ${escapeHTML(doctor.experience || '—')}
+
+            <div class="flex items-center justify-between border-t border-slate-100 mt-5 pt-4">
+
+              <span class="text-[10px] text-slate-400">
+                Опыт работы
               </span>
+
+              <span class="text-xs font-bold text-medical-dark">
+                ${escapeHTML(doctor.experience)}
+              </span>
+
             </div>
+
           </div>
-        </article>`;
+
+        </article>
+
+      `;
+
     }).join('');
 
-    // Если ссылка на фото недоступна, заменяем изображение на SVG-заглушку.
-    container.querySelectorAll('.doctor-photo-frame img').forEach(image => {
-      image.addEventListener('error', () => {
-        const frame = image.closest('.doctor-photo-frame');
-        if (frame) frame.innerHTML = doctorPlaceholderMarkup();
-      }, { once: true });
-    });
+    if (window.AOS) {
+      AOS.refresh();
+    }
 
-    if (window.AOS) AOS.refresh();
   }
 
 

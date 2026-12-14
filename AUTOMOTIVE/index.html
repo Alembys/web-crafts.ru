@@ -529,6 +529,361 @@
       }
     }
 
+
+    /* Responsive hardening */
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    img,
+    iframe,
+    video {
+      max-width: 100%;
+    }
+
+    .container-custom,
+    section,
+    header,
+    footer {
+      min-width: 0;
+    }
+
+    .hero-title,
+    .section-title,
+    .heading,
+    .description,
+    .service-card,
+    .benefit-card,
+    .gallery-card {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .service-card,
+    .benefit-card,
+    .gallery-card,
+    .technology-image {
+      min-width: 0;
+    }
+
+    .service-card > .flex.justify-between,
+    .service-price {
+      white-space: normal;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .form-input {
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.is-open {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #444;
+      color: #fff;
+      background: #151515;
+    }
+
+    .menu-toggle:focus-visible,
+    .mobile-menu a:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 1023px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .header .container-custom {
+        height: 72px;
+        gap: 12px;
+      }
+
+      .header-actions {
+        gap: 10px;
+      }
+
+      .header-cta {
+        padding: 14px 16px !important;
+        font-size: 10px;
+      }
+
+      .mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 18px 20px;
+        background: rgba(10,10,10,.98);
+        border-bottom: 1px solid rgba(255,255,255,.12);
+        box-shadow: 0 18px 30px rgba(0,0,0,.35);
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 14px 4px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        color: #d4d4d4;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .mobile-menu a:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container-custom {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero {
+        min-height: auto;
+        background:
+          linear-gradient(90deg, rgba(10,10,10,.96), rgba(10,10,10,.82)),
+          linear-gradient(0deg, #0A0A0A 0%, transparent 55%),
+          url('https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+      }
+
+      .hero .container-custom {
+        padding-top: 132px;
+        padding-bottom: 76px;
+      }
+
+      .hero-title {
+        font-size: clamp(36px, 10.2vw, 58px);
+        line-height: 1.06;
+        letter-spacing: -.6px;
+      }
+
+      .hero-label {
+        max-width: 100%;
+        font-size: 9px;
+        letter-spacing: 1.8px;
+        line-height: 1.5;
+      }
+
+      .hero-label::before {
+        flex: 0 0 24px;
+        width: 24px;
+      }
+
+      .hero-content .grid.grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .hero-content .grid.grid-cols-3 .heading {
+        font-size: clamp(23px, 6vw, 32px);
+      }
+
+      .hero-content .grid.grid-cols-3 > div {
+        min-width: 0;
+      }
+
+      .hero-content .grid.grid-cols-3 > div > div:last-child {
+        font-size: 9px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .section-title {
+        font-size: clamp(32px, 8.5vw, 48px);
+        line-height: 1.12;
+      }
+
+      .service-card {
+        padding: 22px;
+      }
+
+      .service-card .flex.justify-between.items-center {
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .service-price {
+        font-size: clamp(22px, 6vw, 28px);
+      }
+
+      .technology-image,
+      .technology-image img {
+        min-height: 280px;
+        height: 280px;
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .contact-map {
+        height: 250px;
+      }
+
+      #contactForm {
+        min-width: 0;
+      }
+
+      #contactForm button[type="submit"] {
+        width: 100%;
+        min-height: 54px;
+      }
+
+      .mobile-call {
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      }
+
+      body {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-call .btn-orange {
+        min-height: 52px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .container-custom {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header .container-custom {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .header .heading.text-2xl {
+        font-size: 19px;
+      }
+
+      .header-cta {
+        padding: 12px 12px !important;
+        font-size: 9px;
+        letter-spacing: .7px;
+      }
+
+      .hero .container-custom {
+        padding-top: 118px;
+      }
+
+      .hero-title {
+        font-size: clamp(33px, 9.5vw, 42px);
+        letter-spacing: -.8px;
+      }
+
+      .hero-content .grid.grid-cols-3 {
+        gap: 8px;
+      }
+
+      .hero-content .grid.grid-cols-3 .heading {
+        font-size: clamp(21px, 6vw, 26px);
+      }
+
+      .btn-orange,
+      .btn-outline {
+        max-width: 100%;
+        min-width: 0;
+        padding: 16px 18px;
+        font-size: 10px;
+        letter-spacing: .8px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .hero-content > div.flex.flex-col {
+        width: 100%;
+      }
+
+      .hero-content > div.flex.flex-col a {
+        width: 100%;
+      }
+
+      .service-card .flex.justify-between.items-start {
+        gap: 10px;
+      }
+
+      .service-card h3 {
+        font-size: 26px;
+        line-height: 1.15;
+      }
+
+      .service-card .service-number {
+        font-size: 42px;
+      }
+
+      .contact-map {
+        height: 220px;
+      }
+
+      .mobile-call .btn-orange {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .section-title {
+        font-size: 30px;
+      }
+
+      .header .heading.text-2xl {
+        font-size: 17px;
+      }
+
+      .header-cta {
+        padding: 11px 9px !important;
+        font-size: 8px;
+      }
+
+      .menu-toggle {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+      }
+
+      .service-card {
+        padding: 18px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -582,12 +937,28 @@
         </div>
       </div>
 
-      <a href="#contacts" class="btn-orange !py-4 !px-5">
+      <a href="#contacts" class="btn-orange header-cta !py-4 !px-5">
         Записаться
       </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
     </div>
 
   </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+    <a href="#about">О компании</a>
+    <a href="#services">Услуги</a>
+    <a href="#technology">Технологии</a>
+    <a href="#works">Наши работы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
 </header>
 
 
@@ -1440,16 +1811,44 @@
     contactForm.reset();
   });
 
-  // Smooth anchor navigation
+  // Mobile navigation
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMobileMenu() {
+    if (!menuToggle || !mobileMenu) return;
+    mobileMenu.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Открыть меню');
+  }
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', function() {
+      const isOpen = mobileMenu.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 1024) closeMobileMenu();
+    });
+  }
+
+  // Smooth anchor navigation. Ignore empty "#" links (e.g. the logo).
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', function(event) {
       const selector = this.getAttribute('href');
-      const target = document.querySelector(selector);
+      if (!selector || selector === '#') return;
 
+      const target = document.getElementById(selector.slice(1));
       if (target) {
         event.preventDefault();
         target.scrollIntoView({
-          behavior: 'smooth',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
           block: 'start'
         });
       }

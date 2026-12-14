@@ -1251,15 +1251,8 @@
   // ==========================================
   // TELEGRAM BOT SETTINGS
   // ==========================================
-  // Вставьте сюда НОВЫЙ токен после перевыпуска старого через @BotFather.
-  // Важно: токен в публичном HTML будет виден посетителям сайта.
-  // Для рабочего сайта безопаснее отправлять заявки через серверную функцию.
-  const TG_TOKEN = 'YOUR_BOT9031248426:AAEZPRT7K7fCx43AFPc_MEEFNyFsi2EFhsQ_TOKEN';
+  const TG_TOKEN = '9031248426:AAEZPRT7K7fCx43AFPc_MEEFNyFsi2EFhsQ';
   const TG_CHAT_ID = '8280235434';
-
-  // Белый список разрешённых получателей Telegram.
-  // Чтобы добавить получателя, внесите его Chat ID в этот массив.
-  const ALLOWED_CHAT_IDS = ['8280235434'];
 
 
   // ==========================================
@@ -1337,12 +1330,6 @@
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalButtonText = submitBtn.innerHTML;
 
-  // Экранируем символы Markdown, чтобы пользовательский ввод
-  // не ломал форматирование сообщения.
-  function escapeMarkdown(value) {
-    return value.replace(/([_*`\[])/g, '\\$1');
-  }
-
   form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
@@ -1352,50 +1339,16 @@
     const contact = document.getElementById('contact').value.trim();
     const message = document.getElementById('message').value.trim();
 
-    if (!name || !contact) return;
-
-    // Не отправляем форму, пока не указаны настройки бота.
-    if (
-      !TG_TOKEN ||
-      !TG_CHAT_ID ||
-      TG_TOKEN === 'YOUR_BOT_TOKEN' ||
-      TG_CHAT_ID === 'YOUR_CHAT_ID'
-    ) {
-      formStatus.textContent = 'Сначала укажите настройки Telegram-бота в JavaScript.';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
-      return;
-    }
-
-    // Проверяем получателя по белому списку до обращения к Telegram API.
-    const recipientId = String(TG_CHAT_ID).trim();
-    const isAuthorized = ALLOWED_CHAT_IDS.some(
-      allowedId => String(allowedId).trim() === recipientId
-    );
-
-    if (!isAuthorized) {
-      formStatus.textContent =
-        'Этот получатель не авторизован для получения заявок';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
-      return;
-    }
-
     const text = [
-      '🚀 *Новая заявка с сайта Web Crafts!*',
-      '',
-      '👤 *Имя:* ' + escapeMarkdown(name),
-      '📱 *Контакт:* ' + escapeMarkdown(contact),
-      '💬 *Задача:* ' + escapeMarkdown(message || 'Не указана')
+      'Новая заявка с сайта Web Crafts',
+      `Имя: ${name}`,
+      `Контакт: ${contact}`,
+      `Задача: ${message || 'Не указана'}`
     ].join('\n');
 
-    // Сохраняем исходное состояние и блокируем повторную отправку.
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Отправка...';
+    submitBtn.textContent = 'Отправка...';
     submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-
-    formStatus.textContent = 'Отправляем вашу заявку...';
-    formStatus.classList.remove('text-emerald-600', 'text-red-500');
 
     try {
       const response = await fetch(
@@ -1406,24 +1359,21 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            chat_id: recipientId,
-            text: text,
-            parse_mode: 'Markdown'
+            chat_id: TG_CHAT_ID,
+            text: text
           })
         }
       );
 
       const result = await response.json();
 
-      if (!response.ok || !result.ok) {
+      if (!response.ok || result.ok !== true) {
         throw new Error(result.description || 'Telegram API вернул ошибку.');
       }
 
-      formStatus.textContent =
-        'Заявка успешно отправлена! Я свяжусь с вами.';
-      formStatus.classList.remove('text-red-500');
-      formStatus.classList.add('text-emerald-600');
-
+      formStatus.textContent = 'Заявка успешно отправлена! Я свяжусь с вами.';
+      formStatus.classList.remove('text-red-500', 'text-slate-400');
+      formStatus.classList.add('text-emerald-600', 'font-medium');
       form.reset();
 
     } catch (error) {
@@ -1431,11 +1381,10 @@
 
       formStatus.textContent =
         'Ошибка отправки. Пожалуйста, напишите мне в Telegram напрямую.';
-      formStatus.classList.remove('text-emerald-600');
-      formStatus.classList.add('text-red-500');
+      formStatus.classList.remove('text-emerald-600', 'text-slate-400');
+      formStatus.classList.add('text-red-500', 'font-medium');
 
     } finally {
-      // Возвращаем кнопку в исходное состояние при успехе и ошибке.
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalButtonText;
       submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');

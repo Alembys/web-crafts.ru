@@ -298,7 +298,7 @@
       inset: 0;
       z-index: 3;
       transform-style: preserve-3d;
-      transition: transform .85s cubic-bezier(.22,.61,.36,1);
+      transition: transform .85s cubic-bezier(.22,.7,.25,1);
       will-change: transform;
     }
 
@@ -328,8 +328,8 @@
       box-shadow: 0 8px 20px rgba(30,58,138,.045);
       backface-visibility: hidden;
       transition:
-        transform .85s cubic-bezier(.22,.61,.36,1),
-        opacity .85s ease-out,
+        transform .85s cubic-bezier(.22,.7,.25,1),
+        opacity .85s cubic-bezier(.22,.7,.25,1),
         background .35s ease,
         color .35s ease,
         border-color .35s ease,
@@ -433,7 +433,7 @@
       z-index: 2;
       opacity: 1;
       transform: translateY(0);
-      transition: opacity .4s ease, transform .4s ease;
+      transition: opacity .25s ease, transform .25s ease;
     }
 
     .service-details-content.is-changing {
@@ -675,6 +675,99 @@
 
     }
 
+
+    /* MOBILE POLISH: 360–430px */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img, svg, video, canvas {
+      max-width: 100%;
+    }
+
+    .services-section,
+    #services,
+    .wheel-layout,
+    .wheel-column,
+    .service-details {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .service-visual img {
+      max-width: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .doctor-card { min-width: 0; }
+    .doctor-photo-frame { aspect-ratio: 4 / 3; height: auto; }
+    .doctor-image { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+    .contact-input,
+    #message {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      font-size: 16px !important;
+    }
+
+    @media (max-width: 640px) {
+      #heroScroll, .hero-sticky { width: 100%; max-width: 100%; }
+      .hero-content { padding-left: 20px; padding-right: 20px; }
+      .hero-content h1 { font-size: clamp(2.35rem, 10vw, 3.5rem); line-height: 1.08; overflow-wrap: anywhere; }
+      .hero-content p { max-width: 100%; overflow-wrap: break-word; }
+      .hero-content .flex.flex-wrap { max-width: 100%; }
+      .hero-content a { max-width: 100%; white-space: normal; }
+      .hero-content .border-t { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 16px; }
+      .hero-content .border-t > div { min-width: 72px; }
+
+      #about { padding-top: 4rem; padding-bottom: 4rem; }
+      #about > div > .grid { gap: 2rem; }
+      #about [data-aos="fade-left"] { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #about [data-aos="fade-left"] > div { min-width: 0; padding-top: 0; }
+      #about [data-aos="fade-left"] .h-56,
+      #about [data-aos="fade-left"] .h-64 { height: clamp(145px, 48vw, 205px); }
+      #about [data-aos="fade-left"] img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      #about [data-aos="fade-left"] .bg-blue-50,
+      #about [data-aos="fade-left"] .bg-sky-50 { padding: 14px; }
+
+      .services-section { padding-top: 4rem; padding-bottom: 4rem; }
+      .wheel-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .wheel-scene { width: 100%; max-width: 100%; height: 330px; overflow: hidden; perspective: 700px; touch-action: pan-y; }
+      .wheel-ring { width: min(230px, 65vw); height: min(230px, 65vw); }
+      .wheel-glow { width: 220px; height: 220px; }
+      .wheel-center { width: 66px; height: 66px; }
+      .wheel-track { inset: 0; overflow: visible; }
+      .wheel-item { width: min(250px, calc(100% - 34px)); min-height: 54px; margin-left: max(-125px, calc((34px - 100%) / 2)); margin-top: -27px; padding: 9px 12px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+      .wheel-item.active { font-size: 12px; }
+      .wheel-indicator { right: 2px; height: 58px; }
+      .wheel-controls { margin-top: 0; }
+      .service-details { width: 100%; padding: 22px 18px; min-height: 0; }
+      .service-details-content > .flex.items-start { gap: 12px; }
+      #serviceTitle { min-width: 0; font-size: clamp(1.25rem, 5vw, 1.65rem); overflow-wrap: anywhere; }
+      .service-visual { width: clamp(82px, 24vw, 104px); height: clamp(82px, 24vw, 104px); flex: 0 0 clamp(82px, 24vw, 104px); border-radius: 14px; }
+      #serviceDescription { font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+      .service-price { font-size: clamp(25px, 7vw, 32px); }
+
+      #doctorsContainer { grid-template-columns: minmax(0, 1fr) !important; }
+      .doctor-content { padding: 20px; }
+      .doctor-photo-frame { aspect-ratio: 4 / 3; }
+
+      #contacts > div > .grid { grid-template-columns: minmax(0, 1fr); }
+      #contactForm { grid-template-columns: minmax(0, 1fr); }
+      #message { appearance: none; -webkit-appearance: none; padding-right: 44px; }
+    }
+
+    @media (max-width: 380px) {
+      .wheel-scene { height: 305px; }
+      .wheel-item { width: calc(100% - 42px); margin-left: calc((42px - 100%) / 2); }
+      .service-details { padding: 19px 15px; }
+      .hero-content .flex.flex-wrap.gap-4 a { padding-left: 18px; padding-right: 18px; font-size: 11px; }
+    }
+
     @media(prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -914,7 +1007,7 @@
           <div class="rounded-xl overflow-hidden h-64">
             <img
               src="dental-about.jpg"
-              class="w-full h-full object-cover object-center rounded-2xl shadow-[0_18px_45px_rgba(15,45,75,0.16)]"
+              class="w-full h-full max-w-full object-cover object-center rounded-2xl shadow-[0_18px_45px_rgba(15,45,75,0.16)]"
               alt="Эстетичная улыбка в современной стоматологии"
               loading="lazy"
             >
@@ -1124,8 +1217,8 @@
 
               <img
                 id="serviceImage"
-                src="dental-smile.jpg"
-                class="object-cover object-center"
+                src="dental-about.jpg"
+                class="w-full h-full max-w-full object-cover object-center"
                 alt="Эстетичная стоматологическая фотография"
               >
 
@@ -1612,25 +1705,57 @@
      5. SERVICE DATA
   ===================================== */
 
-  function dentalServicePlaceholder(label, accent = '#0EA5E9', variant = 0) {
-    const safeLabel = String(label).replace(/[&<>"']/g, '');
-    const art = variant % 3 === 0
-      ? `<path d="M48 22c-9-8-23-4-25 8-2 12 7 28 13 34 3 3 6-1 8-8l4-13 4 13c2 7 5 11 8 8 6-6 15-22 13-34-2-12-16-16-25-8z" fill="white" stroke="${accent}" stroke-width="3"/><path d="M38 31c5-4 15-4 20 0" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>`
-      : variant % 3 === 1
-      ? `<circle cx="48" cy="46" r="25" fill="white" stroke="${accent}" stroke-width="3"/><path d="M31 46h34M48 29v34" stroke="${accent}" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="8" fill="${accent}" opacity=".18"/>`
-      : `<path d="M24 50c10-20 38-20 48 0-10 18-38 18-48 0z" fill="white" stroke="${accent}" stroke-width="3"/><path d="M30 50c8-9 28-9 36 0-8 9-28 9-36 0z" fill="${accent}" opacity=".22"/><path d="M36 49v-7m12 7v-9m12 9v-7" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FCFF"/><stop offset="1" stop-color="#DCEFFC"/></linearGradient></defs><rect width="96" height="96" rx="16" fill="url(#g)"/><circle cx="48" cy="43" r="34" fill="white" opacity=".55"/>${art}<path d="M19 79h58" stroke="${accent}" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><text x="48" y="89" font-family="Arial,sans-serif" font-size="5.5" fill="#54718D" text-anchor="middle">${safeLabel}</text></svg>`;
-    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-  }
-
   const DEFAULT_SERVICES = [
-    { id: 'caries', name: 'Лечение кариеса', title: 'Лечение кариеса', description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.', price: 'от 5 000 ₽', image: dentalServicePlaceholder('ЛЕЧЕНИЕ', '#0EA5E9', 0) },
-    { id: 'implant', name: 'Имплантация', title: 'Имплантация', description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.', price: 'от 35 000 ₽', image: dentalServicePlaceholder('ИМПЛАНТАЦИЯ', '#0284C7', 1) },
-    { id: 'extraction', name: 'Удаление зубов', title: 'Удаление зубов', description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.', price: 'от 4 000 ₽', image: dentalServicePlaceholder('ХИРУРГИЯ', '#64748B', 0) },
-    { id: 'whitening', name: 'Отбеливание', title: 'Отбеливание', description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.', price: 'от 18 000 ₽', image: dentalServicePlaceholder('ОТБЕЛИВАНИЕ', '#38BDF8', 2) },
-    { id: 'hygiene', name: 'Профессиональная гигиена', title: 'Профессиональная гигиена', description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.', price: 'от 6 000 ₽', image: dentalServicePlaceholder('ГИГИЕНА', '#14B8A6', 2) },
-    { id: 'restoration', name: 'Эстетическая реставрация', title: 'Эстетическая реставрация', description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.', price: 'от 8 000 ₽', image: dentalServicePlaceholder('ЭСТЕТИКА', '#818CF8', 0) },
-    { id: 'consultation', name: 'Консультация стоматолога', title: 'Консультация стоматолога', description: 'Первичный осмотр, оценка состояния полости рта и подробные рекомендации по дальнейшему лечению и профилактике.', price: 'от 1 500 ₽', image: dentalServicePlaceholder('КОНСУЛЬТАЦИЯ', '#0F766E', 1) }
+
+    {
+      name: 'Лечение кариеса',
+      description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.',
+      price: 'от 5 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Имплантация',
+      description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.',
+      price: 'от 35 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Удаление зубов',
+      description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.',
+      price: 'от 4 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Отбеливание',
+      description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.',
+      price: 'от 18 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Профессиональная гигиена',
+      description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.',
+      price: 'от 6 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Эстетическая реставрация',
+      description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.',
+      price: 'от 8 000 ₽',
+      image: 'dental-smile.jpg'
+    },
+
+    {
+      name: 'Консультация стоматолога',
+      description: 'Первичный осмотр, оценка состояния полости рта и подробные рекомендации по дальнейшему лечению и профилактике.',
+      price: 'от 1 500 ₽',
+      image: 'dental-smile.jpg'
+    }
+
   ];
 
 
@@ -1639,34 +1764,62 @@
   ===================================== */
 
   function loadServices() {
+
     try {
+
+      // Новая схема использует clinic_services. clinic_prices оставлен
+      // как fallback для совместимости с текущей версией админ-панели.
       const savedServices = localStorage.getItem('clinic_services');
       const savedPrices = localStorage.getItem('clinic_prices');
       const saved = savedServices !== null ? savedServices : savedPrices;
-      if (saved === null) return DEFAULT_SERVICES.map(service => ({ ...service }));
+
+      if (saved === null) {
+        return DEFAULT_SERVICES.map(service => ({ ...service }));
+      }
+
       const parsed = JSON.parse(saved);
-      if (!Array.isArray(parsed) || !parsed.length) return DEFAULT_SERVICES.map(service => ({ ...service }));
-      return parsed.filter(item => item && typeof (item.title || item.name) === 'string')
-        .map((item, index) => {
-          const title = String(item.title || item.name).trim();
-          const fallback = DEFAULT_SERVICES.find(service => service.name.toLowerCase() === title.toLowerCase()) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
-          const storedImage = typeof item.image === 'string' ? item.image.trim() : '';
+
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        return DEFAULT_SERVICES.map(service => ({ ...service }));
+      }
+
+      return parsed
+        .filter(service =>
+          service &&
+          typeof (service.title || service.name) === 'string' &&
+          typeof service.price === 'string'
+        )
+        .map((service, index) => {
+          const fallback = DEFAULT_SERVICES.find(item =>
+            item.name.toLowerCase() === String(service.title || service.name).trim().toLowerCase()
+          ) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
+
+          const storedImage = typeof service.image === 'string' && service.image.trim()
+            ? service.image.trim()
+            : (typeof service.photo === 'string' && service.photo.trim() ? service.photo.trim() : '');
+
+          // Убираем старую фотографию с оранжевым инструментом,
+          // но сохраняем любые изображения, загруженные администратором.
           const isLegacyUnwantedImage = /photo-1606811971618-4486d14f3f99/i.test(storedImage);
+          const customImage = isLegacyUnwantedImage ? '' : storedImage;
+
           return {
             ...fallback,
-            ...item,
-            id: item.id || fallback.id,
-            name: title,
-            title,
-            description: typeof item.description === 'string' && item.description.trim() ? item.description : fallback.description,
-            price: typeof item.price === 'string' && item.price.trim() ? item.price : fallback.price,
-            image: storedImage && !isLegacyUnwantedImage ? storedImage : fallback.image
+            ...service,
+            name: service.title || service.name,
+            description: service.description || fallback.description,
+            image: customImage || fallback.image
           };
         });
+
     } catch (error) {
+
       console.error('Ошибка загрузки услуг:', error);
+
       return DEFAULT_SERVICES.map(service => ({ ...service }));
+
     }
+
   }
 
 
@@ -1726,8 +1879,6 @@
 
     try {
 
-      // Разрешаем абсолютные и относительные локальные пути, но запрещаем
-      // javascript:, file: и другие потенциально небезопасные схемы.
       const url = new URL(value, window.location.href);
 
       if (url.protocol === 'https:' || url.protocol === 'http:') {
@@ -1895,6 +2046,21 @@
   }
 
 
+  function serviceImagePlaceholder() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#effaff"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient></defs><rect width="320" height="320" rx="28" fill="url(#g)"/><path d="M160 65c-37 0-62 28-62 66 0 27 13 44 20 68 7 22 10 54 25 54 13 0 10-42 17-57 7 15 4 57 17 57 15 0 18-32 25-54 7-24 20-41 20-68 0-38-25-66-62-66Z" fill="#fff" stroke="#7dd3fc" stroke-width="8"/><path d="M127 138c12-10 54-10 66 0" fill="none" stroke="#bae6fd" stroke-width="7" stroke-linecap="round"/></svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function setServiceImage(source, alt) {
+    const fallback = serviceImagePlaceholder();
+    serviceImage.onerror = () => {
+      serviceImage.onerror = null;
+      serviceImage.src = fallback;
+    };
+    serviceImage.alt = alt || 'Иллюстрация стоматологической услуги';
+    serviceImage.src = source || fallback;
+  }
+
   /* Update right content */
 
   function updateServiceDetails(animate = true) {
@@ -1920,15 +2086,8 @@
       serviceNumber.textContent =
         `НАПРАВЛЕНИЕ ${String(activeIndex + 1).padStart(2, '0')}`;
 
-      const fallbackService = DEFAULT_SERVICES.find(item => item.name.toLowerCase() === String(service.name || service.title || '').toLowerCase()) || DEFAULT_SERVICES[activeIndex % DEFAULT_SERVICES.length];
-      const placeholder = fallbackService.image || dentalServicePlaceholder('СТОМАТОЛОГИЯ');
-      const image = safeServiceImage(service.image || service.photo || '') || placeholder;
-      serviceImage.onerror = () => {
-        serviceImage.onerror = null;
-        serviceImage.src = placeholder;
-      };
-      serviceImage.alt = service.name || service.title || 'Стоматологическая услуга';
-      serviceImage.src = image;
+      const image = safeServiceImage(service.image || service.photo || '');
+      setServiceImage(image, service.name);
 
       detailsContent.classList.remove('is-changing');
 
@@ -1966,34 +2125,24 @@
   }
 
 
-  const servicesSection = document.getElementById('services');
-  let servicesPointerInside = false;
-
-  function pauseAutoplay() {
-    clearTimeout(autoplayTimer);
-    autoplayTimer = null;
-  }
-
   function resetAutoplay() {
-    pauseAutoplay();
-    if (services.length < 2 || servicesPointerInside || document.hidden) return;
+    clearTimeout(autoplayTimer);
+    if (services.length < 2 || servicesPointerInside) return;
     autoplayTimer = setTimeout(() => {
       selectService(activeIndex, 1, 'autoplay');
       resetAutoplay();
     }, AUTOPLAY_DELAY);
   }
 
+  const servicesSection = document.getElementById('services');
+  let servicesPointerInside = false;
   servicesSection.addEventListener('mouseenter', () => {
     servicesPointerInside = true;
-    pauseAutoplay();
+    clearTimeout(autoplayTimer);
   });
   servicesSection.addEventListener('mouseleave', () => {
     servicesPointerInside = false;
     resetAutoplay();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pauseAutoplay();
-    else resetAutoplay();
   });
 
 

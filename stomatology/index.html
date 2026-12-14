@@ -298,7 +298,7 @@
       inset: 0;
       z-index: 3;
       transform-style: preserve-3d;
-      transition: transform .5s ease-out;
+      transition: transform .85s cubic-bezier(.22,.61,.36,1);
       will-change: transform;
     }
 
@@ -328,8 +328,8 @@
       box-shadow: 0 8px 20px rgba(30,58,138,.045);
       backface-visibility: hidden;
       transition:
-        transform .5s ease-out,
-        opacity .5s ease-out,
+        transform .85s cubic-bezier(.22,.61,.36,1),
+        opacity .85s ease-out,
         background .35s ease,
         color .35s ease,
         border-color .35s ease,
@@ -433,7 +433,7 @@
       z-index: 2;
       opacity: 1;
       transform: translateY(0);
-      transition: opacity .25s ease, transform .25s ease;
+      transition: opacity .4s ease, transform .4s ease;
     }
 
     .service-details-content.is-changing {
@@ -442,8 +442,9 @@
     }
 
     .service-visual {
-      width: 115px;
-      height: 115px;
+      width: 136px;
+      height: 136px;
+      flex: 0 0 136px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -455,10 +456,20 @@
     }
 
     .service-visual img {
-      width: 85%;
-      height: 85%;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 10px rgba(30,58,138,.12));
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 480px) {
+      .service-visual {
+        width: 92px;
+        height: 92px;
+        flex-basis: 92px;
+        border-radius: 16px;
+      }
     }
 
     .service-price {
@@ -489,6 +500,9 @@
     /* DOCTORS */
 
     .doctor-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
       background: white;
       border: 1px solid #E5EDF6;
       border-radius: 12px;
@@ -502,12 +516,49 @@
       border-color: #BAE6FD;
     }
 
-    .doctor-image {
+    .doctor-photo-frame {
       width: 100%;
-      height: 290px;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      overflow: hidden;
+      background: linear-gradient(145deg, #EFF6FF, #E0F2FE);
+      flex: 0 0 auto;
+    }
+
+    .doctor-image {
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: center top;
-      background: #EFF6FF;
+      object-position: top center;
+    }
+
+    .doctor-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      background: linear-gradient(145deg, #F1F5F9, #E0F2FE);
+    }
+
+    .doctor-content {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      padding: 24px;
+      min-height: 190px;
+    }
+
+    .doctor-experience {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #F1F5F9;
     }
 
     /* CONTACT */
@@ -622,9 +673,6 @@
         height: 90px;
       }
 
-      .doctor-image {
-        height: 250px;
-      }
     }
 
     @media(prefers-reduced-motion: reduce) {
@@ -865,9 +913,9 @@
 
           <div class="rounded-xl overflow-hidden h-64">
             <img
-              src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=85"
-              class="w-full h-full object-cover"
-              alt="Стоматологическое оборудование"
+              src="dental-about.jpg"
+              class="w-full h-full object-cover object-center rounded-2xl shadow-[0_18px_45px_rgba(15,45,75,0.16)]"
+              alt="Эстетичная улыбка в современной стоматологии"
               loading="lazy"
             >
           </div>
@@ -1076,8 +1124,9 @@
 
               <img
                 id="serviceImage"
-                src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85"
-                alt="Стоматологическая услуга"
+                src="dental-smile.jpg"
+                class="object-cover object-center"
+                alt="Эстетичная стоматологическая фотография"
               >
 
             </div>
@@ -1563,50 +1612,25 @@
      5. SERVICE DATA
   ===================================== */
 
+  function dentalServicePlaceholder(label, accent = '#0EA5E9', variant = 0) {
+    const safeLabel = String(label).replace(/[&<>"']/g, '');
+    const art = variant % 3 === 0
+      ? `<path d="M48 22c-9-8-23-4-25 8-2 12 7 28 13 34 3 3 6-1 8-8l4-13 4 13c2 7 5 11 8 8 6-6 15-22 13-34-2-12-16-16-25-8z" fill="white" stroke="${accent}" stroke-width="3"/><path d="M38 31c5-4 15-4 20 0" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>`
+      : variant % 3 === 1
+      ? `<circle cx="48" cy="46" r="25" fill="white" stroke="${accent}" stroke-width="3"/><path d="M31 46h34M48 29v34" stroke="${accent}" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="8" fill="${accent}" opacity=".18"/>`
+      : `<path d="M24 50c10-20 38-20 48 0-10 18-38 18-48 0z" fill="white" stroke="${accent}" stroke-width="3"/><path d="M30 50c8-9 28-9 36 0-8 9-28 9-36 0z" fill="${accent}" opacity=".22"/><path d="M36 49v-7m12 7v-9m12 9v-7" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FCFF"/><stop offset="1" stop-color="#DCEFFC"/></linearGradient></defs><rect width="96" height="96" rx="16" fill="url(#g)"/><circle cx="48" cy="43" r="34" fill="white" opacity=".55"/>${art}<path d="M19 79h58" stroke="${accent}" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><text x="48" y="89" font-family="Arial,sans-serif" font-size="5.5" fill="#54718D" text-anchor="middle">${safeLabel}</text></svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
   const DEFAULT_SERVICES = [
-
-    {
-      name: 'Лечение кариеса',
-      description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.',
-      price: 'от 5 000 ₽',
-      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
-    },
-
-    {
-      name: 'Имплантация',
-      description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.',
-      price: 'от 35 000 ₽',
-      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=85'
-    },
-
-    {
-      name: 'Удаление зубов',
-      description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.',
-      price: 'от 4 000 ₽',
-      image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=400&q=85'
-    },
-
-    {
-      name: 'Отбеливание',
-      description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.',
-      price: 'от 18 000 ₽',
-      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
-    },
-
-    {
-      name: 'Профессиональная гигиена',
-      description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.',
-      price: 'от 6 000 ₽',
-      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=85'
-    },
-
-    {
-      name: 'Эстетическая реставрация',
-      description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.',
-      price: 'от 8 000 ₽',
-      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85'
-    }
-
+    { id: 'caries', name: 'Лечение кариеса', title: 'Лечение кариеса', description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.', price: 'от 5 000 ₽', image: dentalServicePlaceholder('ЛЕЧЕНИЕ', '#0EA5E9', 0) },
+    { id: 'implant', name: 'Имплантация', title: 'Имплантация', description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.', price: 'от 35 000 ₽', image: dentalServicePlaceholder('ИМПЛАНТАЦИЯ', '#0284C7', 1) },
+    { id: 'extraction', name: 'Удаление зубов', title: 'Удаление зубов', description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.', price: 'от 4 000 ₽', image: dentalServicePlaceholder('ХИРУРГИЯ', '#64748B', 0) },
+    { id: 'whitening', name: 'Отбеливание', title: 'Отбеливание', description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.', price: 'от 18 000 ₽', image: dentalServicePlaceholder('ОТБЕЛИВАНИЕ', '#38BDF8', 2) },
+    { id: 'hygiene', name: 'Профессиональная гигиена', title: 'Профессиональная гигиена', description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.', price: 'от 6 000 ₽', image: dentalServicePlaceholder('ГИГИЕНА', '#14B8A6', 2) },
+    { id: 'restoration', name: 'Эстетическая реставрация', title: 'Эстетическая реставрация', description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.', price: 'от 8 000 ₽', image: dentalServicePlaceholder('ЭСТЕТИКА', '#818CF8', 0) },
+    { id: 'consultation', name: 'Консультация стоматолога', title: 'Консультация стоматолога', description: 'Первичный осмотр, оценка состояния полости рта и подробные рекомендации по дальнейшему лечению и профилактике.', price: 'от 1 500 ₽', image: dentalServicePlaceholder('КОНСУЛЬТАЦИЯ', '#0F766E', 1) }
   ];
 
 
@@ -1615,48 +1639,34 @@
   ===================================== */
 
   function loadServices() {
-
     try {
-
-      const saved = localStorage.getItem('clinic_prices');
-
-      if (saved === null) {
-        return DEFAULT_SERVICES.map(service => ({ ...service }));
-      }
-
+      const savedServices = localStorage.getItem('clinic_services');
+      const savedPrices = localStorage.getItem('clinic_prices');
+      const saved = savedServices !== null ? savedServices : savedPrices;
+      if (saved === null) return DEFAULT_SERVICES.map(service => ({ ...service }));
       const parsed = JSON.parse(saved);
-
-      if (!Array.isArray(parsed) || parsed.length === 0) {
-        return DEFAULT_SERVICES.map(service => ({ ...service }));
-      }
-
-      return parsed
-        .filter(service =>
-          service &&
-          typeof service.name === 'string' &&
-          typeof service.price === 'string'
-        )
-        .map((service, index) => {
-
-          const fallback = DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
-
+      if (!Array.isArray(parsed) || !parsed.length) return DEFAULT_SERVICES.map(service => ({ ...service }));
+      return parsed.filter(item => item && typeof (item.title || item.name) === 'string')
+        .map((item, index) => {
+          const title = String(item.title || item.name).trim();
+          const fallback = DEFAULT_SERVICES.find(service => service.name.toLowerCase() === title.toLowerCase()) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
+          const storedImage = typeof item.image === 'string' ? item.image.trim() : '';
+          const isLegacyUnwantedImage = /photo-1606811971618-4486d14f3f99/i.test(storedImage);
           return {
             ...fallback,
-            ...service,
-            description: service.description || fallback.description,
-            image: service.image || fallback.image
+            ...item,
+            id: item.id || fallback.id,
+            name: title,
+            title,
+            description: typeof item.description === 'string' && item.description.trim() ? item.description : fallback.description,
+            price: typeof item.price === 'string' && item.price.trim() ? item.price : fallback.price,
+            image: storedImage && !isLegacyUnwantedImage ? storedImage : fallback.image
           };
-
         });
-
     } catch (error) {
-
       console.error('Ошибка загрузки услуг:', error);
-
       return DEFAULT_SERVICES.map(service => ({ ...service }));
-
     }
-
   }
 
 
@@ -1690,7 +1700,7 @@
 
   let changeTimer = null;
   let autoplayTimer = null;
-  const AUTOPLAY_DELAY = 1800;
+  const AUTOPLAY_DELAY = 8000;
 
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -1716,7 +1726,9 @@
 
     try {
 
-      const url = new URL(value);
+      // Разрешаем абсолютные и относительные локальные пути, но запрещаем
+      // javascript:, file: и другие потенциально небезопасные схемы.
+      const url = new URL(value, window.location.href);
 
       if (url.protocol === 'https:' || url.protocol === 'http:') {
         return url.href;
@@ -1726,6 +1738,16 @@
 
     return '';
 
+  }
+
+
+  function safeServiceImage(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    const candidate = value.trim();
+    if (/^data:image\/(?:jpeg|jpg|webp|png|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(candidate)) {
+      return candidate;
+    }
+    return safeImageURL(candidate);
   }
 
 
@@ -1898,15 +1920,15 @@
       serviceNumber.textContent =
         `НАПРАВЛЕНИЕ ${String(activeIndex + 1).padStart(2, '0')}`;
 
-      const image = safeImageURL(service.image || '');
-
-      if (image) {
-        serviceImage.src = image;
-      } else {
-        serviceImage.removeAttribute('src');
-      }
-
-      serviceImage.alt = service.name;
+      const fallbackService = DEFAULT_SERVICES.find(item => item.name.toLowerCase() === String(service.name || service.title || '').toLowerCase()) || DEFAULT_SERVICES[activeIndex % DEFAULT_SERVICES.length];
+      const placeholder = fallbackService.image || dentalServicePlaceholder('СТОМАТОЛОГИЯ');
+      const image = safeServiceImage(service.image || service.photo || '') || placeholder;
+      serviceImage.onerror = () => {
+        serviceImage.onerror = null;
+        serviceImage.src = placeholder;
+      };
+      serviceImage.alt = service.name || service.title || 'Стоматологическая услуга';
+      serviceImage.src = image;
 
       detailsContent.classList.remove('is-changing');
 
@@ -1944,14 +1966,35 @@
   }
 
 
-  function resetAutoplay() {
+  const servicesSection = document.getElementById('services');
+  let servicesPointerInside = false;
+
+  function pauseAutoplay() {
     clearTimeout(autoplayTimer);
-    if (services.length < 2) return;
+    autoplayTimer = null;
+  }
+
+  function resetAutoplay() {
+    pauseAutoplay();
+    if (services.length < 2 || servicesPointerInside || document.hidden) return;
     autoplayTimer = setTimeout(() => {
       selectService(activeIndex, 1, 'autoplay');
       resetAutoplay();
     }, AUTOPLAY_DELAY);
   }
+
+  servicesSection.addEventListener('mouseenter', () => {
+    servicesPointerInside = true;
+    pauseAutoplay();
+  });
+  servicesSection.addEventListener('mouseleave', () => {
+    servicesPointerInside = false;
+    resetAutoplay();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseAutoplay();
+    else resetAutoplay();
+  });
 
 
   const serviceSelect = document.getElementById('message');
@@ -2088,7 +2131,7 @@
 
   window.addEventListener('storage', event => {
 
-    if (event.key === 'clinic_prices' || event.key === null) {
+    if (event.key === 'clinic_prices' || event.key === 'clinic_services' || event.key === null) {
 
       const previousService = services[activeIndex]?.name;
 
@@ -2177,88 +2220,72 @@
   }
 
 
+  function doctorPlaceholderMarkup() {
+    return `
+      <div class="doctor-photo-placeholder" role="img" aria-label="Фото врача не добавлено">
+        <svg viewBox="0 0 160 160" width="112" height="112" fill="none" aria-hidden="true">
+          <circle cx="80" cy="53" r="27" fill="currentColor" opacity=".82"/>
+          <path d="M25 145c3-34 24-54 55-54s52 20 55 54" fill="currentColor" opacity=".82"/>
+          <path d="M52 93l28 22 28-22" stroke="#E2E8F0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>`;
+  }
+
+
   function renderDoctors() {
 
     const container = document.getElementById('doctorsContainer');
-
     const doctors = loadDoctors();
 
     if (!doctors.length) {
-
       container.innerHTML = `
         <div class="col-span-full text-center py-16 text-sm text-slate-400">
           Информация о специалистах скоро появится.
-        </div>
-      `;
-
+        </div>`;
       return;
-
     }
 
-
     container.innerHTML = doctors.map((doctor, index) => {
-
-      // Новое поле photo содержит сжатый Base64 data URI.
-      // doctor.image оставлено для совместимости со старыми записями.
-      // Если поле photo уже существует, оно имеет приоритет даже когда пустое:
-      // пустая строка означает, что администратор намеренно удалил фото.
-      // doctor.image используется только для старых записей без поля photo.
+      // Поле photo имеет приоритет; image используется только для старых записей.
       const rawPhoto = Object.prototype.hasOwnProperty.call(doctor, 'photo')
         ? (typeof doctor.photo === 'string' ? doctor.photo : '')
         : (typeof doctor.image === 'string' ? doctor.image : '');
       const photo = safeDoctorPhoto(rawPhoto);
       const photoMarkup = photo
-        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(doctor.name)}" class="doctor-image object-cover w-full h-full" loading="lazy">`
-        : `
-          <div class="doctor-image flex items-center justify-center bg-slate-100" role="img" aria-label="Фото врача не добавлено">
-            <svg viewBox="0 0 120 120" class="w-28 h-28 text-slate-400" fill="none" aria-hidden="true">
-              <circle cx="60" cy="42" r="21" fill="currentColor"/>
-              <path d="M20 105c2-23 18-37 40-37s38 14 40 37" fill="currentColor"/>
-            </svg>
-          </div>`;
+        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(doctor.name)}" class="doctor-image" loading="lazy">`
+        : doctorPlaceholderMarkup();
 
       return `
-
         <article class="doctor-card" data-aos="fade-up" data-aos-delay="${index * 100}">
-
-          <div class="overflow-hidden bg-slate-100">
+          <div class="doctor-photo-frame">
             ${photoMarkup}
           </div>
-
-          <div class="p-6">
-
+          <div class="doctor-content">
             <h3 class="text-lg font-bold text-medical-dark">
               ${escapeHTML(doctor.name)}
             </h3>
-
             <p class="text-xs text-sky-600 font-medium mt-2">
               ${escapeHTML(doctor.specialization)}
             </p>
-
-            <div class="flex items-center justify-between border-t border-slate-100 mt-5 pt-4">
-
-              <span class="text-[10px] text-slate-400">
-                Опыт работы
-              </span>
-
+            <div class="doctor-experience">
+              <span class="text-[10px] text-slate-400">Опыт работы</span>
               <span class="text-xs font-bold text-medical-dark">
-                ${escapeHTML(doctor.experience)}
+                ${escapeHTML(doctor.experience || '—')}
               </span>
-
             </div>
-
           </div>
-
-        </article>
-
-      `;
-
+        </article>`;
     }).join('');
 
-    if (window.AOS) {
-      AOS.refresh();
-    }
+    // Если ссылка на фото недоступна, заменяем изображение на SVG-заглушку.
+    container.querySelectorAll('.doctor-photo-frame img').forEach(image => {
+      image.addEventListener('error', () => {
+        const frame = image.closest('.doctor-photo-frame');
+        if (frame) frame.innerHTML = doctorPlaceholderMarkup();
+      }, { once: true });
+    });
 
+    if (window.AOS) AOS.refresh();
   }
 
 

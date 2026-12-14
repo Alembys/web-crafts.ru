@@ -1,0 +1,2461 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <title>WHITE Dental Clinic — Стоматология нового поколения</title>
+  <meta name="description" content="Современная стоматология. Лечение, имплантация, эстетическая стоматология и забота о вашей улыбке.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medical: {
+              blue: '#1E3A8A',
+              sky: '#0EA5E9',
+              cyan: '#22D3EE',
+              dark: '#102344',
+              light: '#F0F9FF'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: #172554;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #BAE6FD;
+      color: #1E3A8A;
+    }
+
+    /* HEADER */
+
+    #header {
+      transition: all .3s ease;
+    }
+
+    #header.scrolled {
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 5px 30px rgba(30,58,138,.06);
+    }
+
+    .nav-link {
+      position: relative;
+      color: #1E293B;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .25s ease;
+    }
+
+    .nav-link:hover {
+      color: #0284C7;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0EA5E9;
+      transition: width .3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .primary-btn {
+      background: linear-gradient(120deg, #1E3A8A, #0284C7);
+      color: white;
+      box-shadow: 0 10px 25px rgba(14,165,233,.16);
+      transition: all .3s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(14,165,233,.25);
+    }
+
+    /* MOBILE MENU */
+
+    #mobileMenu {
+      display: none;
+    }
+
+    #mobileMenu.open {
+      display: flex;
+    }
+
+    /* HERO — STATIC FIRST SCREEN */
+
+    #heroScroll {
+      min-height: 100vh;
+      position: relative;
+      padding-top: 76px;
+    }
+
+    .hero-sticky {
+      position: relative;
+      min-height: calc(100vh - 76px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8FCFF;
+    }
+
+    .hero-room {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.82) 42%, rgba(255,255,255,.08) 100%),
+        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+      transform: scale(1.04);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1280px;
+      padding: 0 30px;
+      pointer-events: none;
+    }
+
+    .hero-content a {
+      pointer-events: auto;
+    }
+
+    /* GENERAL SECTIONS */
+
+    .section-label {
+      color: #0284C7;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      color: #102344;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -.045em;
+    }
+
+    .soft-card {
+      background: white;
+      border: 1px solid #E5EDF6;
+      transition: all .35s ease;
+    }
+
+    .soft-card:hover {
+      border-color: rgba(14,165,233,.4);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(30,58,138,.07);
+    }
+
+    /* ADVANTAGES */
+
+    .advantage-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #EFF8FF;
+      color: #0284C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===================================
+       3D SERVICE WHEEL
+    =================================== */
+
+    .services-section {
+      background:
+        radial-gradient(ellipse at 18% 50%, rgba(14,165,233,.055), transparent 35%),
+        #F8FBFE;
+      overflow: hidden;
+    }
+
+    .wheel-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 65px;
+      align-items: center;
+    }
+
+    .wheel-column {
+      min-width: 0;
+    }
+
+    .wheel-scene {
+      position: relative;
+      width: 100%;
+      max-width: 530px;
+      height: 470px;
+      margin: 0 auto;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .wheel-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(14,165,233,.08);
+      filter: blur(55px);
+      pointer-events: none;
+    }
+
+    .wheel-ring {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(14,165,233,.13);
+      box-shadow:
+        0 0 0 15px rgba(14,165,233,.018),
+        0 0 0 30px rgba(14,165,233,.015);
+      pointer-events: none;
+    }
+
+    .wheel-center {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 1px solid rgba(14,165,233,.2);
+      background: linear-gradient(145deg, #FFFFFF, #EAF7FF);
+      box-shadow:
+        0 15px 35px rgba(30,58,138,.08),
+        inset 0 2px 8px white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 0;
+      opacity: .42;
+      transform: scale(.72);
+    }
+
+    .wheel-center::after {
+      content: '';
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #22D3EE, #0284C7);
+      box-shadow: 0 0 20px rgba(14,165,233,.4);
+    }
+
+    .wheel-track {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      transform-style: preserve-3d;
+      transition: transform .5s ease-out;
+      will-change: transform;
+    }
+
+    .wheel-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(280px, calc(100% - 34px));
+      min-height: 66px;
+      margin-left: max(-140px, calc((34px - 100%) / 2));
+      margin-top: -33px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 15px;
+      border: 1px solid #E3EDF6;
+      border-radius: 9px;
+      background: rgba(255,255,255,.94);
+      color: #64748B;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 600;
+      text-align: center;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(30,58,138,.045);
+      backface-visibility: hidden;
+      transition:
+        transform .5s ease-out,
+        opacity .5s ease-out,
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+      will-change: transform, opacity;
+    }
+
+    .wheel-item.active {
+      color: #1E3A8A;
+      border-color: #0EA5E9;
+      background: linear-gradient(135deg, #FFFFFF, #F0FAFF);
+      box-shadow:
+        0 12px 30px rgba(14,165,233,.16),
+        0 0 0 3px rgba(14,165,233,.07);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .wheel-item.near {
+      color: #334E75;
+      border-color: #D8E9F5;
+    }
+
+    .wheel-indicator {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 75px;
+      background: linear-gradient(to bottom, transparent, #0EA5E9, transparent);
+      border-radius: 10px;
+      opacity: .8;
+    }
+
+    .wheel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .wheel-control {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #DCEAF5;
+      border-radius: 50%;
+      background: white;
+      color: #1E3A8A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .3s ease;
+      box-shadow: 0 5px 15px rgba(30,58,138,.05);
+    }
+
+    .wheel-control:hover {
+      background: #1E3A8A;
+      color: white;
+      border-color: #1E3A8A;
+      transform: scale(1.08);
+    }
+
+    .wheel-counter {
+      font-size: 11px;
+      color: #94A3B8;
+      letter-spacing: .1em;
+      min-width: 55px;
+      text-align: center;
+    }
+
+    /* SERVICE DETAILS */
+
+    .service-details {
+      position: relative;
+      min-height: 430px;
+      padding: 42px;
+      background: white;
+      border: 1px solid #E4EDF6;
+      border-radius: 15px;
+      box-shadow: 0 20px 65px rgba(30,58,138,.055);
+      overflow: hidden;
+    }
+
+    .service-details::before {
+      content: '';
+      position: absolute;
+      top: -110px;
+      right: -110px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(34,211,238,.07);
+      filter: blur(25px);
+    }
+
+    .service-details-content {
+      position: relative;
+      z-index: 2;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .service-details-content.is-changing {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .service-visual {
+      width: 136px;
+      height: 136px;
+      flex: 0 0 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #F0F9FF, #E0F2FE);
+      border: 1px solid #D6EDFC;
+      box-shadow: inset 0 1px 0 white;
+      overflow: hidden;
+    }
+
+    .service-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 480px) {
+      .service-visual {
+        width: 92px;
+        height: 92px;
+        flex-basis: 92px;
+        border-radius: 16px;
+      }
+    }
+
+    .service-price {
+      color: #0284C7;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.05em;
+    }
+
+    .service-booking {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 25px;
+      border-radius: 6px;
+      background: #1E3A8A;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .service-booking:hover {
+      background: #0284C7;
+      transform: translateY(-2px);
+    }
+
+    /* DOCTORS */
+
+    .doctor-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid #E5EDF6;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .35s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(30,58,138,.09);
+      border-color: #BAE6FD;
+    }
+
+    .doctor-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      overflow: hidden;
+      background: linear-gradient(145deg, #EFF6FF, #E0F2FE);
+      flex: 0 0 auto;
+    }
+
+    .doctor-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .doctor-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      background: linear-gradient(145deg, #F1F5F9, #E0F2FE);
+    }
+
+    .doctor-content {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      padding: 24px;
+      min-height: 190px;
+    }
+
+    .doctor-experience {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    /* CONTACT */
+
+    .contact-input {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #DCE6F0;
+      background: white;
+      border-radius: 6px;
+      outline: none;
+      font-size: 13px;
+      color: #172554;
+      transition: .25s;
+    }
+
+    .contact-input:focus {
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 3px rgba(14,165,233,.08);
+    }
+
+    .contact-input::placeholder {
+      color: #94A3B8;
+    }
+
+    #message option {
+      background: #FFFFFF;
+      color: #334155;
+      padding: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+      .wheel-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .wheel-scene {
+        height: 430px;
+      }
+
+      .service-details {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+    }
+
+    @media(max-width: 640px) {
+      #heroScroll {
+        min-height: 100svh;
+      }
+
+      .hero-sticky {
+        min-height: calc(100svh - 76px);
+      }
+
+      .hero-room {
+        background:
+          linear-gradient(90deg, rgba(255,255,255,.94), rgba(255,255,255,.65)),
+          url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85') center/cover;
+      }
+
+      .hero-content {
+        padding: 0 22px;
+      }
+
+
+      .wheel-scene {
+        height: 390px;
+        perspective: 900px;
+      }
+
+      .wheel-ring {
+        width: 255px;
+        height: 255px;
+      }
+
+      .wheel-center {
+        width: 75px;
+        height: 75px;
+      }
+
+      .wheel-item {
+        width: min(260px, calc(100% - 28px));
+        min-height: 62px;
+        margin-left: max(-130px, calc((28px - 100%) / 2));
+        margin-top: -31px;
+        font-size: 12px;
+        line-height: 1.35;
+        padding: 10px 14px;
+      }
+
+      .wheel-item.active {
+        font-size: 13px;
+      }
+
+      .wheel-indicator {
+        right: 3px;
+      }
+
+      .service-details {
+        padding: 27px 22px;
+        min-height: 390px;
+      }
+
+      .service-visual {
+        width: 90px;
+        height: 90px;
+      }
+
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+
+<body class="antialiased">
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header id="header" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[76px] flex items-center justify-between">
+
+    <a href="#home" class="flex items-center gap-3">
+
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-medical-blue to-medical-sky flex items-center justify-center text-white font-bold text-xl">
+        W
+      </div>
+
+      <div>
+        <div class="font-extrabold text-lg tracking-[.13em] text-medical-dark">
+          WHITE
+        </div>
+        <div class="text-[8px] tracking-[.25em] text-slate-400">
+          DENTAL CLINIC
+        </div>
+      </div>
+
+    </a>
+
+
+    <div class="hidden lg:flex items-center gap-9 text-sm font-medium">
+
+      <a href="#home" class="nav-link">Главная</a>
+      <a href="#about" class="nav-link">О клинике</a>
+      <a href="#services" class="nav-link">Услуги</a>
+      <a href="#doctors" class="nav-link">Врачи</a>
+      <a href="#contacts" class="nav-link">Контакты</a>
+
+    </div>
+
+
+    <div class="flex items-center gap-4">
+
+      <a href="tel:+79990000000" class="hidden sm:block text-xs font-bold text-medical-dark">
+        +7 (999) 000-00-00
+      </a>
+
+      <a href="#contacts" class="primary-btn px-5 py-3 rounded-md text-[11px] font-bold">
+        Записаться
+      </a>
+
+      <button id="burger" class="lg:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5" aria-label="Меню" aria-expanded="false">
+        <span class="line1 w-6 h-0.5 bg-medical-dark transition"></span>
+        <span class="line2 w-6 h-0.5 bg-medical-dark transition"></span>
+        <span class="line3 w-6 h-0.5 bg-medical-dark transition"></span>
+      </button>
+
+    </div>
+
+  </nav>
+
+
+  <!-- Mobile navigation -->
+
+  <div id="mobileMenu" class="hidden flex-col bg-white border-t border-slate-100 px-6 py-6 gap-5 text-sm font-medium text-slate-800">
+
+    <a href="#home">Главная</a>
+    <a href="#about">О клинике</a>
+    <a href="#services">Услуги</a>
+    <a href="#doctors">Врачи</a>
+    <a href="#contacts">Контакты</a>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================
+     HERO / SCROLL ANIMATION
+===================================== -->
+
+<section id="heroScroll">
+
+  <div class="hero-sticky">
+
+    <div class="hero-room"></div>
+<div class="hero-content">
+
+      <div class="max-w-2xl">
+
+        <div class="flex items-center gap-3 mb-7">
+
+          <span class="w-9 h-[2px] bg-medical-sky"></span>
+
+          <span class="section-label">
+            Стоматология нового поколения
+          </span>
+
+        </div>
+
+
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-[-.055em] text-medical-dark">
+
+          Ваша улыбка.<br>
+
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-sky to-medical-cyan">
+            Наша забота.
+          </span>
+
+        </h1>
+
+
+        <p class="text-slate-500 text-sm sm:text-base leading-8 mt-7 max-w-lg">
+
+          Современная стоматология, передовые технологии
+          и внимательное отношение к каждому пациенту.
+          Здоровье вашей улыбки — наш главный приоритет.
+
+        </p>
+
+
+        <div class="flex flex-wrap gap-4 mt-9">
+
+          <a href="#contacts" class="primary-btn px-8 py-4 rounded-md text-xs font-bold">
+            Записаться на приём
+          </a>
+
+          <a href="#services" class="border border-medical-blue/20 px-8 py-4 rounded-md text-xs font-semibold text-medical-blue hover:bg-white transition">
+            Наши услуги
+          </a>
+
+        </div>
+
+
+        <div class="flex flex-wrap gap-8 mt-12 pt-7 border-t border-slate-300/60">
+
+          <div>
+            <div class="text-2xl font-bold text-medical-dark">10+</div>
+            <div class="text-[10px] text-slate-500 mt-1">Лет опыта</div>
+          </div>
+
+          <div>
+            <div class="text-2xl font-bold text-medical-dark">5 000+</div>
+            <div class="text-[10px] text-slate-500 mt-1">Довольных пациентов</div>
+          </div>
+
+          <div>
+            <div class="text-2xl font-bold text-medical-dark">100%</div>
+            <div class="text-[10px] text-slate-500 mt-1">Внимание к деталям</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+</div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT
+===================================== -->
+
+<section id="about" class="py-24 lg:py-32">
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <div data-aos="fade-right">
+
+        <div class="section-label mb-5">
+          О нашей клинике
+        </div>
+
+        <h2 class="section-title">
+          Современный подход.<br>
+          <span class="text-medical-sky">Искренняя забота.</span>
+        </h2>
+
+        <p class="text-sm text-slate-500 leading-8 mt-7">
+          Мы создали пространство, в котором стоматологическое
+          лечение становится комфортным и понятным.
+          Объединяем современные технологии, опыт специалистов
+          и индивидуальный подход к каждому пациенту.
+        </p>
+
+        <a href="#contacts" class="inline-flex items-center gap-3 mt-8 text-xs font-bold text-medical-blue hover:text-sky-500 transition">
+          Познакомиться с клиникой
+          <span>→</span>
+        </a>
+
+      </div>
+
+
+      <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+
+        <div class="space-y-4 pt-10">
+
+          <div class="rounded-xl overflow-hidden h-56">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=85"
+              class="w-full h-full object-cover"
+              alt="Современный стоматологический кабинет"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="bg-blue-50 p-5 rounded-xl">
+            <div class="text-3xl font-bold text-medical-blue">01</div>
+            <div class="text-xs text-slate-500 mt-2">Комфорт пациента</div>
+          </div>
+
+        </div>
+
+
+        <div class="space-y-4">
+
+          <div class="bg-sky-50 p-5 rounded-xl">
+            <div class="text-3xl font-bold text-medical-blue">02</div>
+            <div class="text-xs text-slate-500 mt-2">Точные технологии</div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden h-64">
+            <img
+              src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=85"
+              class="w-full h-full object-cover"
+              alt="Стоматологическое оборудование"
+              loading="lazy"
+            >
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Advantages -->
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-24">
+
+      <div class="soft-card rounded-xl p-7" data-aos="fade-up">
+
+        <div class="advantage-icon mb-6">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+            <path d="M8 12l3 3 5-6"/>
+          </svg>
+        </div>
+
+        <h3 class="font-bold text-sm text-medical-dark">Безопасность</h3>
+
+        <p class="text-xs text-slate-400 leading-6 mt-3">
+          Соблюдение протоколов стерилизации и контроля качества.
+        </p>
+
+      </div>
+
+
+      <div class="soft-card rounded-xl p-7" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="advantage-icon mb-6">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+
+        <h3 class="font-bold text-sm text-medical-dark">Ваше время</h3>
+
+        <p class="text-xs text-slate-400 leading-6 mt-3">
+          Удобная запись и внимательная организация приёмов.
+        </p>
+
+      </div>
+
+
+      <div class="soft-card rounded-xl p-7" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="advantage-icon mb-6">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3v18M3 12h18"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </div>
+
+        <h3 class="font-bold text-sm text-medical-dark">Технологии</h3>
+
+        <p class="text-xs text-slate-400 leading-6 mt-3">
+          Современное оборудование для точной диагностики и лечения.
+        </p>
+
+      </div>
+
+
+      <div class="soft-card rounded-xl p-7" data-aos="fade-up" data-aos-delay="300">
+
+        <div class="advantage-icon mb-6">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 7c0 7-8 14-8 14S4 14 4 7a8 8 0 1116 0z"/>
+            <circle cx="12" cy="7" r="2"/>
+          </svg>
+        </div>
+
+        <h3 class="font-bold text-sm text-medical-dark">Индивидуальный подход</h3>
+
+        <p class="text-xs text-slate-400 leading-6 mt-3">
+          План лечения с учётом особенностей каждого пациента.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     SERVICES / 3D WHEEL
+===================================== -->
+
+<section id="services" class="services-section py-24 lg:py-32">
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+
+    <div class="mb-14" data-aos="fade-up">
+
+      <div class="section-label mb-5">
+        Направления лечения
+      </div>
+
+      <h2 class="section-title">
+        Забота о здоровье<br>
+        <span class="text-medical-sky">вашей улыбки.</span>
+      </h2>
+
+      <p class="text-sm text-slate-500 leading-7 mt-5 max-w-xl">
+        Выберите интересующее направление и познакомьтесь
+        с нашими услугами, технологиями и стоимостью лечения.
+      </p>
+
+    </div>
+
+
+    <div class="wheel-layout" data-aos="fade-up">
+
+
+      <!-- LEFT: WHEEL -->
+
+      <div class="wheel-column">
+
+        <div class="wheel-scene" id="wheelScene">
+
+          <div class="wheel-glow"></div>
+
+          <div class="wheel-ring"></div>
+
+          <div class="wheel-center"></div>
+
+          <div class="wheel-indicator"></div>
+
+          <div id="wheelTrack" class="wheel-track"></div>
+
+        </div>
+
+
+        <!-- Controls -->
+
+        <div class="wheel-controls">
+
+          <button
+            id="wheelPrev"
+            class="wheel-control"
+            type="button"
+            aria-label="Предыдущая услуга"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+          </button>
+
+          <span id="wheelCounter" class="wheel-counter">
+            01 / 06
+          </span>
+
+          <button
+            id="wheelNext"
+            class="wheel-control"
+            type="button"
+            aria-label="Следующая услуга"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 5v14m7-7l-7 7-7-7"/>
+            </svg>
+          </button>
+
+        </div>
+
+
+        <p class="text-center text-[10px] text-slate-400 mt-5">
+          Используйте стрелки, прокрутку или свайп для выбора услуги
+        </p>
+
+      </div>
+
+
+      <!-- RIGHT: SERVICE INFORMATION -->
+
+      <div class="service-details">
+
+        <div id="serviceDetailsContent" class="service-details-content">
+
+          <div class="flex items-start justify-between gap-5">
+
+            <div>
+
+              <div id="serviceNumber" class="text-[10px] uppercase tracking-[.2em] text-sky-500 font-bold mb-4">
+                НАПРАВЛЕНИЕ 01
+              </div>
+
+              <h3 id="serviceTitle" class="text-2xl md:text-3xl font-bold text-medical-dark leading-tight">
+                Лечение кариеса
+              </h3>
+
+            </div>
+
+
+            <div class="service-visual shrink-0">
+
+              <img
+                id="serviceImage"
+                src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=85"
+                alt="Стоматологическая услуга"
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="w-12 h-[2px] bg-medical-sky mt-8 mb-6"></div>
+
+
+          <p id="serviceDescription" class="text-sm leading-8 text-slate-500">
+            Современное лечение кариеса с использованием качественных материалов и точной диагностики.
+          </p>
+
+
+          <div class="mt-9 pt-7 border-t border-slate-100">
+
+            <div class="text-[10px] uppercase tracking-[.16em] text-slate-400 font-semibold mb-3">
+              Стоимость услуги
+            </div>
+
+            <div id="servicePrice" class="service-price">
+              от 5 000 ₽
+            </div>
+
+            <div class="text-[10px] text-slate-400 mt-2">
+              Точная стоимость определяется после консультации.
+            </div>
+
+          </div>
+
+
+          <a id="serviceBooking" href="#contacts" class="service-booking mt-8">
+
+            Записаться на услугу
+
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 12h14m-7-7l7 7-7 7"/>
+            </svg>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <p class="text-[10px] text-slate-400 mt-12 text-center">
+      Указанные цены являются ориентировочными. Окончательная стоимость определяется врачом после осмотра.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     DOCTORS
+===================================== -->
+
+<section id="doctors" class="py-24 lg:py-32">
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14" data-aos="fade-up">
+
+      <div>
+
+        <div class="section-label mb-5">
+          Наша команда
+        </div>
+
+        <h2 class="section-title">
+          Врачи, которым<br>
+          <span class="text-medical-sky">можно доверять.</span>
+        </h2>
+
+      </div>
+
+      <p class="text-sm text-slate-400 leading-7 max-w-sm">
+        Профессионализм, постоянное развитие
+        и внимательное отношение к каждому пациенту.
+      </p>
+
+    </div>
+
+
+    <div id="doctorsContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Rendered through JavaScript -->
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CTA
+===================================== -->
+
+<section class="py-24 bg-gradient-to-br from-medical-blue via-[#164B9B] to-[#0284C7] relative overflow-hidden">
+
+  <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full border border-white/10"></div>
+  <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full border border-white/10"></div>
+
+  <div class="relative max-w-5xl mx-auto px-5 text-center" data-aos="zoom-in">
+
+    <div class="text-cyan-200 text-[10px] tracking-[.25em] uppercase font-bold mb-6">
+      Время позаботиться о себе
+    </div>
+
+    <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight tracking-tight">
+      Ваша новая улыбка<br>
+      начинается здесь.
+    </h2>
+
+    <p class="text-sm text-blue-100 leading-7 max-w-xl mx-auto mt-7">
+      Запишитесь на консультацию. Мы ответим на вопросы,
+      поможем выбрать специалиста и подберём удобное время.
+    </p>
+
+    <a href="#contacts" class="inline-flex items-center gap-3 bg-white text-medical-blue px-9 py-5 rounded-md text-xs font-bold mt-9 hover:bg-cyan-50 transition">
+      Записаться на консультацию
+      <span>→</span>
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTACTS
+===================================== -->
+
+<section id="contacts" class="py-24 lg:py-32 bg-slate-50">
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="mb-14" data-aos="fade-up">
+
+      <div class="section-label mb-5">
+        Мы всегда на связи
+      </div>
+
+      <h2 class="section-title">
+        Давайте начнём<br>
+        <span class="text-medical-sky">с вашей улыбки.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="grid lg:grid-cols-2 gap-14">
+
+
+      <!-- FORM -->
+
+      <div class="bg-white rounded-xl border border-slate-100 p-7 md:p-10 shadow-sm" data-aos="fade-right">
+
+        <h3 class="text-xl font-bold text-medical-dark">
+          Запись на приём
+        </h3>
+
+        <p class="text-xs text-slate-400 mt-3 mb-8">
+          Оставьте контакты, и администратор свяжется с вами.
+        </p>
+
+
+        <form id="contactForm" class="space-y-5">
+
+          <div>
+
+            <label for="name" class="block text-xs font-semibold text-slate-600 mb-2">
+              Ваше имя
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="contact-input"
+              placeholder="Как к вам обращаться?"
+              required
+              maxlength="100"
+            >
+
+          </div>
+
+
+          <div>
+
+            <label for="contact" class="block text-xs font-semibold text-slate-600 mb-2">
+              Телефон или Telegram
+            </label>
+
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              class="contact-input"
+              placeholder="+7 (999) 000-00-00"
+              required
+              maxlength="100"
+            >
+
+          </div>
+
+
+          <div>
+
+            <label for="message" class="block text-xs font-semibold text-slate-600 mb-2">
+              Какая услуга вас интересует?
+            </label>
+
+            <div class="relative">
+              <select
+                id="message"
+                name="message"
+                class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 py-3 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 w-full cursor-pointer pr-12 text-sm"
+                required
+              >
+                <option value="" selected disabled>Выберите услугу</option>
+                <option value="Лечение кариеса">Лечение кариеса</option>
+                <option value="Имплантация">Имплантация</option>
+                <option value="Удаление зубов">Удаление зубов</option>
+                <option value="Отбеливание">Отбеливание</option>
+                <option value="Профессиональная гигиена">Профессиональная гигиена</option>
+                <option value="Эстетическая реставрация">Эстетическая реставрация</option>
+              </select>
+              <svg class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+
+          </div>
+
+
+          <button
+            id="submitBtn"
+            type="submit"
+            class="primary-btn w-full py-4 rounded-md text-xs font-bold"
+          >
+            Отправить заявку
+          </button>
+
+
+          <div id="formStatus" class="hidden text-xs p-4 rounded-md"></div>
+
+
+          <p class="text-[10px] text-slate-400 leading-5">
+            Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+          </p>
+
+        </form>
+
+      </div>
+
+
+      <!-- CONTACT INFORMATION -->
+
+      <div data-aos="fade-left">
+
+        <h3 class="text-xl font-bold text-medical-dark mb-9">
+          Контактная информация
+        </h3>
+
+
+        <div class="space-y-8">
+
+          <div>
+
+            <div class="section-label mb-3">
+              Телефон
+            </div>
+
+            <a href="tel:+79990000000" class="text-2xl font-bold text-medical-dark hover:text-sky-500 transition">
+              +7 (999) 000-00-00
+            </a>
+
+          </div>
+
+
+          <div>
+
+            <div class="section-label mb-3">
+              Адрес клиники
+            </div>
+
+            <p class="text-sm text-slate-600 leading-7">
+              [Город, улица, номер дома]
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <div class="section-label mb-3">
+              Режим работы
+            </div>
+
+            <p class="text-sm text-slate-600 leading-7">
+              Ежедневно: 09:00 – 21:00
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <div class="section-label mb-4">
+              Мессенджеры
+            </div>
+
+            <a href="https://t.me/RFmajorka" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 border border-slate-200 px-6 py-4 rounded-md text-xs font-semibold text-medical-blue hover:border-sky-400 transition">
+              Telegram
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="mt-10 rounded-xl overflow-hidden h-64 bg-blue-50 flex items-center justify-center border border-blue-100">
+
+          <div class="text-center">
+
+            <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-medical-sky mx-auto mb-4 shadow-sm">
+
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+
+            </div>
+
+            <div class="font-bold text-medical-dark">
+              WHITE Dental Clinic
+            </div>
+
+            <div class="text-xs text-slate-400 mt-2">
+              Здесь будет карта клиники
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="bg-medical-dark text-white py-9">
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+
+    <a href="#home" class="flex items-center gap-3">
+
+      <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-bold">
+        W
+      </div>
+
+      <div>
+        <div class="font-bold tracking-[.15em]">WHITE</div>
+        <div class="text-[8px] tracking-[.2em] text-slate-400">DENTAL CLINIC</div>
+      </div>
+
+    </a>
+
+
+    <p class="text-[10px] text-slate-400 text-center">
+      © <span id="year"></span> WHITE Dental Clinic. Все права защищены.
+    </p>
+
+
+    <a href="#contacts" class="text-xs text-slate-300 hover:text-cyan-300 transition">
+      Записаться на приём ↑
+    </a>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+  /* =====================================
+     1. AOS
+  ===================================== */
+
+  AOS.init({
+    duration: 850,
+    once: true,
+    offset: 70,
+    easing: 'ease-out-cubic'
+  });
+
+
+  /* =====================================
+     2. HEADER
+  ===================================== */
+
+  const header = document.getElementById('header');
+
+  function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  updateHeader();
+
+
+  /* =====================================
+     3. MOBILE MENU
+  ===================================== */
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu() {
+
+    mobileMenu.classList.remove('open');
+
+    burger.setAttribute('aria-expanded', 'false');
+
+    burger.querySelector('.line1').style.transform = '';
+    burger.querySelector('.line3').style.transform = '';
+    burger.querySelector('.line2').style.opacity = '1';
+
+  }
+
+  burger.addEventListener('click', () => {
+
+    const isOpen = mobileMenu.classList.toggle('open');
+
+    burger.setAttribute('aria-expanded', String(isOpen));
+
+    burger.querySelector('.line1').style.transform =
+      isOpen ? 'translateY(4px) rotate(45deg)' : '';
+
+    burger.querySelector('.line3').style.transform =
+      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
+
+    burger.querySelector('.line2').style.opacity =
+      isOpen ? '0' : '1';
+
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+
+  /* =====================================
+     5. SERVICE DATA
+  ===================================== */
+
+  const DEFAULT_SERVICES = [
+
+    {
+      name: 'Лечение кариеса',
+      description: 'Современное лечение кариеса с использованием качественных материалов, точной диагностики и бережного подхода к сохранению тканей зуба.',
+      price: 'от 5 000 ₽',
+      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0VBRjdGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q3RUVGQyIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMThjLTYwIDAtOTggNDUtOTAgMTA1IDcgNDkgMjQgOTUgNDMgMTIyIDEyIDE3IDI0IDE0IDMxLTRsMTYtNDMgMTYgNDNjNyAxOCAxOSAyMSAzMSA0IDE5LTI3IDM2LTczIDQzLTEyMiA4LTYwLTMwLTEwNS05MC0xMDVaIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxNjg4QzkiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzA1IDIwNWMxMi0xMiAyNy0xMiAzOSAwbTIyIDBjMTItMTIgMjctMTIgMzkgMCIgc3Ryb2tlPSIjOENDQkVBIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+    },
+
+    {
+      name: 'Имплантация',
+      description: 'Восстановление утраченных зубов с применением современных имплантационных систем. Индивидуальный план лечения подбирается после диагностики.',
+      price: 'от 35 000 ₽',
+      image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=85'
+    },
+
+    {
+      name: 'Удаление зубов',
+      description: 'Хирургическое удаление зубов с предварительной диагностикой, контролем состояния пациента и рекомендациями по восстановлению.',
+      price: 'от 4 000 ₽',
+      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0VFRjZGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0RDRUJGQSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMDV2OTVtMCAwYy00NiAwLTc1IDMxLTc1IDczdjgzbTc1LTE1NmM0NiAwIDc1IDMxIDc1IDczdjgzIiBzdHJva2U9IiMxNjg4QzkiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNzUgMjgwaDE1MG0tMTUwIDI3aDE1MG0tMTUwIDI3aDE1MG0tMTUwIDI3aDE1MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzE1IDEwNWg3MCIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+    },
+
+    {
+      name: 'Отбеливание',
+      description: 'Профессиональные методы осветления эмали с предварительной оценкой состояния зубов и подбором подходящей процедуры.',
+      price: 'от 18 000 ₽',
+      image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=85'
+    },
+
+    {
+      name: 'Профессиональная гигиена',
+      description: 'Комплексная очистка зубов от налёта и отложений. Помогает поддерживать здоровье дёсен и естественную чистоту улыбки.',
+      price: 'от 6 000 ₽',
+      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0U5RjhGNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q3RjFFRiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTI4MCAxMzVjLTM1IDAtNTggMjgtNTggNjIgMCA1NyA3MCAxNDUgMTI4IDE5OCA1OC01MyAxMjgtMTQxIDEyOC0xOTggMC0zNC0yMy02Mi01OC02Mi0yOSAwLTUxIDE4LTcwIDQ3LTE5LTI5LTQxLTQ3LTcwLTQ3WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTM1MCAxNzV2MTMwbS00MC02NWg4MCIgc3Ryb2tlPSIjOENDQkVBIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+PC9zdmc+'
+    },
+
+    {
+      name: 'Эстетическая реставрация',
+      description: 'Восстановление формы, цвета и внешнего вида зубов с учётом индивидуальных особенностей улыбки.',
+      price: 'от 8 000 ₽',
+      image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=85&sat=25'
+    },
+
+    {
+      name: 'Консультация стоматолога',
+      description: 'Первичный осмотр, оценка состояния полости рта и подробные рекомендации по дальнейшему лечению и профилактике.',
+      price: 'от 1 500 ₽',
+      image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGRjdFOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjVGRiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE0IiBzdGREZXZpYXRpb249IjE2IiBmbG9vZC1jb2xvcj0iIzFFM0E4QSIgZmxvb2Qtb3BhY2l0eT0iLjEyIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiByeD0iMzQiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iNTgiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPjxjaXJjbGUgY3g9IjU5MCIgY3k9IjQxMCIgcj0iOTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPjxnIGZpbHRlcj0idXJsKCNzKSI+PHBhdGggZD0iTTM1MCAxMzVjLTc0IDAtMTMwIDU1LTEzMCAxMjQgMCA2NiA1OCAxMTUgMTMwIDExNXMxMzAtNDkgMTMwLTExNWMwLTY5LTU2LTEyNC0xMzAtMTI0WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTY4OEM5IiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTI4MiAyNDVjMTgtMjAgMzgtMjAgNTYgMG0yNCAwYzE4LTIwIDM4LTIwIDU2IDAiIHN0cm9rZT0iIzE2ODhDOSIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI5MCAyOTVjMzQgMzkgODYgMzkgMTIwIDAiIHN0cm9rZT0iIzM5QTlENiIgc3Ryb2tlLXdpZHRoPSIxMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTQ3NSAxMTUgMTAgMjQgMjQgMTAtMjQgMTAtMTAgMjQtMTAtMjQtMjQtMTAgMjQtMTBaIiBmaWxsPSIjRjdDODczIi8+PC9nPjwvc3ZnPg=='
+    }
+
+  ];
+
+
+  /* =====================================
+     6. LOAD SERVICES FROM LOCALSTORAGE
+  ===================================== */
+
+  function loadServices() {
+
+    try {
+
+      // Новая схема использует clinic_services. clinic_prices оставлен
+      // как fallback для совместимости с текущей версией админ-панели.
+      const savedServices = localStorage.getItem('clinic_services');
+      const savedPrices = localStorage.getItem('clinic_prices');
+      const saved = savedServices !== null ? savedServices : savedPrices;
+
+      if (saved === null) {
+        return DEFAULT_SERVICES.map(service => ({ ...service }));
+      }
+
+      const parsed = JSON.parse(saved);
+
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        return DEFAULT_SERVICES.map(service => ({ ...service }));
+      }
+
+      return parsed
+        .filter(service =>
+          service &&
+          typeof service.name === 'string' &&
+          typeof service.price === 'string'
+        )
+        .map((service, index) => {
+          const fallback = DEFAULT_SERVICES.find(item =>
+            item.name.toLowerCase() === service.name.trim().toLowerCase()
+          ) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
+
+          const customImage = typeof service.image === 'string' && service.image.trim()
+            ? service.image.trim()
+            : (typeof service.photo === 'string' && service.photo.trim() ? service.photo.trim() : '');
+
+          return {
+            ...fallback,
+            ...service,
+            description: service.description || fallback.description,
+            image: customImage || fallback.image
+          };
+        });
+
+    } catch (error) {
+
+      console.error('Ошибка загрузки услуг:', error);
+
+      return DEFAULT_SERVICES.map(service => ({ ...service }));
+
+    }
+
+  }
+
+
+  /* =====================================
+     7. 3D WHEEL ENGINE
+  ===================================== */
+
+  const wheelTrack = document.getElementById('wheelTrack');
+  const wheelScene = document.getElementById('wheelScene');
+
+  const detailsContent = document.getElementById('serviceDetailsContent');
+
+  const serviceTitle = document.getElementById('serviceTitle');
+  const serviceDescription = document.getElementById('serviceDescription');
+  const servicePrice = document.getElementById('servicePrice');
+  const serviceImage = document.getElementById('serviceImage');
+  const serviceNumber = document.getElementById('serviceNumber');
+
+  const wheelCounter = document.getElementById('wheelCounter');
+
+  const wheelPrev = document.getElementById('wheelPrev');
+  const wheelNext = document.getElementById('wheelNext');
+
+  let services = loadServices();
+
+  let activeIndex = 0;
+  let wheelItems = [];
+
+  let itemRadius = 150;
+  let currentAngle = 0;
+
+  let changeTimer = null;
+  let autoplayTimer = null;
+  const AUTOPLAY_DELAY = 6500;
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+
+  /* Safe HTML */
+
+  function escapeHTML(value) {
+
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+
+  }
+
+
+  function safeImageURL(value) {
+
+    try {
+
+      const url = new URL(value);
+
+      if (url.protocol === 'https:' || url.protocol === 'http:') {
+        return url.href;
+      }
+
+    } catch (error) {}
+
+    return '';
+
+  }
+
+
+  function safeServiceImage(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    const candidate = value.trim();
+    if (/^data:image\/(?:jpeg|jpg|webp|png|gif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(candidate)) {
+      return candidate;
+    }
+    return safeImageURL(candidate);
+  }
+
+
+  function safeDoctorPhoto(value) {
+    if (typeof value !== 'string' || !value) return '';
+
+    // Разрешаем только изображения: Base64 JPEG/WebP/PNG или прежние HTTP(S)-ссылки.
+    if (/^data:image\/(?:jpeg|jpg|webp|png);base64,[a-z0-9+/=]+$/i.test(value)) {
+      return value;
+    }
+
+    return safeImageURL(value);
+  }
+
+
+  /* Create wheel elements */
+
+  function syncServiceSelect() {
+    const select = document.getElementById('message');
+    if (!select) return;
+    const currentValue = select.value;
+    select.innerHTML = '<option value="" disabled>Выберите услугу</option>' +
+      services.map(service => `<option value="${escapeHTML(service.name)}">${escapeHTML(service.name)}</option>`).join('');
+    select.value = services.some(service => service.name === currentValue) ? currentValue : '';
+    select.required = true;
+  }
+
+
+  function buildWheel() {
+
+    syncServiceSelect();
+    wheelTrack.innerHTML = '';
+
+    wheelItems = [];
+
+    if (!services.length) {
+
+      wheelTrack.innerHTML = `
+        <div class="text-xs text-slate-400 text-center">
+          Услуги пока не добавлены
+        </div>
+      `;
+
+      detailsContent.innerHTML = `
+        <h3 class="text-2xl font-bold text-medical-dark">
+          Услуги временно недоступны
+        </h3>
+        <p class="text-sm text-slate-500 mt-4">
+          Информация появится после добавления услуг в панели администратора.
+        </p>
+      `;
+
+      return;
+    }
+
+
+    services.forEach((service, index) => {
+
+      const item = document.createElement('button');
+
+      item.type = 'button';
+
+      item.className = 'wheel-item';
+
+      item.textContent = service.name;
+
+      item.setAttribute('aria-label', service.name);
+
+      item.addEventListener('click', () => {
+        selectService(index);
+      });
+
+      wheelTrack.appendChild(item);
+
+      wheelItems.push(item);
+
+    });
+
+
+    calculateWheelRadius();
+
+    updateWheel(false);
+
+    updateServiceDetails(false);
+
+  }
+
+
+  /* Wheel geometry */
+
+  function calculateWheelRadius() {
+
+    const width = wheelScene.clientWidth;
+
+    const height = wheelScene.clientHeight;
+
+    const mobile = window.innerWidth <= 640;
+
+    itemRadius = mobile
+      ? Math.min(78, height * .23)
+      : Math.min(88, height * .22);
+
+  }
+
+
+  /* Circular positioning */
+
+  function updateWheel(animate = true) {
+
+    const count = wheelItems.length;
+
+    if (!count) return;
+
+    const isMobile = window.innerWidth <= 640;
+    const spacing = isMobile ? 78 : 88;
+
+    wheelItems.forEach((item, index) => {
+
+      const offset = (index - activeIndex + count) % count;
+      const normalizedOffset = offset > count / 2 ? offset - count : offset;
+      const distance = Math.abs(normalizedOffset);
+      const y = normalizedOffset * spacing;
+      const x = normalizedOffset === 0 ? 0 : (normalizedOffset > 0 ? 1 : -1) * Math.min(distance * 5, 14);
+      const z = -distance * 34;
+      const scale = distance === 0 ? 1 : Math.max(.82, 1 - distance * .055);
+      const opacity = distance === 0 ? 1 : distance === 1 ? .82 : distance === 2 ? .38 : .08;
+
+      item.style.transition = animate ? '' : 'none';
+      item.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${normalizedOffset * -3}deg) scale(${scale})`;
+      item.style.opacity = opacity;
+      item.style.zIndex = 100 - distance;
+      item.style.pointerEvents = distance > 2 ? 'none' : 'auto';
+      item.classList.toggle('active', index === activeIndex);
+      item.classList.toggle('near', distance === 1);
+      item.setAttribute('aria-pressed', String(index === activeIndex));
+      item.tabIndex = distance > 2 ? -1 : 0;
+
+    });
+
+    currentAngle = activeIndex * (360 / count);
+
+    wheelCounter.textContent =
+      `${String(activeIndex + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+
+  }
+
+
+  /* Update right content */
+
+  function updateServiceDetails(animate = true) {
+
+    if (!services.length) return;
+
+    const service = services[activeIndex];
+
+    if (animate && !reducedMotion) {
+      detailsContent.classList.add('is-changing');
+    }
+
+    clearTimeout(changeTimer);
+
+    changeTimer = setTimeout(() => {
+
+      serviceTitle.textContent = service.name;
+
+      serviceDescription.textContent = service.description;
+
+      servicePrice.textContent = service.price;
+
+      serviceNumber.textContent =
+        `НАПРАВЛЕНИЕ ${String(activeIndex + 1).padStart(2, '0')}`;
+
+      const image = safeServiceImage(service.image || service.photo || '');
+
+      if (image) {
+        serviceImage.src = image;
+      } else {
+        serviceImage.removeAttribute('src');
+      }
+
+      serviceImage.alt = service.name;
+      serviceImage.onerror = () => {
+        serviceImage.onerror = null;
+        const fallbackIndex = DEFAULT_SERVICES.findIndex(item => item.name === service.name);
+        const fallbackImage = DEFAULT_SERVICES[fallbackIndex >= 0 ? fallbackIndex : activeIndex % DEFAULT_SERVICES.length].image;
+        if (serviceImage.src !== fallbackImage) serviceImage.src = fallbackImage;
+      };
+
+      detailsContent.classList.remove('is-changing');
+
+    }, animate && !reducedMotion ? 180 : 0);
+
+  }
+
+
+  /* Select service */
+
+  function selectService(index, direction = 0, source = 'user') {
+
+    if (!services.length) return;
+
+    const count = services.length;
+
+    if (direction === 0) {
+
+      activeIndex = (index + count) % count;
+
+    } else {
+
+      activeIndex = (activeIndex + direction + count) % count;
+
+    }
+
+    updateWheel(true);
+
+    updateServiceDetails(true);
+
+    if (source !== 'autoplay') {
+      resetAutoplay();
+    }
+
+  }
+
+
+  function resetAutoplay() {
+    clearTimeout(autoplayTimer);
+    if (services.length < 2) return;
+    autoplayTimer = setTimeout(() => {
+      selectService(activeIndex, 1, 'autoplay');
+      resetAutoplay();
+    }, AUTOPLAY_DELAY);
+  }
+
+
+  const serviceSelect = document.getElementById('message');
+  serviceSelect.addEventListener('change', () => {
+    const selected = services.findIndex(service => service.name === serviceSelect.value);
+    if (selected >= 0) selectService(selected);
+  });
+
+
+  /* Buttons */
+
+  wheelPrev.addEventListener('click', () => {
+    selectService(activeIndex, -1);
+  });
+
+  wheelNext.addEventListener('click', () => {
+    selectService(activeIndex, 1);
+  });
+
+
+  /* Mouse wheel */
+
+  let lastWheelTime = 0;
+
+  wheelScene.addEventListener('wheel', event => {
+
+    event.preventDefault();
+
+    const now = Date.now();
+
+    if (now - lastWheelTime < 350) return;
+
+    lastWheelTime = now;
+
+    selectService(activeIndex, event.deltaY > 0 ? 1 : -1);
+
+  }, { passive: false });
+
+
+  /* Touch swipe */
+
+  let touchStartY = 0;
+  let touchStartX = 0;
+
+  wheelScene.addEventListener('touchstart', event => {
+
+    touchStartY = event.touches[0].clientY;
+    touchStartX = event.touches[0].clientX;
+
+  }, { passive: true });
+
+
+  wheelScene.addEventListener('touchend', event => {
+
+    const diffY = touchStartY - event.changedTouches[0].clientY;
+
+    const diffX = touchStartX - event.changedTouches[0].clientX;
+
+    if (Math.abs(diffY) < 35 && Math.abs(diffX) < 45) return;
+
+    if (Math.abs(diffY) > Math.abs(diffX)) {
+
+      selectService(activeIndex, diffY > 0 ? 1 : -1);
+
+    } else {
+
+      selectService(activeIndex, diffX > 0 ? 1 : -1);
+
+    }
+
+  }, { passive: true });
+
+
+  /* Keyboard */
+
+  wheelScene.setAttribute('tabindex', '0');
+
+  wheelScene.setAttribute('role', 'group');
+
+  wheelScene.setAttribute(
+    'aria-label',
+    'Интерактивный список стоматологических услуг'
+  );
+
+  wheelScene.addEventListener('keydown', event => {
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+
+      event.preventDefault();
+
+      selectService(activeIndex, 1);
+
+    }
+
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+
+      event.preventDefault();
+
+      selectService(activeIndex, -1);
+
+    }
+
+  });
+
+
+  /* Resize */
+
+  let resizeTimer;
+
+  window.addEventListener('resize', () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+      calculateWheelRadius();
+
+      updateWheel(false);
+
+    }, 100);
+
+  });
+
+
+  /* Initialize wheel */
+
+  buildWheel();
+  resetAutoplay();
+
+
+  /* =====================================
+     8. LOCALSTORAGE SYNC
+  ===================================== */
+
+  window.addEventListener('storage', event => {
+
+    if (event.key === 'clinic_prices' || event.key === 'clinic_services' || event.key === null) {
+
+      const previousService = services[activeIndex]?.name;
+
+      services = loadServices();
+
+      const restoredIndex = services.findIndex(
+        service => service.name === previousService
+      );
+
+      activeIndex = restoredIndex >= 0 ? restoredIndex : 0;
+
+      buildWheel();
+      resetAutoplay();
+
+    }
+
+    if (event.key === 'clinic_doctors' || event.key === null) {
+
+      renderDoctors();
+
+    }
+
+  });
+
+
+  /* =====================================
+     9. DOCTORS
+  ===================================== */
+
+  const DEFAULT_DOCTORS = [
+
+    {
+      name: 'Александр Иванов',
+      specialization: 'Главный врач, стоматолог-ортопед',
+      experience: '15 лет',
+      image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=85'
+    },
+
+    {
+      name: 'Елена Смирнова',
+      specialization: 'Стоматолог-терапевт',
+      experience: '10 лет',
+      image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=85'
+    },
+
+    {
+      name: 'Дмитрий Петров',
+      specialization: 'Стоматолог-хирург, имплантолог',
+      experience: '12 лет',
+      image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=85'
+    }
+
+  ];
+
+
+  function loadDoctors() {
+
+    try {
+
+      const stored = localStorage.getItem('clinic_doctors');
+
+      if (stored === null) {
+        return DEFAULT_DOCTORS;
+      }
+
+      const parsed = JSON.parse(stored);
+
+      if (!Array.isArray(parsed)) {
+        return DEFAULT_DOCTORS;
+      }
+
+      return parsed.filter(doctor =>
+        doctor &&
+        typeof doctor.name === 'string' &&
+        typeof doctor.specialization === 'string'
+      );
+
+    } catch (error) {
+
+      console.error('Ошибка загрузки врачей:', error);
+
+      return DEFAULT_DOCTORS;
+
+    }
+
+  }
+
+
+  function doctorPlaceholderMarkup() {
+    return `
+      <div class="doctor-photo-placeholder" role="img" aria-label="Фото врача не добавлено">
+        <svg viewBox="0 0 160 160" width="112" height="112" fill="none" aria-hidden="true">
+          <circle cx="80" cy="53" r="27" fill="currentColor" opacity=".82"/>
+          <path d="M25 145c3-34 24-54 55-54s52 20 55 54" fill="currentColor" opacity=".82"/>
+          <path d="M52 93l28 22 28-22" stroke="#E2E8F0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>`;
+  }
+
+
+  function renderDoctors() {
+
+    const container = document.getElementById('doctorsContainer');
+    const doctors = loadDoctors();
+
+    if (!doctors.length) {
+      container.innerHTML = `
+        <div class="col-span-full text-center py-16 text-sm text-slate-400">
+          Информация о специалистах скоро появится.
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = doctors.map((doctor, index) => {
+      // Поле photo имеет приоритет; image используется только для старых записей.
+      const rawPhoto = Object.prototype.hasOwnProperty.call(doctor, 'photo')
+        ? (typeof doctor.photo === 'string' ? doctor.photo : '')
+        : (typeof doctor.image === 'string' ? doctor.image : '');
+      const photo = safeDoctorPhoto(rawPhoto);
+      const photoMarkup = photo
+        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(doctor.name)}" class="doctor-image" loading="lazy">`
+        : doctorPlaceholderMarkup();
+
+      return `
+        <article class="doctor-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+          <div class="doctor-photo-frame">
+            ${photoMarkup}
+          </div>
+          <div class="doctor-content">
+            <h3 class="text-lg font-bold text-medical-dark">
+              ${escapeHTML(doctor.name)}
+            </h3>
+            <p class="text-xs text-sky-600 font-medium mt-2">
+              ${escapeHTML(doctor.specialization)}
+            </p>
+            <div class="doctor-experience">
+              <span class="text-[10px] text-slate-400">Опыт работы</span>
+              <span class="text-xs font-bold text-medical-dark">
+                ${escapeHTML(doctor.experience || '—')}
+              </span>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    // Если ссылка на фото недоступна, заменяем изображение на SVG-заглушку.
+    container.querySelectorAll('.doctor-photo-frame img').forEach(image => {
+      image.addEventListener('error', () => {
+        const frame = image.closest('.doctor-photo-frame');
+        if (frame) frame.innerHTML = doctorPlaceholderMarkup();
+      }, { once: true });
+    });
+
+    if (window.AOS) AOS.refresh();
+  }
+
+
+  renderDoctors();
+
+
+  /* =====================================
+     10. TELEGRAM CONTACT FORM
+  ===================================== */
+
+  const form = document.getElementById('contactForm');
+
+  const formStatus = document.getElementById('formStatus');
+
+  const submitBtn = document.getElementById('submitBtn');
+
+  const telegramUsername = 'RFmajorka';
+
+
+  form.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = document.getElementById('name').value.trim();
+
+    const contact = document.getElementById('contact').value.trim();
+
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !contact) return;
+
+
+    const text = [
+
+      'Здравствуйте! Новая заявка из WHITE Dental Clinic.',
+
+      '',
+
+      `Имя: ${name}`,
+
+      `Контакт: ${contact}`,
+
+      `Услуга: ${message || 'Не указана'}`
+
+    ].join('\n');
+
+
+    const telegramURL =
+      `https://t.me/${telegramUsername}?text=${encodeURIComponent(text)}`;
+
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = 'Подготовка заявки...';
+
+
+    formStatus.className =
+      'text-xs p-4 rounded-md bg-blue-50 text-blue-700';
+
+    formStatus.textContent =
+      'Открываем Telegram для отправки заявки.';
+
+
+    const telegramWindow = window.open(
+      telegramURL,
+      '_blank',
+      'noopener,noreferrer'
+    );
+
+
+    if (!telegramWindow) {
+
+      formStatus.textContent =
+        'Не удалось открыть Telegram. Разрешите открытие всплывающих окон или напишите нам напрямую.';
+
+      formStatus.className =
+        'text-xs p-4 rounded-md bg-red-50 text-red-600';
+
+    } else {
+
+      formStatus.textContent =
+        'Заявка подготовлена. Отправьте сообщение в открывшемся Telegram.';
+
+      formStatus.className =
+        'text-xs p-4 rounded-md bg-emerald-50 text-emerald-700';
+
+      form.reset();
+
+    }
+
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent = 'Отправить заявку';
+
+  });
+
+
+  /* =====================================
+     11. CURRENT YEAR
+  ===================================== */
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+
+  /* =====================================
+     12. SMOOTH ANCHORS
+  ===================================== */
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener('click', event => {
+
+      const target = document.querySelector(
+        link.getAttribute('href')
+      );
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+
+    });
+
+  });
+
+</script>
+
+</body>
+</html>

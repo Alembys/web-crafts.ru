@@ -1,0 +1,1903 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+
+  <title>Панель администратора — WHITE Dental Clinic</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          colors: {
+            medical: {
+              blue: '#1E3A8A',
+              sky: '#0EA5E9',
+              cyan: '#22D3EE',
+              dark: '#102344'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #F8FAFC;
+      color: #172554;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .sidebar {
+      width: 260px;
+      min-height: 100vh;
+      background: #102344;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 50;
+      transition: transform .3s ease;
+    }
+
+    .main-content {
+      margin-left: 260px;
+      min-height: 100vh;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 15px;
+      border-radius: 7px;
+      color: #94A3B8;
+      font-size: 13px;
+      transition: .2s ease;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.07);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(120deg, #1E3A8A, #0284C7);
+      color: white;
+      box-shadow: 0 5px 20px rgba(14,165,233,.15);
+    }
+
+    .content-card {
+      background: white;
+      border: 1px solid #E5EDF6;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(30,58,138,.025);
+    }
+
+    .admin-input {
+      width: 100%;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 13px 15px;
+      outline: none;
+      font-size: 13px;
+      color: #172554;
+      background: white;
+      transition: .2s;
+    }
+
+    .admin-input:focus {
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 3px rgba(14,165,233,.08);
+    }
+
+    .admin-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      background: #1E3A8A;
+      color: white;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: #0284C7;
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      padding: 11px 16px;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .secondary-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .danger-btn {
+      color: #EF4444;
+      transition: .2s;
+    }
+
+    .danger-btn:hover {
+      color: #B91C1C;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid #E5EDF6;
+      border-radius: 10px;
+      padding: 23px;
+    }
+
+    .table-row {
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #EFF6FF;
+      flex-shrink: 0;
+    }
+
+    .upload-zone { border: 1.5px dashed #CBD5E1; border-radius: 10px; padding: 16px; background: #F8FAFC; transition: .2s; }
+    .upload-zone.is-dragover { border-color: #0EA5E9; background: #F0F9FF; }
+    .upload-preview { width: 112px; height: 112px; object-fit: cover; object-position: top; border-radius: 9px; background: #EAF4FF; border: 1px solid #E2E8F0; }
+    .upload-preview-fallback { width: 112px; height: 112px; border-radius: 9px; background: #EAF4FF; display: grid; place-items: center; border: 1px solid #E2E8F0; }
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.55);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      transform: scale(.96);
+      transition: .25s;
+    }
+
+    .modal.open .modal-content {
+      transform: scale(1);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 200;
+      background: #102344;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 10px 35px rgba(0,0,0,.15);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: .3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      padding: 45px 20px;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .mobile-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15,23,42,.45);
+        z-index: 40;
+      }
+
+      .mobile-overlay.show {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================
+       SIDEBAR
+  ====================================== -->
+
+  <aside id="sidebar" class="sidebar flex flex-col">
+
+    <!-- Logo -->
+
+    <div class="px-7 py-7 border-b border-white/10">
+
+      <a href="index.html" class="flex items-center gap-3">
+
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-500 to-blue-800 flex items-center justify-center text-white font-bold text-xl">
+          W
+        </div>
+
+        <div>
+          <div class="text-white font-bold tracking-[.15em] text-lg">
+            WHITE
+          </div>
+          <div class="text-[9px] text-slate-400 tracking-[.2em]">
+            DENTAL CLINIC
+          </div>
+        </div>
+
+      </a>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <div class="px-5 py-7 flex-1">
+
+      <div class="text-[10px] uppercase tracking-[.2em] text-slate-500 font-semibold px-3 mb-4">
+        Управление
+      </div>
+
+      <nav class="space-y-2">
+
+        <button class="nav-item active" data-tab="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="5" rx="1"/>
+            <rect x="13" y="10" width="8" height="11" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+          </svg>
+          Обзор
+        </button>
+
+        <button class="nav-item" data-tab="services">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 5h16M4 12h16M4 19h16"/>
+            <circle cx="8" cy="5" r="2" fill="#102344"/>
+            <circle cx="16" cy="12" r="2" fill="#102344"/>
+            <circle cx="10" cy="19" r="2" fill="#102344"/>
+          </svg>
+          Услуги и цены
+          <span id="servicesBadge" class="ml-auto text-[10px] bg-white/10 px-2 py-1 rounded">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="doctors">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+          </svg>
+          Наши врачи
+          <span id="doctorsBadge" class="ml-auto text-[10px] bg-white/10 px-2 py-1 rounded">0</span>
+        </button>
+
+      </nav>
+
+
+      <div class="text-[10px] uppercase tracking-[.2em] text-slate-500 font-semibold px-3 mb-4 mt-12">
+        Сайт
+      </div>
+
+      <a href="index.html" target="_blank" class="nav-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M14 3h7v7M10 14L21 3"/>
+          <path d="M19 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h7"/>
+        </svg>
+        Открыть сайт
+      </a>
+
+    </div>
+
+
+    <!-- Sidebar bottom -->
+
+    <div class="px-5 py-5 border-t border-white/10">
+
+      <div class="flex items-center gap-3 px-3">
+
+        <div class="w-9 h-9 rounded-full bg-sky-500/20 text-cyan-300 flex items-center justify-center text-sm font-bold">
+          A
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-white">Администратор</div>
+          <div class="text-[10px] text-slate-500 mt-1">WHITE Dental Clinic</div>
+        </div>
+
+      </div>
+
+      <div class="mt-5 text-[9px] text-slate-600 px-3">
+        Admin Panel · Version 1.0
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- Mobile overlay -->
+
+  <div id="mobileOverlay" class="mobile-overlay"></div>
+
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main class="main-content">
+
+
+    <!-- HEADER -->
+
+    <header class="h-[75px] bg-white border-b border-slate-100 flex items-center justify-between px-5 md:px-10 sticky top-0 z-30">
+
+      <div class="flex items-center gap-4">
+
+        <button id="menuToggle" class="lg:hidden p-2 text-medical-blue" aria-label="Открыть меню">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+
+        <div>
+          <div class="text-sm font-semibold text-medical-dark">
+            Панель управления
+          </div>
+          <div class="text-[10px] text-slate-400 mt-1">
+            WHITE Dental Clinic
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="flex items-center gap-3">
+
+        <div class="hidden sm:flex items-center gap-2 text-[10px] text-emerald-600 bg-emerald-50 px-3 py-2 rounded-full">
+          <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+          LocalStorage активен
+        </div>
+
+        <a href="index.html" target="_blank" class="primary-btn">
+          <span>Перейти на сайт ↗</span>
+        </a>
+
+      </div>
+
+    </header>
+
+
+    <!-- CONTENT WRAPPER -->
+
+    <div class="p-5 md:p-10 max-w-[1500px] mx-auto">
+
+
+      <!-- =====================================
+           DASHBOARD
+      ====================================== -->
+
+      <section id="dashboard" class="tab-section active">
+
+        <div class="mb-9">
+
+          <div class="text-[11px] uppercase tracking-[.2em] font-bold text-sky-500 mb-3">
+            Рабочее пространство
+          </div>
+
+          <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-medical-dark">
+            Добро пожаловать!
+          </h1>
+
+          <p class="text-xs text-slate-400 mt-3">
+            Здесь вы можете управлять содержимым сайта клиники.
+          </p>
+
+        </div>
+
+
+        <!-- Statistics -->
+
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-9">
+
+          <div class="stat-card">
+
+            <div class="flex items-center justify-between">
+
+              <div class="text-xs text-slate-400">Услуг в прайсе</div>
+
+              <div class="w-10 h-10 bg-sky-50 text-sky-500 rounded-lg flex items-center justify-center">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 5h16M4 12h16M4 19h16"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <div id="statServices" class="text-3xl font-bold text-medical-dark mt-5">0</div>
+
+            <div class="text-[10px] text-slate-400 mt-2">Активные позиции</div>
+
+          </div>
+
+
+          <div class="stat-card">
+
+            <div class="flex items-center justify-between">
+
+              <div class="text-xs text-slate-400">Специалистов</div>
+
+              <div class="w-10 h-10 bg-cyan-50 text-cyan-600 rounded-lg flex items-center justify-center">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <div id="statDoctors" class="text-3xl font-bold text-medical-dark mt-5">0</div>
+
+            <div class="text-[10px] text-slate-400 mt-2">Врачи клиники</div>
+
+          </div>
+
+
+          <div class="stat-card">
+
+            <div class="flex items-center justify-between">
+
+              <div class="text-xs text-slate-400">Хранилище</div>
+
+              <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M3 5v7c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
+                  <path d="M3 12v7c0 1.7 4 3 9 3s9-1.3 9-3v-7"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <div class="text-2xl font-bold text-emerald-600 mt-5">Активно</div>
+
+            <div class="text-[10px] text-slate-400 mt-2">Данные браузера</div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Quick actions -->
+
+        <div class="content-card p-6 md:p-8 mb-8">
+
+          <h2 class="text-base font-semibold text-medical-dark mb-2">
+            Быстрые действия
+          </h2>
+
+          <p class="text-xs text-slate-400 mb-7">
+            Выберите, что хотите изменить на сайте.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-5">
+
+            <button onclick="switchTab('services')" class="text-left border border-slate-100 rounded-lg p-6 hover:border-sky-300 hover:bg-sky-50/30 transition">
+
+              <div class="w-11 h-11 bg-sky-50 text-sky-600 rounded-lg flex items-center justify-center mb-5">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </div>
+
+              <h3 class="font-semibold text-sm text-medical-dark">
+                Управление ценами
+              </h3>
+
+              <p class="text-xs text-slate-400 mt-2">
+                Добавляйте услуги, меняйте стоимость и удаляйте позиции.
+              </p>
+
+              <div class="text-xs text-sky-600 font-semibold mt-5">
+                Перейти к прайсу →
+              </div>
+
+            </button>
+
+
+            <button onclick="switchTab('doctors')" class="text-left border border-slate-100 rounded-lg p-6 hover:border-sky-300 hover:bg-sky-50/30 transition">
+
+              <div class="w-11 h-11 bg-cyan-50 text-cyan-600 rounded-lg flex items-center justify-center mb-5">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+              </div>
+
+              <h3 class="font-semibold text-sm text-medical-dark">
+                Управление врачами
+              </h3>
+
+              <p class="text-xs text-slate-400 mt-2">
+                Обновляйте информацию о специалистах клиники.
+              </p>
+
+              <div class="text-xs text-sky-600 font-semibold mt-5">
+                Перейти к врачам →
+              </div>
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Information -->
+
+        <div class="bg-blue-50 border border-blue-100 rounded-lg p-5 flex gap-4">
+
+          <div class="text-sky-500 text-xl">ⓘ</div>
+
+          <div>
+            <div class="text-xs font-semibold text-medical-dark mb-2">
+              Как работает панель?
+            </div>
+
+            <p class="text-xs leading-6 text-slate-500">
+              Все изменения сохраняются в LocalStorage браузера.
+              Чтобы увидеть результат, откройте главную страницу сайта.
+              Для синхронизации оба файла должны работать на одном домене
+              и в одном браузере.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           SERVICES
+      ====================================== -->
+
+      <section id="services" class="tab-section">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9">
+
+          <div>
+            <div class="text-[11px] uppercase tracking-[.2em] font-bold text-sky-500 mb-3">
+              Прайс-лист
+            </div>
+
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-medical-dark">
+              Услуги и цены
+            </h1>
+
+            <p class="text-xs text-slate-400 mt-3">
+              Управление стоимостью услуг клиники.
+            </p>
+          </div>
+
+          <button onclick="openServiceModal()" class="primary-btn">
+            <span class="text-lg leading-none">+</span>
+            Добавить услугу
+          </button>
+
+        </div>
+
+
+        <!-- Services table -->
+
+        <div class="content-card overflow-hidden">
+
+          <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+
+            <h2 class="text-sm font-semibold text-medical-dark">
+              Все услуги
+            </h2>
+
+            <span id="servicesCount" class="text-[10px] text-slate-400">
+              0 позиций
+            </span>
+
+          </div>
+
+
+          <div class="overflow-x-auto">
+
+            <table class="w-full text-left min-w-[600px]">
+
+              <thead class="bg-slate-50">
+
+                <tr class="text-[10px] uppercase tracking-wider text-slate-400">
+
+                  <th class="px-6 py-4 font-semibold">Название услуги</th>
+
+                  <th class="px-6 py-4 font-semibold">Стоимость</th>
+
+                  <th class="px-6 py-4 font-semibold text-right">Действия</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="servicesTable">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div id="servicesEmpty" class="empty-state hidden">
+            <div class="text-3xl mb-3">◇</div>
+            <p>Услуги пока не добавлены.</p>
+            <p class="text-[11px] mt-2">Нажмите «Добавить услугу», чтобы создать первую позицию.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           DOCTORS
+      ====================================== -->
+
+      <section id="doctors" class="tab-section">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9">
+
+          <div>
+            <div class="text-[11px] uppercase tracking-[.2em] font-bold text-sky-500 mb-3">
+              Специалисты
+            </div>
+
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-medical-dark">
+              Наши врачи
+            </h1>
+
+            <p class="text-xs text-slate-400 mt-3">
+              Управление карточками специалистов.
+            </p>
+          </div>
+
+          <button onclick="openDoctorModal()" class="primary-btn">
+            <span class="text-lg leading-none">+</span>
+            Добавить врача
+          </button>
+
+        </div>
+
+
+        <!-- Doctors table -->
+
+        <div class="content-card overflow-hidden">
+
+          <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+
+            <h2 class="text-sm font-semibold text-medical-dark">
+              Команда клиники
+            </h2>
+
+            <span id="doctorsCount" class="text-[10px] text-slate-400">
+              0 специалистов
+            </span>
+
+          </div>
+
+
+          <div class="overflow-x-auto">
+
+            <table class="w-full text-left min-w-[750px]">
+
+              <thead class="bg-slate-50">
+
+                <tr class="text-[10px] uppercase tracking-wider text-slate-400">
+
+                  <th class="px-6 py-4 font-semibold">Врач</th>
+
+                  <th class="px-6 py-4 font-semibold">Специализация</th>
+
+                  <th class="px-6 py-4 font-semibold">Опыт</th>
+
+                  <th class="px-6 py-4 font-semibold text-right">Действия</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="doctorsTable">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div id="doctorsEmpty" class="empty-state hidden">
+            <div class="text-3xl mb-3">◇</div>
+            <p>Врачи пока не добавлены.</p>
+            <p class="text-[11px] mt-2">Нажмите «Добавить врача», чтобы создать карточку.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer class="pt-10 pb-5 text-center text-[10px] text-slate-400">
+        WHITE Dental Clinic · Admin Panel · 2026
+      </footer>
+
+    </div>
+
+  </main>
+
+
+  <!-- =====================================
+       SERVICE MODAL
+  ====================================== -->
+
+  <div id="serviceModal" class="modal">
+
+    <div class="modal-content">
+
+      <div class="flex items-start justify-between mb-7">
+
+        <div>
+          <div class="text-[10px] uppercase tracking-[.2em] text-sky-500 font-bold mb-2">
+            Управление прайсом
+          </div>
+
+          <h2 id="serviceModalTitle" class="text-xl font-bold text-medical-dark">
+            Добавить услугу
+          </h2>
+        </div>
+
+        <button onclick="closeModal('serviceModal')" class="text-slate-400 hover:text-red-500 text-2xl" aria-label="Закрыть">
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="serviceForm" class="space-y-5">
+
+        <input type="hidden" id="serviceEditIndex" value="-1">
+
+        <div>
+
+          <label for="serviceName" class="block text-xs font-semibold text-slate-600 mb-2">
+            Название услуги
+          </label>
+
+          <input
+            id="serviceName"
+            type="text"
+            class="admin-input"
+            placeholder="Например, Лечение кариеса"
+            required
+            maxlength="100"
+          >
+
+        </div>
+
+
+        <div>
+
+          <label for="servicePrice" class="block text-xs font-semibold text-slate-600 mb-2">
+            Стоимость
+          </label>
+
+          <input
+            id="servicePrice"
+            type="text"
+            class="admin-input"
+            placeholder="Например, от 5 000 ₽"
+            required
+            maxlength="50"
+          >
+
+        </div>
+
+
+        <div>
+          <label for="serviceDescription" class="block text-xs font-semibold text-slate-600 mb-2">Описание услуги</label>
+          <textarea id="serviceDescription" class="admin-input" rows="3" placeholder="Краткое описание услуги" maxlength="500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-2">Изображение услуги</label>
+          <div id="serviceUploadZone" class="upload-zone" data-upload-zone="service">
+            <div class="flex items-center gap-4">
+              <img id="serviceImagePreview" class="upload-preview" alt="Предпросмотр услуги" hidden>
+              <div id="serviceImageFallback" class="upload-preview-fallback" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="58" height="58" fill="none"><path d="M12 48h40M17 42l8-10 7 7 8-13 9 16" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="20" r="5" fill="#BAE6FD"/><path d="M10 10h44v44H10z" stroke="#7DD3FC" stroke-width="2"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold text-slate-700">Добавьте изображение услуги</p>
+                <p class="text-[10px] text-slate-400 mt-1">Выберите файл, перетащите его или вставьте из буфера (Ctrl+V / Cmd+V).</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <button type="button" id="serviceChooseFile" class="secondary-btn">Выбрать файл</button>
+                  <button type="button" id="serviceClearImage" class="text-[11px] font-semibold text-red-500 hover:text-red-700">Очистить фото</button>
+                </div>
+              </div>
+            </div>
+            <input id="serviceImageFile" type="file" accept="image/*" class="hidden">
+            <input id="serviceImage" type="text" class="admin-input mt-3" placeholder="URL или путь к изображению (https://... или images/service.jpg)">
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-3">
+
+          <button type="button" onclick="closeModal('serviceModal')" class="secondary-btn flex-1">
+            Отмена
+          </button>
+
+          <button type="submit" class="primary-btn flex-1">
+            Сохранить
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       DOCTOR MODAL
+  ====================================== -->
+
+  <div id="doctorModal" class="modal">
+
+    <div class="modal-content">
+
+      <div class="flex items-start justify-between mb-7">
+
+        <div>
+          <div class="text-[10px] uppercase tracking-[.2em] text-sky-500 font-bold mb-2">
+            Управление командой
+          </div>
+
+          <h2 id="doctorModalTitle" class="text-xl font-bold text-medical-dark">
+            Добавить врача
+          </h2>
+        </div>
+
+        <button onclick="closeModal('doctorModal')" class="text-slate-400 hover:text-red-500 text-2xl" aria-label="Закрыть">
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="doctorForm" class="space-y-5">
+
+        <input type="hidden" id="doctorEditIndex" value="-1">
+
+
+        <div>
+
+          <label for="doctorName" class="block text-xs font-semibold text-slate-600 mb-2">
+            Имя и фамилия
+          </label>
+
+          <input
+            id="doctorName"
+            type="text"
+            class="admin-input"
+            placeholder="Александр Иванов"
+            required
+            maxlength="100"
+          >
+
+        </div>
+
+
+        <div>
+
+          <label for="doctorSpecialization" class="block text-xs font-semibold text-slate-600 mb-2">
+            Специализация
+          </label>
+
+          <input
+            id="doctorSpecialization"
+            type="text"
+            class="admin-input"
+            placeholder="Стоматолог-ортопед"
+            required
+            maxlength="150"
+          >
+
+        </div>
+
+
+        <div>
+
+          <label for="doctorExperience" class="block text-xs font-semibold text-slate-600 mb-2">
+            Опыт работы
+          </label>
+
+          <input
+            id="doctorExperience"
+            type="text"
+            class="admin-input"
+            placeholder="15 лет"
+            required
+            maxlength="50"
+          >
+
+        </div>
+
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-2">Фотография врача</label>
+          <div id="doctorUploadZone" class="upload-zone" data-upload-zone="doctor">
+            <div class="flex items-center gap-4">
+              <img id="doctorImagePreview" class="upload-preview" alt="Предпросмотр фотографии врача" hidden>
+              <div id="doctorImageFallback" class="upload-preview-fallback" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="58" height="58" fill="none"><circle cx="32" cy="21" r="11" fill="#BFDBFE"/><path d="M11 55c1-13 9-20 21-20s20 7 21 20" fill="#93C5FD"/><path d="M11 55c1-13 9-20 21-20s20 7 21 20" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold text-slate-700">Загрузите фотографию</p>
+                <p class="text-[10px] text-slate-400 mt-1">Выберите файл, перетащите в эту область или вставьте изображение через Ctrl+V / Cmd+V.</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <button type="button" id="doctorChooseFile" class="secondary-btn">Выбрать файл с устройства</button>
+                  <button type="button" id="doctorClearImage" class="text-[11px] font-semibold text-red-500 hover:text-red-700">Очистить фото</button>
+                </div>
+              </div>
+            </div>
+            <input id="doctorImageFile" type="file" accept="image/*" class="hidden">
+            <label for="doctorImage" class="block text-[10px] font-semibold text-slate-500 mt-4 mb-2">Или укажите ссылку / путь вручную</label>
+            <input id="doctorImage" type="text" class="admin-input" placeholder="https://... или images/doctor.jpg">
+            <p class="text-[10px] text-slate-400 mt-2">Изображение автоматически уменьшается перед сохранением.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-3">
+
+          <button type="button" onclick="closeModal('doctorModal')" class="secondary-btn flex-1">
+            Отмена
+          </button>
+
+          <button type="submit" class="primary-btn flex-1">
+            Сохранить
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       TOAST
+  ====================================== -->
+
+  <div id="toast" class="toast">
+    Изменения сохранены!
+  </div>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script>
+
+    /* =====================================
+       1. DEFAULT DATA
+       Must match index.html
+    ====================================== */
+
+    const DEFAULT_DOCTORS = [
+      {
+        name: 'Александр Иванов',
+        specialization: 'Главный врач, стоматолог-ортопед',
+        experience: '15 лет',
+        image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=85'
+      },
+      {
+        name: 'Елена Смирнова',
+        specialization: 'Стоматолог-терапевт',
+        experience: '10 лет',
+        image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=85'
+      },
+      {
+        name: 'Дмитрий Петров',
+        specialization: 'Стоматолог-хирург, имплантолог',
+        experience: '12 лет',
+        image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=85'
+      }
+    ];
+
+    const DEFAULT_PRICES = [
+      {
+        name: 'Лечение кариеса',
+        price: 'от 5 000 ₽'
+      },
+      {
+        name: 'Имплантация зуба',
+        price: 'от 35 000 ₽'
+      },
+      {
+        name: 'Профессиональное отбеливание',
+        price: 'от 18 000 ₽'
+      },
+      {
+        name: 'Профессиональная гигиена',
+        price: 'от 6 000 ₽'
+      },
+      {
+        name: 'Консультация специалиста',
+        price: 'от 1 500 ₽'
+      }
+    ];
+
+
+    /* =====================================
+       2. STATE
+    ====================================== */
+
+    let services = [];
+    let doctors = [];
+    const DOCTOR_PLACEHOLDER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#EAF4FF"/><circle cx="50" cy="36" r="17" fill="#BFDBFE"/><path d="M17 94c2-23 14-35 33-35s31 12 33 35" fill="#93C5FD"/><path d="M17 94c2-23 14-35 33-35s31 12 33 35" stroke="#3B82F6" stroke-width="2"/></svg>`);
+    let uploadValues = { doctor: '', service: '' };
+
+
+    /* =====================================
+       3. LOCALSTORAGE
+    ====================================== */
+
+    function loadData(key, fallback) {
+
+      try {
+
+        const stored = localStorage.getItem(key);
+
+        if (stored === null) {
+          return structuredClone(fallback);
+        }
+
+        const parsed = JSON.parse(stored);
+
+        if (!Array.isArray(parsed)) {
+          return structuredClone(fallback);
+        }
+
+        return parsed;
+
+      } catch (error) {
+
+        console.error('Ошибка чтения LocalStorage:', error);
+
+        return structuredClone(fallback);
+      }
+    }
+
+
+    function saveData(key, data) {
+
+      try {
+
+        localStorage.setItem(key, JSON.stringify(data));
+
+        return true;
+
+      } catch (error) {
+
+        console.error('Ошибка сохранения:', error);
+
+        showToast('Не удалось сохранить данные');
+
+        return false;
+      }
+    }
+
+
+    function normalizeService(service, index = 0) {
+      return {
+        id: service.id || `service-${index + 1}-${String(service.title || service.name || 'service').toLowerCase().replace(/[^a-z0-9а-я]+/gi, '-')}`,
+        title: service.title || service.name || 'Новая услуга',
+        description: service.description || '',
+        price: service.price || '',
+        image: service.image || ''
+      };
+    }
+
+    function loadAllData() {
+
+      const storedServices = loadData('clinic_services', null);
+      services = Array.isArray(storedServices) && storedServices.length
+        ? storedServices.map(normalizeService)
+        : loadData('clinic_prices', DEFAULT_PRICES).map((item, index) => normalizeService({
+            id: item.id || `service-${index + 1}`,
+            title: item.title || item.name,
+            description: item.description || '',
+            price: item.price,
+            image: item.image || ''
+          }));
+      doctors = loadData('clinic_doctors', DEFAULT_DOCTORS);
+
+      renderAll();
+    }
+
+
+    /* =====================================
+       4. HTML ESCAPING
+    ====================================== */
+
+    function escapeHTML(value) {
+
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+
+    function safeImageURL(value) {
+      const source = String(value || '').trim();
+      if (!source) return '';
+      // Allow compressed image data, absolute web URLs and relative local paths.
+      if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(source)) return escapeHTML(source);
+      try {
+        const url = new URL(source, window.location.href);
+        if (url.protocol === 'https:' || url.protocol === 'http:') return escapeHTML(source);
+      } catch (error) {}
+      return '';
+    }
+
+
+    /* =====================================
+       5. RENDER ALL
+    ====================================== */
+
+    function renderAll() {
+
+      renderServices();
+      renderDoctors();
+      renderStatistics();
+
+    }
+
+
+    /* =====================================
+       6. RENDER SERVICES
+    ====================================== */
+
+    function renderServices() {
+
+      const table = document.getElementById('servicesTable');
+      const empty = document.getElementById('servicesEmpty');
+
+      document.getElementById('servicesCount').textContent =
+        services.length + ' позиций';
+
+      document.getElementById('servicesBadge').textContent =
+        services.length;
+
+      if (!services.length) {
+
+        table.innerHTML = '';
+        empty.classList.remove('hidden');
+
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      table.innerHTML = services.map((service, index) => `
+
+        <tr class="table-row hover:bg-slate-50/70 transition">
+
+          <td class="px-6 py-5">
+
+            <div class="flex items-center gap-3">
+              ${service.image ? `<img src="${escapeHTML(service.image)}" onerror="this.style.display='none'" class="w-11 h-11 rounded-lg object-cover bg-slate-100" alt="">` : ''}
+              <div class="text-xs font-semibold text-medical-dark">
+                ${escapeHTML(service.title || service.name)}
+              </div>
+            </div>
+
+          </td>
+
+          <td class="px-6 py-5">
+
+            <div class="text-xs font-semibold text-sky-600">
+              ${escapeHTML(service.price)}
+            </div>
+
+          </td>
+
+          <td class="px-6 py-5">
+
+            <div class="flex items-center justify-end gap-4">
+
+              <button
+                onclick="editService(${index})"
+                class="text-xs font-semibold text-slate-400 hover:text-sky-600 transition"
+              >
+                Изменить
+              </button>
+
+              <button
+                onclick="deleteService(${index})"
+                class="text-xs font-semibold danger-btn"
+              >
+                Удалить
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      `).join('');
+
+    }
+
+
+    /* =====================================
+       7. RENDER DOCTORS
+    ====================================== */
+
+    function renderDoctors() {
+
+      const table = document.getElementById('doctorsTable');
+      const empty = document.getElementById('doctorsEmpty');
+
+      document.getElementById('doctorsCount').textContent =
+        doctors.length + ' специалистов';
+
+      document.getElementById('doctorsBadge').textContent =
+        doctors.length;
+
+      if (!doctors.length) {
+
+        table.innerHTML = '';
+        empty.classList.remove('hidden');
+
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      table.innerHTML = doctors.map((doctor, index) => {
+
+        const image = safeImageURL(Object.prototype.hasOwnProperty.call(doctor, 'photo') ? doctor.photo : (doctor.image || '')); 
+
+        return `
+
+          <tr class="table-row hover:bg-slate-50/70 transition">
+
+            <td class="px-6 py-5">
+
+              <div class="flex items-center gap-3">
+
+                <img
+                  src="${image || DOCTOR_PLACEHOLDER}"
+                  class="avatar"
+                  alt=""
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src=DOCTOR_PLACEHOLDER"
+                >
+
+                <div class="text-xs font-semibold text-medical-dark">
+                  ${escapeHTML(doctor.name)}
+                </div>
+
+              </div>
+
+            </td>
+
+            <td class="px-6 py-5">
+
+              <div class="text-xs text-slate-500">
+                ${escapeHTML(doctor.specialization)}
+              </div>
+
+            </td>
+
+            <td class="px-6 py-5">
+
+              <div class="text-xs font-semibold text-sky-600">
+                ${escapeHTML(doctor.experience)}
+              </div>
+
+            </td>
+
+            <td class="px-6 py-5">
+
+              <div class="flex items-center justify-end gap-4">
+
+                <button
+                  onclick="editDoctor(${index})"
+                  class="text-xs font-semibold text-slate-400 hover:text-sky-600 transition"
+                >
+                  Изменить
+                </button>
+
+                <button
+                  onclick="deleteDoctor(${index})"
+                  class="text-xs font-semibold danger-btn"
+                >
+                  Удалить
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join('');
+
+    }
+
+
+    /* =====================================
+       8. STATISTICS
+    ====================================== */
+
+    function renderStatistics() {
+
+      document.getElementById('statServices').textContent =
+        services.length;
+
+      document.getElementById('statDoctors').textContent =
+        doctors.length;
+
+    }
+
+
+    /* =====================================
+       9. SERVICE MODAL
+    ====================================== */
+
+    function openServiceModal() {
+      document.getElementById('serviceForm').reset();
+      document.getElementById('serviceEditIndex').value = -1;
+      setUploadValue('service', '');
+      document.getElementById('serviceModalTitle').textContent = 'Добавить услугу';
+      document.getElementById('serviceModal').classList.add('open');
+      document.getElementById('serviceName').focus();
+    }
+
+    function editService(index) {
+      const service = services[index];
+      if (!service) return;
+      document.getElementById('serviceEditIndex').value = index;
+      document.getElementById('serviceName').value = service.title || service.name || '';
+      document.getElementById('servicePrice').value = service.price || '';
+      document.getElementById('serviceDescription').value = service.description || '';
+      setUploadValue('service', service.image || '');
+      document.getElementById('serviceModalTitle').textContent = 'Редактировать услугу';
+      document.getElementById('serviceModal').classList.add('open');
+      document.getElementById('serviceName').focus();
+    }
+
+    document.getElementById('serviceForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const index = Number(document.getElementById('serviceEditIndex').value);
+      const title = document.getElementById('serviceName').value.trim();
+      const price = document.getElementById('servicePrice').value.trim();
+      const description = document.getElementById('serviceDescription').value.trim();
+      if (!title || !price || title.length > 100 || price.length > 50 || description.length > 500) return;
+      const previous = index >= 0 ? services[index] : null;
+      const service = {
+        id: previous?.id || `service-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        title, description, price, image: uploadValues.service || ''
+      };
+      if (index >= 0 && index < services.length) services[index] = service;
+      else services.push(service);
+      if (!saveData('clinic_services', services)) return;
+      // Keep the legacy price key in sync for older versions of the homepage.
+      if (!saveData('clinic_prices', services.map(item => ({ name: item.title, title: item.title, description: item.description, price: item.price, image: item.image, id: item.id })))) return;
+      renderAll();
+      closeModal('serviceModal');
+      showToast(index >= 0 ? 'Услуга успешно обновлена' : 'Новая услуга добавлена');
+    });
+
+
+    /* =====================================
+       10. DELETE SERVICE
+    ====================================== */
+
+    function deleteService(index) {
+
+      if (!services[index]) return;
+
+      const confirmed = confirm(
+        `Удалить услугу «${services[index].title || services[index].name}»?`
+      );
+
+      if (!confirmed) return;
+
+      const updated = [...services];
+
+      updated.splice(index, 1);
+
+      if (!saveData('clinic_services', updated)) return;
+      saveData('clinic_prices', updated.map(item => ({ name: item.title || item.name, title: item.title || item.name, description: item.description || '', price: item.price, image: item.image || '', id: item.id })));
+
+      services = updated;
+
+      renderAll();
+
+      showToast('Услуга удалена');
+    }
+
+
+    /* =====================================
+       11. DOCTOR MODAL
+    ====================================== */
+
+    function openDoctorModal() {
+      document.getElementById('doctorForm').reset();
+      document.getElementById('doctorEditIndex').value = -1;
+      setUploadValue('doctor', '');
+      document.getElementById('doctorModalTitle').textContent = 'Добавить врача';
+      document.getElementById('doctorModal').classList.add('open');
+      document.getElementById('doctorName').focus();
+    }
+
+    function editDoctor(index) {
+      const doctor = doctors[index];
+      if (!doctor) return;
+      document.getElementById('doctorEditIndex').value = index;
+      document.getElementById('doctorName').value = doctor.name || '';
+      document.getElementById('doctorSpecialization').value = doctor.specialization || '';
+      document.getElementById('doctorExperience').value = doctor.experience || '';
+      setUploadValue('doctor', Object.prototype.hasOwnProperty.call(doctor, 'photo') ? (doctor.photo || '') : (doctor.image || ''));
+      document.getElementById('doctorModalTitle').textContent = 'Редактировать врача';
+      document.getElementById('doctorModal').classList.add('open');
+      document.getElementById('doctorName').focus();
+    }
+
+    document.getElementById('doctorForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const index = Number(document.getElementById('doctorEditIndex').value);
+      const name = document.getElementById('doctorName').value.trim();
+      const specialization = document.getElementById('doctorSpecialization').value.trim();
+      const experience = document.getElementById('doctorExperience').value.trim();
+      if (!name || !specialization || !experience || name.length > 100 || specialization.length > 150 || experience.length > 50) return;
+      const doctor = { name, specialization, experience, photo: uploadValues.doctor || '' };
+      if (index >= 0 && index < doctors.length) doctors[index] = doctor;
+      else doctors.push(doctor);
+      if (!saveData('clinic_doctors', doctors)) return;
+      renderAll();
+      closeModal('doctorModal');
+      showToast(index >= 0 ? 'Данные врача обновлены' : 'Новый врач добавлен');
+    });
+
+
+    /* =====================================
+       12. DELETE DOCTOR
+    ====================================== */
+
+    function deleteDoctor(index) {
+
+      if (!doctors[index]) return;
+
+      const confirmed = confirm(
+        `Удалить врача «${doctors[index].name}»?`
+      );
+
+      if (!confirmed) return;
+
+      const updated = [...doctors];
+
+      updated.splice(index, 1);
+
+      if (!saveData('clinic_doctors', updated)) {
+        return;
+      }
+
+      doctors = updated;
+
+      renderAll();
+
+      showToast('Врач удалён');
+    }
+
+
+    /* =====================================
+       IMAGE UPLOAD: FILE / PASTE / DRAG & DROP / URL
+    ====================================== */
+
+    function setUploadValue(kind, value) {
+      uploadValues[kind] = value || '';
+      const input = document.getElementById(kind + 'Image');
+      const preview = document.getElementById(kind + 'ImagePreview');
+      const fallback = document.getElementById(kind + 'ImageFallback');
+      if (input) input.value = uploadValues[kind];
+      if (!preview || !fallback) return;
+      if (!uploadValues[kind]) {
+        preview.hidden = true;
+        preview.removeAttribute('src');
+        fallback.hidden = false;
+        return;
+      }
+      preview.onload = () => { preview.hidden = false; fallback.hidden = true; };
+      preview.onerror = () => { preview.hidden = true; fallback.hidden = false; };
+      preview.src = uploadValues[kind];
+    }
+
+    function compressImageFile(file, kind) {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        showToast('Пожалуйста, выберите файл изображения');
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Файл слишком большой. Максимум — 15 МБ');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => showToast('Не удалось прочитать изображение');
+      reader.onload = () => {
+        const image = new Image();
+        image.onerror = () => showToast('Файл не удалось распознать как изображение');
+        image.onload = () => {
+          const maxSide = 500;
+          const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const context = canvas.getContext('2d');
+          if (!context) { showToast('Браузер не поддерживает обработку изображения'); return; }
+          context.fillStyle = '#FFFFFF';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          try {
+            setUploadValue(kind, canvas.toDataURL('image/jpeg', 0.8));
+            showToast('Изображение загружено');
+          } catch (error) {
+            showToast('Не удалось обработать изображение');
+          }
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    ['doctor', 'service'].forEach(kind => {
+      const zone = document.getElementById(kind + 'UploadZone');
+      const fileInput = document.getElementById(kind + 'ImageFile');
+      const chooseButton = document.getElementById(kind + 'ChooseFile');
+      const clearButton = document.getElementById(kind + 'ClearImage');
+      const manualInput = document.getElementById(kind + 'Image');
+      chooseButton.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', event => {
+        const file = event.target.files && event.target.files[0];
+        if (file) compressImageFile(file, kind);
+        event.target.value = '';
+      });
+      manualInput.addEventListener('input', () => setUploadValue(kind, manualInput.value.trim()));
+      clearButton.addEventListener('click', () => {
+        setUploadValue(kind, '');
+        fileInput.value = '';
+      });
+      ['dragenter', 'dragover'].forEach(type => zone.addEventListener(type, event => {
+        event.preventDefault(); event.stopPropagation(); zone.classList.add('is-dragover');
+      }));
+      ['dragleave', 'drop'].forEach(type => zone.addEventListener(type, event => {
+        event.preventDefault(); event.stopPropagation(); zone.classList.remove('is-dragover');
+      }));
+      zone.addEventListener('drop', event => {
+        const files = event.dataTransfer?.files;
+        const file = files && Array.from(files).find(item => item.type.startsWith('image/'));
+        if (file) compressImageFile(file, kind);
+        else showToast('Перетащите файл изображения');
+      });
+    });
+
+    document.addEventListener('paste', event => {
+      const doctorOpen = document.getElementById('doctorModal').classList.contains('open');
+      const serviceOpen = document.getElementById('serviceModal').classList.contains('open');
+      const kind = doctorOpen ? 'doctor' : (serviceOpen ? 'service' : null);
+      if (!kind) return;
+      const items = Array.from(event.clipboardData?.items || []);
+      const imageItem = items.find(item => item.type && item.type.startsWith('image/'));
+      const file = imageItem?.getAsFile() || Array.from(event.clipboardData?.files || []).find(item => item.type.startsWith('image/'));
+      if (file) {
+        event.preventDefault();
+        compressImageFile(file, kind);
+      }
+    });
+
+
+        /* =====================================
+       13. MODAL CONTROL
+    ====================================== */
+
+    function closeModal(id) {
+
+      document.getElementById(id).classList.remove('open');
+
+    }
+
+
+    document.querySelectorAll('.modal').forEach(modal => {
+
+      modal.addEventListener('click', event => {
+
+        if (event.target === modal) {
+          modal.classList.remove('open');
+        }
+
+      });
+
+    });
+
+
+    document.addEventListener('keydown', event => {
+
+      if (event.key === 'Escape') {
+
+        document.querySelectorAll('.modal.open').forEach(modal => {
+          modal.classList.remove('open');
+        });
+
+      }
+
+    });
+
+
+    /* =====================================
+       14. TABS NAVIGATION
+    ====================================== */
+
+    function switchTab(tabName) {
+
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      document.querySelectorAll('.nav-item[data-tab]').forEach(button => {
+        button.classList.remove('active');
+      });
+
+      const target = document.getElementById(tabName);
+
+      if (!target) return;
+
+      target.classList.add('active');
+
+      const navButton = document.querySelector(
+        `.nav-item[data-tab="${tabName}"]`
+      );
+
+      if (navButton) {
+        navButton.classList.add('active');
+      }
+
+      closeSidebar();
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+    }
+
+
+    document.querySelectorAll('.nav-item[data-tab]').forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        switchTab(button.dataset.tab);
+
+      });
+
+    });
+
+
+    /* =====================================
+       15. MOBILE SIDEBAR
+    ====================================== */
+
+    const sidebar = document.getElementById('sidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+
+      sidebar.classList.toggle('open');
+      mobileOverlay.classList.toggle('show');
+
+    });
+
+
+    function closeSidebar() {
+
+      sidebar.classList.remove('open');
+      mobileOverlay.classList.remove('show');
+
+    }
+
+
+    mobileOverlay.addEventListener('click', closeSidebar);
+
+
+    /* =====================================
+       16. TOAST NOTIFICATIONS
+    ====================================== */
+
+    let toastTimer;
+
+    function showToast(message) {
+
+      const toast = document.getElementById('toast');
+
+      toast.textContent = message;
+
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+
+        toast.classList.remove('show');
+
+      }, 3000);
+
+    }
+
+
+    /* =====================================
+       17. CROSS-TAB SYNCHRONIZATION
+    ====================================== */
+
+    window.addEventListener('storage', event => {
+
+      if (
+        event.key === 'clinic_prices' ||
+        event.key === 'clinic_services' ||
+        event.key === 'clinic_doctors' ||
+        event.key === null
+      ) {
+
+        loadAllData();
+
+        showToast('Данные обновлены в другом окне');
+
+      }
+
+    });
+
+
+    /* =====================================
+       18. INITIALIZATION
+    ====================================== */
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      loadAllData();
+
+    });
+
+  </script>
+
+</body>
+</html>

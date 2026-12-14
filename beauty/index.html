@@ -219,6 +219,56 @@
     @media (max-width: 640px) {
       .service-row:hover { padding-left: .75rem; padding-right: .75rem; }
     }
+    /* Узкие экраны: сохраняем журнальную композицию без горизонтального сдвига */
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+    img { display: block; max-width: 100%; }
+    #reviewSlider { touch-action: pan-y; }
+    #reviewTrack { min-width: 0; }
+    #reviewTrack > * { overflow-wrap: anywhere; }
+    .service-row, .service-row > * { min-width: 0; }
+    .line-field, #clientService { min-width: 0; max-width: 100%; }
+    #clientService { padding-right: 2rem; }
+    #clientService option { color: #292A27; background: #FBF9F4; font-family: Inter, sans-serif; }
+    .hero-photo > div.relative { background-color: #E8D8D2; }
+
+    @media (max-width: 640px) {
+      html, body { overflow-x: clip; }
+      .hero-orbit, #contacts > .absolute, #services + section > .absolute { display: none; }
+      .aurora-layer { display: none; }
+      #home .relative.mx-auto.grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2.5rem; padding-bottom: 4rem; }
+      #home h1 { max-width: 100%; font-size: clamp(3rem, 13.2vw, 4.1rem); line-height: .94; overflow-wrap: anywhere; word-break: normal; }
+      #home .hero-photo { width: min(100%, 430px); max-width: 100%; margin-inline: auto; }
+      #home .hero-photo > div.relative { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+      #home .hero-photo > div.relative > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #home .hero-photo > .absolute.-bottom-7 { left: .5rem; bottom: -.9rem; max-width: calc(100% - 1rem); padding: .85rem 1rem; }
+      #home .hero-photo > .absolute.-bottom-7 .editorial { font-size: 1.65rem; }
+      #home .reveal.delay-3 { margin-top: 2.5rem; flex-wrap: wrap; }
+      #about img { width: 100%; height: auto; aspect-ratio: 4 / 5; min-height: 0; object-fit: cover; }
+      #about .reveal.relative { max-width: calc(100% - .75rem); }
+      #about .reveal.relative > span { left: -.25rem; max-width: calc(100% - .5rem); padding: .7rem .8rem; font-size: 1rem; }
+      #services .service-row { grid-template-columns: 2.35rem minmax(0, 1fr); column-gap: .7rem; row-gap: .35rem; padding: 1.15rem .25rem; align-items: start; }
+      #services .service-number { grid-column: 1; grid-row: 1 / span 2; font-size: 1.65rem; line-height: 1.15; }
+      #services .service-name { grid-column: 2; grid-row: 1; font-size: clamp(1.65rem, 7.2vw, 2.15rem); line-height: 1.05; overflow-wrap: anywhere; }
+      #services .service-row > span:last-child { grid-column: 2; grid-row: 2; justify-self: start; margin-top: .2rem; font-size: .72rem; }
+      #services .service-row:hover, #services .service-row.visible:hover { padding-left: .25rem; padding-right: .25rem; }
+      #services .service-name { transform: none !important; }
+      #reviews .review-slide { padding-inline: .35rem; }
+      #reviews .review-slide > .editorial { font-size: clamp(1.55rem, 7vw, 2.05rem); line-height: 1.2; overflow-wrap: anywhere; }
+      #reviews #reviewSlider { padding-block: 2.25rem; }
+      #reviews #reviewSlider > div:last-child { gap: 1rem; }
+      #reviews #reviewPrev, #reviews #reviewNext { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; }
+      #contacts { padding-top: 4rem; padding-bottom: 4rem; }
+      #contacts > .relative.mx-auto.grid { gap: 3rem; }
+      #contacts h2 { font-size: clamp(2.8rem, 12vw, 3.7rem); overflow-wrap: anywhere; }
+      #contacts .reveal.delay-1 { min-width: 0; padding: 1.25rem; }
+      #contacts input, #contacts select, #contacts textarea { font-size: 16px !important; line-height: 1.4; }
+      #clientService { width: 100%; padding-right: 2rem; font-size: 16px !important; }
+      #contacts .relative > svg { right: .1rem; top: auto; bottom: 1.15rem; transform: none; }
+      #contacts .flex.flex-wrap a, footer a, footer p { overflow-wrap: anywhere; word-break: break-word; }
+      #contacts .flex.flex-wrap { gap: 1.1rem; }
+      footer .mx-auto { min-width: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -441,7 +491,7 @@
           <div class="mt-14 space-y-9">
             <div>
               <p class="eyebrow mb-3 text-[8px] font-semibold uppercase text-white/50">Студия</p>
-              <p class="text-[12px] leading-6">[Улица, дом, город]<br><span class="text-[10px] text-white/55">Точный адрес сообщу при записи</span></p>
+              <p class="text-[12px] leading-6">Адрес уточняйте при записи</p>
             </div>
             <div>
               <p class="eyebrow mb-4 text-[8px] font-semibold uppercase text-white/50">Связаться напрямую</p>
@@ -449,7 +499,6 @@
                 <a href="https://t.me/your_username" target="_blank" rel="noopener noreferrer" class="editorial-link">Telegram</a>
                 <a href="https://wa.me/79990000000" target="_blank" rel="noopener noreferrer" class="editorial-link">WhatsApp</a>
               </div>
-              <p class="mt-4 text-[9px] text-white/45">Замените ссылки на свои контакты перед публикацией.</p>
             </div>
           </div>
         </div>
@@ -469,16 +518,16 @@
             </div>
             <div class="relative">
               <label for="clientService" class="form-label">Выберите услугу</label>
-              <select id="clientService" name="service" class="line-field pr-8 text-[12px] text-muted">
-                <option value="" selected disabled>Что вас интересует?</option>
-                <option>Стрижка и форма</option>
-                <option>Окрашивание</option>
-                <option>Сложный цвет</option>
-                <option>Уход и восстановление</option>
-                <option>Укладка</option>
-                <option>Нужна консультация</option>
+              <select id="clientService" name="service" class="appearance-none bg-transparent border-0 border-b border-gray-300 focus:ring-0 focus:border-graphite hover:border-graphite text-gray-700 py-3 px-0 text-lg w-full cursor-pointer transition-colors font-sans rounded-none outline-none">
+                <option value="" selected disabled class="bg-paper text-graphite">Что вас интересует?</option>
+                <option class="bg-paper text-graphite">Стрижка и форма</option>
+                <option class="bg-paper text-graphite">Окрашивание</option>
+                <option class="bg-paper text-graphite">Сложный цвет</option>
+                <option class="bg-paper text-graphite">Уход и восстановление</option>
+                <option class="bg-paper text-graphite">Укладка</option>
+                <option class="bg-paper text-graphite">Нужна консультация</option>
               </select>
-              <svg class="pointer-events-none absolute bottom-4 right-0" width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.1"/></svg>
+              <svg class="absolute right-0 bottom-4 pointer-events-none text-graphite" width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.1"/></svg>
             </div>
             <button type="button" class="premium-button group inline-flex w-full items-center justify-between border border-graphite bg-graphite px-6 py-5 text-[9px] font-semibold uppercase tracking-[.2em] text-paper transition hover:bg-transparent hover:text-graphite">
               Отправить заявку
@@ -566,6 +615,26 @@
       stopAuto();
       if (!reduceMotion) autoTimer = window.setInterval(() => showReview(activeReview + 1), 5500);
     }
+
+    // Touch swipe support for mobile devices
+    let touchStartX = 0;
+    let touchStartY = 0;
+    slider.addEventListener('touchstart', event => {
+      if (!event.changedTouches.length) return;
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+      stopAuto();
+    }, { passive: true });
+    slider.addEventListener('touchend', event => {
+      if (!event.changedTouches.length) return;
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      const deltaY = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+        showReview(activeReview + (deltaX < 0 ? 1 : -1));
+      }
+      startAuto();
+    }, { passive: true });
+    slider.addEventListener('touchcancel', startAuto, { passive: true });
 
     previous.addEventListener('click', () => { showReview(activeReview - 1); startAuto(); });
     next.addEventListener('click', () => { showReview(activeReview + 1); startAuto(); });

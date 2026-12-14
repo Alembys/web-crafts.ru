@@ -914,10 +914,9 @@
           <div class="rounded-xl overflow-hidden h-64">
             <img
               src="dental-smile.jpg"
-              class="w-full h-full object-cover object-center rounded-2xl shadow-[0_24px_60px_rgba(30,58,138,0.16)]"
-              alt="Эстетичная здоровая улыбка на мягком голубом фоне"
+              class="w-full h-full object-cover object-center rounded-2xl shadow-[0_18px_45px_rgba(15,45,75,0.16)]"
+              alt="Эстетичная улыбка в современной стоматологии"
               loading="lazy"
-              onerror="this.onerror=null; this.style.opacity='0'; this.parentElement.classList.add('bg-gradient-to-br','from-sky-50','to-blue-100');"
             >
           </div>
 
@@ -1121,12 +1120,13 @@
             </div>
 
 
-            <div class="service-visual shrink-0 rounded-2xl shadow-[0_18px_42px_rgba(30,58,138,0.12)]">
+            <div class="service-visual shrink-0">
 
               <img
                 id="serviceImage"
                 src="dental-smile.jpg"
-                alt="Стоматологическая услуга"
+                class="object-cover object-center"
+                alt="Эстетичная стоматологическая фотография"
               >
 
             </div>
@@ -1519,9 +1519,17 @@
     </p>
 
 
-    <a href="#contacts" class="text-xs text-slate-300 hover:text-cyan-300 transition">
-      Записаться на приём ↑
-    </a>
+    <div class="flex flex-col sm:flex-row items-center gap-4">
+      <a href="admin.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs text-slate-300 hover:text-cyan-300 transition">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>
+        </svg>
+        Кабинет владельца (демо)
+      </a>
+      <a href="#contacts" class="text-xs text-slate-300 hover:text-cyan-300 transition">
+        Записаться на приём ↑
+      </a>
+    </div>
 
   </div>
 
@@ -1675,7 +1683,7 @@
     try {
 
       // Новая схема использует clinic_services. clinic_prices оставлен
-      // как fallback для совместимости со старой версией админ-панели.
+      // как fallback для совместимости с текущей версией админ-панели.
       const savedServices = localStorage.getItem('clinic_services');
       const savedPrices = localStorage.getItem('clinic_prices');
       const saved = savedServices !== null ? savedServices : savedPrices;
@@ -1691,34 +1699,32 @@
       }
 
       return parsed
-        .filter(service => service && typeof (service.name || service.title) === 'string')
+        .filter(service =>
+          service &&
+          typeof service.name === 'string' &&
+          typeof service.price === 'string'
+        )
         .map((service, index) => {
-          const serviceName = String(service.name || service.title).trim();
           const fallback = DEFAULT_SERVICES.find(item =>
-            item.name.toLowerCase() === serviceName.toLowerCase()
+            item.name.toLowerCase() === service.name.trim().toLowerCase()
           ) || DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
 
-          const rawImage = typeof service.image === 'string' && service.image.trim()
+          const storedImage = typeof service.image === 'string' && service.image.trim()
             ? service.image.trim()
             : (typeof service.photo === 'string' && service.photo.trim() ? service.photo.trim() : '');
 
-          // Убираем старую неудачную фотографию с крупным планом рта и инструментом,
-          // но сохраняем остальные изображения, загруженные администратором.
-          const isLegacyUnwantedImage = /photo-1609840114035-3c981b782dfe/i.test(rawImage);
-          const customImage = rawImage && !isLegacyUnwantedImage ? rawImage : '';
+          // Убираем старую фотографию с оранжевым инструментом,
+          // но сохраняем любые изображения, загруженные администратором.
+          const isLegacyUnwantedImage = /photo-1606811971618-4486d14f3f99/i.test(storedImage);
+          const customImage = isLegacyUnwantedImage ? '' : storedImage;
 
           return {
             ...fallback,
             ...service,
-            id: service.id ?? fallback.id,
-            name: serviceName,
-            title: service.title || serviceName,
             description: service.description || fallback.description,
-            price: String(service.price ?? fallback.price),
             image: customImage || fallback.image
           };
-        })
-        .filter(service => service.name && service.price);
+        });
 
     } catch (error) {
 
@@ -1729,6 +1735,7 @@
     }
 
   }
+
 
   /* =====================================
      7. 3D WHEEL ENGINE
@@ -1989,11 +1996,9 @@
       serviceImage.alt = service.name;
       serviceImage.onerror = () => {
         serviceImage.onerror = null;
-        // Если локальный dental-smile.jpg отсутствует, оставляем аккуратную
-        // голубую подложку вместо битой иконки браузера.
-        serviceImage.removeAttribute('src');
-        serviceImage.alt = `${service.name} — изображение временно недоступно`;
-        serviceImage.parentElement.classList.add('bg-gradient-to-br', 'from-sky-50', 'to-blue-100');
+        const fallbackIndex = DEFAULT_SERVICES.findIndex(item => item.name === service.name);
+        const fallbackImage = DEFAULT_SERVICES[fallbackIndex >= 0 ? fallbackIndex : activeIndex % DEFAULT_SERVICES.length].image;
+        if (serviceImage.src !== fallbackImage) serviceImage.src = fallbackImage;
       };
 
       detailsContent.classList.remove('is-changing');

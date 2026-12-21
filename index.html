@@ -274,16 +274,95 @@
       color: #94A3B8;
     }
 
-    /* MOBILE MENU */
+    /* MOBILE MENU — smooth full-screen glass panel */
 
     .mobile-menu {
-      display: none;
-      background: rgba(248,250,252,.98);
-      border-top: 1px solid #E2E8F0;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6rem 1.5rem 2rem;
+      gap: 0;
+      background: rgba(255,255,255,.97);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      border: 1px solid rgba(226,232,240,.9);
+      box-shadow: 0 24px 70px rgba(15,23,42,.16);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0,-12px,0);
+      transition: opacity 450ms cubic-bezier(.22,1,.36,1),
+                  transform 450ms cubic-bezier(.22,1,.36,1),
+                  visibility 0s linear 450ms;
+      will-change: opacity, transform;
     }
 
     .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0,0,0);
+      transition-delay: 0s;
+    }
+
+    .mobile-menu .mobile-menu-link {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.25rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid #E2E8F0;
+      color: #0F172A;
+      font-size: clamp(1.5rem, 5vw, 1.875rem);
+      line-height: 1.2;
+      font-weight: 650;
+      letter-spacing: -.035em;
+      opacity: 0;
+      transform: translate3d(0,12px,0);
+      transition: color 250ms ease, opacity 400ms ease, transform 450ms cubic-bezier(.22,1,.36,1);
+    }
+
+    .mobile-menu .mobile-menu-link:hover,
+    .mobile-menu .mobile-menu-link:active {
+      color: #4F46E5;
+    }
+
+    .mobile-menu.open .mobile-menu-link {
+      opacity: 1;
+      transform: translate3d(0,0,0);
+    }
+
+    .mobile-menu.open .mobile-menu-link:nth-child(1) { transition-delay: 70ms; }
+    .mobile-menu.open .mobile-menu-link:nth-child(2) { transition-delay: 120ms; }
+    .mobile-menu.open .mobile-menu-link:nth-child(3) { transition-delay: 170ms; }
+    .mobile-menu.open .mobile-menu-link:nth-child(4) { transition-delay: 220ms; }
+
+    .burger-line {
+      display: block;
+      width: 1.25rem;
+      height: 2px;
+      flex: 0 0 2px;
+      border-radius: 999px;
+      background: #1E293B;
+      transform-origin: center;
+      transition: transform 420ms cubic-bezier(.22,1,.36,1), opacity 220ms ease;
+      will-change: transform, opacity;
+    }
+
+    #burger.is-open .line1 { transform: translateY(8px) rotate(45deg); }
+    #burger.is-open .line2 { opacity: 0; transform: scaleX(.35); }
+    #burger.is-open .line3 { transform: translateY(-8px) rotate(-45deg); }
+
+    @media (min-width: 1024px) {
+      .mobile-menu { display: none; }
     }
 
     /* DECORATION */
@@ -329,7 +408,7 @@
      HEADER
 =========================================== -->
 
-<header id="header" class="site-header fixed top-0 left-0 w-full z-50">
+<header id="header" class="site-header fixed top-0 left-0 w-full z-[100]">
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
     <div class="h-20 flex items-center justify-between">
 
@@ -356,23 +435,30 @@
       </a>
 
       <button id="burger"
-              class="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200"
+              class="relative z-[110] lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-[6px] rounded-xl border border-slate-200 bg-white/80 transition-colors duration-200 hover:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-100"
               aria-label="Открыть меню"
               aria-expanded="false">
-        <span class="line1 w-5 h-0.5 bg-slate-800 transition-all"></span>
-        <span class="line2 w-5 h-0.5 bg-slate-800 transition-all"></span>
-        <span class="line3 w-5 h-0.5 bg-slate-800 transition-all"></span>
+        <span class="burger-line line1"></span>
+        <span class="burger-line line2"></span>
+        <span class="burger-line line3"></span>
       </button>
 
     </div>
   </div>
 
-  <nav id="mobileMenu" class="mobile-menu flex-col px-6 py-6 gap-5 lg:hidden">
-    <a href="#home" class="font-medium text-slate-700">Главная</a>
-    <a href="#services" class="font-medium text-slate-700">Услуги</a>
-    <a href="#portfolio" class="font-medium text-slate-700">Портфолио</a>
-    <a href="#about" class="font-medium text-slate-700">Обо мне</a>
-    <a href="#contacts" class="font-medium text-indigo">Обсудить проект</a>
+  <nav id="mobileMenu" class="mobile-menu lg:hidden" aria-hidden="true">
+    <div class="mx-auto flex w-full max-w-xl flex-1 flex-col">
+      <a href="#home" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">01</span>Главная</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
+      <a href="#services" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">02</span>Услуги</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
+      <a href="#portfolio" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">03</span>Портфолио</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
+      <a href="#about" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">04</span>Обо мне</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
+      <div class="mt-auto border-t border-slate-200 pt-6">
+        <a href="#contacts" class="btn-primary flex w-full items-center justify-center rounded-xl px-6 py-4 text-base font-semibold shadow-lg">Обсудить проект</a>
+        <a href="https://t.me/RFmajorka" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-indigo-600">
+          Telegram <span class="text-indigo-500" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
   </nav>
 </header>
 
@@ -1290,25 +1376,29 @@
   const burger = document.getElementById('burger');
   const mobileMenu = document.getElementById('mobileMenu');
 
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
+  function setMenuState(isOpen) {
+    mobileMenu.classList.toggle('open', isOpen);
+    burger.classList.toggle('is-open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
 
-    burger.querySelector('.line1').style.transform = '';
-    burger.querySelector('.line3').style.transform = '';
-    burger.querySelector('.line2').style.opacity = '1';
+  function closeMenu() {
+    setMenuState(false);
   }
 
   burger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-
-    burger.setAttribute('aria-expanded', String(isOpen));
-    burger.querySelector('.line1').style.transform =
-      isOpen ? 'translateY(4px) rotate(45deg)' : '';
-    burger.querySelector('.line3').style.transform =
-      isOpen ? 'translateY(-4px) rotate(-45deg)' : '';
-    burger.querySelector('.line2').style.opacity = isOpen ? '0' : '1';
+    const isOpen = burger.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isOpen);
   });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024 && burger.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+    }
+  }, { passive: true });
 
   mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', closeMenu);

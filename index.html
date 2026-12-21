@@ -724,6 +724,7 @@
               <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 01</span>
               <span class="w-1 h-1 rounded-full bg-slate-300"></span>
               <span class="text-xs text-slate-400 min-w-0">Beauty / Services</span>
+              <span class="ml-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Демо-концепт</span>
             </div>
 
             <h3 class="text-xl md:text-2xl font-bold mb-3">
@@ -828,6 +829,7 @@
             <span class="text-xs text-indigo font-bold uppercase tracking-wider">Проект 02</span>
             <span class="w-1 h-1 rounded-full bg-slate-300"></span>
             <span class="text-xs text-slate-400 min-w-0">Auto / Service</span>
+              <span class="ml-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Демо-концепт</span>
           </div>
 
           <h3 class="text-xl md:text-2xl font-bold mb-3">
@@ -933,6 +935,7 @@
             <span class="text-xs text-indigo font-bold uppercase tracking-wider">ПРОЕКТ 03</span>
             <span class="w-1 h-1 rounded-full bg-slate-300"></span>
             <span class="text-xs text-slate-400 min-w-0">Medical / Dental Clinic</span>
+              <span class="ml-1 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Демо-концепт</span>
           </div>
 
           <h3 class="text-xl md:text-2xl font-bold mb-3">
@@ -1409,8 +1412,10 @@
     // Если пользователь быстро переоткрывает проект, отменяем очистку.
     window.clearTimeout(projectCloseTimer);
 
-    // Загружаем сайт до показа модального окна.
+    // Загружаем сайт до показа модального окна и обновляем прямую ссылку.
     iframe.src = url;
+    const openInNewTab = document.getElementById('openProjectNewTab');
+    if (openInNewTab) openInNewTab.href = url;
 
     // Важно: модальное окно постоянно остаётся в DOM и НЕ использует display:none.
     // Меняются только opacity и pointer-events, поэтому transition срабатывает.
@@ -1475,25 +1480,39 @@
      PROJECT MODAL — LARGE GLASSMORPHISM OVERLAY
 =========================================== -->
 <div id="projectModal"
-     class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 md:p-8 bg-gradient-to-br from-indigo-950/95 via-slate-900/95 to-emerald-950/95 backdrop-blur-lg opacity-0 pointer-events-none transition-all duration-500 ease-out"
+     class="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-2 bg-gradient-to-br from-indigo-950/95 via-slate-900/95 to-emerald-950/95 backdrop-blur-lg opacity-0 pointer-events-none transition-all duration-500 ease-out"
      aria-hidden="true"
      onclick="if (event.target === this) closeProject()">
 
   <div id="projectModalContent"
-       class="relative w-[95vw] md:w-[90vw] max-w-[1400px] h-[90vh] bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-[28px] md:rounded-[32px] p-2 md:p-4 pt-20 md:pt-20 transform transition-transform duration-500 ease-out scale-90"
+       class="relative flex flex-col w-screen h-[100dvh] md:w-[96vw] max-w-[1600px] md:h-[94dvh] bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-none md:rounded-3xl p-0 md:p-4 transform transition-transform duration-500 ease-out scale-90 overflow-hidden"
        style="transform-origin: center center;">
 
-    <button
-      type="button"
-      onclick="closeProject()"
-      class="absolute top-4 left-4 z-20 inline-flex items-center justify-center gap-2 rounded-xl bg-white text-slate-900 font-bold px-6 py-3 md:px-8 md:py-4 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-white/40">
-      <span aria-hidden="true">←</span>
-      Вернуться назад
-    </button>
+    <div class="flex flex-shrink-0 h-14 md:h-16 items-center justify-between gap-2 px-3 py-2 md:px-4 md:py-3">
+      <div class="flex min-w-0 items-center gap-2">
+        <button
+          type="button"
+          onclick="closeProject()"
+          class="inline-flex flex-shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-bold px-3 py-2 md:px-5 md:py-3 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-white/40 whitespace-nowrap">
+          <span aria-hidden="true">←</span>
+          Вернуться назад
+        </button>
+        <span class="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap">Демо-концепт</span>
+      </div>
+
+      <a
+        id="openProjectNewTab"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex flex-shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white text-[11px] sm:text-sm font-semibold px-2.5 py-2 md:px-5 md:py-3 shadow-lg transition-all duration-300 hover:bg-white/25 focus:outline-none focus:ring-4 focus:ring-white/30 whitespace-nowrap">
+        Открыть в новой вкладке ↗
+      </a>
+    </div>
 
     <iframe
       id="modalIframe"
-      class="w-full h-[calc(100%-4.5rem)] rounded-2xl bg-white border-none"
+      class="flex-1 min-h-0 w-full h-full border-0 rounded-none md:rounded-2xl bg-white"
       title="Интерактивный предпросмотр сайта проекта"
       allowfullscreen></iframe>
   </div>

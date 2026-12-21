@@ -274,6 +274,8 @@
       color: #94A3B8;
     }
 
+    html { scroll-behavior: auto; }
+
     /* MOBILE MENU — smooth full-screen glass panel */
 
     .mobile-menu {
@@ -447,17 +449,11 @@
   </div>
 
   <nav id="mobileMenu" class="mobile-menu lg:hidden" aria-hidden="true">
-    <div class="mx-auto flex w-full max-w-xl flex-1 flex-col">
+    <div class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center">
       <a href="#home" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">01</span>Главная</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
       <a href="#services" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">02</span>Услуги</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
       <a href="#portfolio" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">03</span>Портфолио</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
       <a href="#about" class="mobile-menu-link"><span class="flex items-center gap-4"><span class="text-xs font-semibold tracking-widest text-indigo-600">04</span>Обо мне</span><span class="text-2xl font-normal text-indigo-500" aria-hidden="true">→</span></a>
-      <div class="mt-auto border-t border-slate-200 pt-6">
-        <a href="#contacts" class="btn-primary flex w-full items-center justify-center rounded-xl px-6 py-4 text-base font-semibold shadow-lg">Обсудить проект</a>
-        <a href="https://t.me/RFmajorka" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-indigo-600">
-          Telegram <span class="text-indigo-500" aria-hidden="true">↗</span>
-        </a>
-      </div>
     </div>
   </nav>
 </header>
@@ -1348,7 +1344,7 @@
   // 1. AOS INITIALIZATION
   // ==========================================
   AOS.init({
-    duration: 900,
+    duration: 1100,
     easing: 'ease-out-cubic',
     once: true,
     offset: 80,
@@ -1400,8 +1396,81 @@
     }
   }, { passive: true });
 
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+  // ==========================================
+  // 4. CINEMATIC ANCHOR SCROLL
+  // ==========================================
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollAnimationFrame = null;
+
+  function smoothScrollTo(target) {
+    if (!target) return;
+
+    if (scrollAnimationFrame !== null) {
+      cancelAnimationFrame(scrollAnimationFrame);
+      scrollAnimationFrame = null;
+    }
+
+    const headerHeight = header ? header.offsetHeight : 0;
+    const targetY = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerHeight - 20);
+
+    if (reduceMotionQuery.matches) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const duration = 1100;
+    const startTime = performance.now();
+
+    function easeInOutCubic(progress) {
+      return progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    }
+
+    function animateScroll(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+
+      if (progress < 1) {
+        scrollAnimationFrame = requestAnimationFrame(animateScroll);
+      } else {
+        scrollAnimationFrame = null;
+      }
+    }
+
+    scrollAnimationFrame = requestAnimationFrame(animateScroll);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+
+    let target;
+    try {
+      target = document.querySelector(hash);
+    } catch (error) {
+      return;
+    }
+    if (!target) return;
+
+    event.preventDefault();
+    const fromMobileMenu = mobileMenu.contains(link);
+
+    if (fromMobileMenu) {
+      closeMenu();
+      window.setTimeout(() => smoothScrollTo(target), 350);
+    } else {
+      smoothScrollTo(target);
+    }
+
+    if (window.location.hash !== hash) {
+      history.pushState(null, '', hash);
+    }
   });
 
   document.addEventListener('keydown', event => {

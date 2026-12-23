@@ -58,15 +58,15 @@
 .hero-section{position:relative;overflow:hidden}
 .hero-grid{position:relative;isolation:isolate;overflow:visible}
 .hero-copy,.hero-stats{position:relative;z-index:20}
-.hero-art{z-index:10;width:130%;max-width:none;margin-right:-30%;overflow:visible;pointer-events:auto;position:relative;perspective:1200px;transform:translate3d(8%,0,0) scale(1.32);transform-origin:center right;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform;touch-action:pan-y}
+
 .hero-art img{width:100%;height:auto;max-width:none;transform-origin:center;animation:apartmentReveal 1.2s cubic-bezier(.2,.7,.2,1) both,apartmentImageFloat 6s ease-in-out 1.2s infinite;transition:filter .35s ease;will-change:transform,filter}
-.hero-art.is-hovered img{filter:drop-shadow(0 34px 34px rgba(48,39,26,.27)) brightness(1.035)}
-.hero-art.is-touched img{filter:drop-shadow(0 28px 30px rgba(48,39,26,.24))}
+
+
 @keyframes apartmentImageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@media(max-width:1050px){.hero-art{width:118%;margin-right:-18%;transform:translate3d(5%,0,0) scale(1.12)}}
+@media(max-width:1050px){}
 @media(max-width:700px){.hero-section{overflow:hidden}.hero-grid{overflow:hidden}.hero-art{width:100%;max-width:100%;margin:4px 0 0;transform:none;transform-origin:center;overflow:hidden;touch-action:pan-y}.hero-art img{width:100%;height:auto;max-width:100%;padding:0;animation:apartmentReveal 1.2s cubic-bezier(.2,.7,.2,1) both,apartmentImageFloat 6s ease-in-out 1.2s infinite}}
-@media(hover:hover) and (pointer:fine) and (min-width:1024px){.hero-art{cursor:grab}.hero-art.is-hovered{cursor:grabbing}}
-@media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none!important;transition:none!important;transform:none!important}.hero-art.is-hovered img,.hero-art.is-touched img{filter:none!important}}
+
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none!important;transition:none!important;transform:none!important}}
 
 /* Responsive layout and aligned before/after imagery */
 /* Responsive layout and aligned before/after imagery */

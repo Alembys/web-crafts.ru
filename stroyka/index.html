@@ -69,8 +69,7 @@
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none!important;transition:none!important;transform:none!important}.hero-art.is-hovered img,.hero-art.is-touched img{filter:none!important}}
 
 /* Responsive layout and aligned before/after imagery */
-.hero-art{animation:none!important}
-
+/* Responsive layout and aligned before/after imagery */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 body{overflow-x:clip}
 section,.hero-section{max-width:100%;overflow-x:clip}
@@ -105,7 +104,7 @@ header .wrap{min-width:0}
  .hero-section{overflow:hidden}
  .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:visible}
  .hero-copy{z-index:20}
- .hero-art{width:130%;max-width:none;margin-right:-30%;transform:translate3d(8%,0,0) scale(1.32);transform-origin:center right}
+ .hero-art{width:100%;max-width:100%;margin:0;transform:none;transform-origin:center}
  .ba-layout{grid-template-columns:minmax(190px,.68fr) minmax(0,1.7fr) minmax(190px,.68fr)}
 }
 @media(max-width:1023px){
@@ -209,9 +208,9 @@ header .wrap{min-width:0}
     <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m24 5 19 10-19 10L5 15 24 5Z"/><path d="m5 24 19 10 19-10M5 33l19 10 19-10"/></svg><span><strong>100%</strong><small>фикс. смета</small></span></div>
    </div>
   </div>
-  <div class="hero-art relative min-w-0 max-w-full overflow-hidden" aria-label="Изометрический 3D-разрез современной квартиры">
+  <div class="hero-art relative min-w-0 max-w-full overflow-hidden pointer-events-none select-none" aria-label="Изометрический 3D-разрез современной квартиры">
    <div class="hero-art-lines" aria-hidden="true"></div>
-   <img src="./hero-3d-apartment.png" alt="Изометрический 3D-разрез квартиры с мебелью, кухней и спальней" fetchpriority="high">
+   <img src="./hero-3d-apartment.png" alt="Изометрический 3D-разрез квартиры с мебелью, кухней и спальней" fetchpriority="high" draggable="false" class="pointer-events-none select-none">
   </div>
  </div>
 </section>
@@ -279,17 +278,145 @@ header .wrap{min-width:0}
 (()=> {
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
- const heroArt=document.querySelector('.hero-art');
- if(heroArt&&!reduce){
-  const desktopTilt=window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)');
-  if(desktopTilt.matches){
-   heroArt.addEventListener('pointermove',e=>{const r=heroArt.getBoundingClientRect();const x=clamp((e.clientX-r.left)/r.width,0,1);const y=clamp((e.clientY-r.top)/r.height,0,1);const rotateY=(x-.5)*16;const rotateX=(.5-y)*16;heroArt.classList.add('is-hovered');heroArt.style.transform='translate3d(8%,0,0) scale(1.37) rotateX('+rotateX.toFixed(2)+'deg) rotateY('+rotateY.toFixed(2)+'deg)';});
-   heroArt.addEventListener('pointerleave',()=>{heroArt.classList.remove('is-hovered');heroArt.style.transform='';});
-  }else{
-   heroArt.addEventListener('pointerdown',()=>{heroArt.classList.add('is-touched');});
-   ['pointerup','pointercancel','pointerleave'].forEach(name=>heroArt.addEventListener(name,()=>heroArt.classList.remove('is-touched')));
-  }
- }
+ const smoothTo=(target)=>{const start=window.scrollY,end=target.getBoundingClientRect().top+window.scrollY,distance=end-start,duration=1100,startTime=performance.now();const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;function frame(now){const p=clamp((now-startTime)/duration,0,1);window.scrollTo(0,start+distance*ease(p));if(p<1)requestAnimationFrame(frame)}if(reduce)window.scrollTo(0,end);else requestAnimationFrame(frame)};
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();document.getElementById('mobileMenu').classList.remove('open');smoothTo(target)}}));
+ document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+ document.getElementById('toTop').addEventListener('click',()=>smoothTo(document.getElementById('top')));
+ if(window.AOS)AOS.init({duration:900,once:true,offset:70});
+ const slider=document.getElementById('baSlider'),beforeLayer=document.getElementById('baBefore'),line=document.getElementById('baLine'),knob=document.getElementById('baKnob');
+ let dragging=false,activePointer=null;
+ function setSplit(clientX){const r=slider.getBoundingClientRect();const v=clamp((clientX-r.left)/r.width*100,0,100);beforeLayer.style.clipPath='inset(0 '+(100-v)+'% 0 0)';line.style.left=v+'%';knob.style.left=v+'%'}
+ slider.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();dragging=true;activePointer=e.pointerId;slider.setPointerCapture(e.pointerId);setSplit(e.clientX)});
+ slider.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===activePointer){e.preventDefault();setSplit(e.clientX)}});
+ const stopDrag=e=>{if(activePointer!==null&&(e.pointerId===undefined||e.pointerId===activePointer)){dragging=false;activePointer=null}};
+ slider.addEventListener('pointerup',stopDrag);slider.addEventListener('pointercancel',stopDrag);slider.addEventListener('lostpointercapture',stopDrag);
+ slider.addEventListener('dragstart',e=>e.preventDefault());
+ let type='cosmetic';const rates={cosmetic:[22000,32000],capital:[38000,55000],premium:[58000,85000]},extras={design:4500,electric:3500,plumbing:3000,sound:4200};const area=document.getElementById('area'),price=document.getElementById('priceRange'),areaValue=document.getElementById('areaValue');function money(n){return (n/1000000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' млн ₽'}function calculate(){const a=Number(area.value);areaValue.textContent=a+' м²';let extra=0;document.querySelectorAll('#calc input[type=checkbox]:checked').forEach(c=>extra+=extras[c.value]*a);const [lo,hi]=rates[type];price.textContent='от '+money((lo*a+extra)*.92)+' до '+money((hi*a+extra)*1.08)}document.querySelectorAll('#repairTypes button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('#repairTypes button').forEach(x=>x.classList.toggle('active',x===b));calculate()}));area.addEventListener('input',calculate);document.querySelectorAll('#calc input[type=checkbox]').forEach(c=>c.addEventListener('change',calculate));calculate();
+ document.getElementById('calcSubmit').addEventListener('click',()=>{const labels={cosmetic:'Косметический',capital:'Капитальный',premium:'Премиум'},opts=[...document.querySelectorAll('#calc input[type=checkbox]:checked')].map(x=>({design:'дизайн-проект',electric:'электрика',plumbing:'сантехника',sound:'шумоизоляция'}[x.value]));document.getElementById('calcDetails').value='Расчёт: '+labels[type]+', '+area.value+' м², опции: '+(opts.join(', ')||'нет')+', бюджет '+price.textContent;document.getElementById('workType').value=labels[type];smoothTo(document.getElementById('contacts'))});
+ document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const toast=document.getElementById('formToast');toast.textContent='Спасибо! Заявка подготовлена. Мы свяжемся с вами.';toast.classList.add('show');f.querySelector('button[type=submit]').textContent='Заявка подготовлена';});
+ document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body></html>
+/* Static, non-interactive apartment visual; contained within the right hero column */
+.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,42px);overflow:hidden}
+.hero-copy,.hero-stats{position:relative;z-index:20}
+.hero-art{grid-column:auto;position:relative;z-index:0;min-width:0;max-width:100%;width:100%;height:auto;min-height:0;margin:0;overflow:hidden;isolation:isolate;display:grid;place-items:center;pointer-events:none;user-select:none;transform:none!important;animation:none!important}
+.hero-art img{display:block;position:relative;z-index:1;width:100%;max-width:100%;height:auto;padding:0;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;mix-blend-mode:multiply;filter:contrast(1.03) brightness(1.02);-webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 62%,transparent 96%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 62%,transparent 96%);animation:none!important;transform:none!important;transition:none!important}
+@media(min-width:1024px){
+ .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden}
+ .hero-copy{z-index:20}
+ .hero-art{width:100%;max-width:100%;margin:0;transform:none!important}
+ .hero-art img{width:100%;max-width:100%;transform:scale(1.05);transform-origin:center}
+}
+@media(max-width:1023px){
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .hero-copy{grid-column:1;z-index:20}
+ .hero-art{grid-column:1;width:100%;max-width:440px;margin:0 auto}
+ .hero-art img{width:100%;max-width:100%;transform:none}
+}
+@media(max-width:767px){
+ .hero-grid{grid-template-columns:minmax(0,1fr);overflow:hidden}
+ .hero-copy{z-index:20}
+ .hero-art{width:100%;max-width:440px;margin:4px auto 0}
+ .hero-art img{width:100%;max-width:100%;height:auto;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none!important;transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#F3F1ED]/85 backdrop-blur-md border-b border-black/10">
+ <div class="wrap h-[76px] flex items-center justify-between relative">
+  <a href="#top" class="leading-none"><span class="block text-[9px] tracking-[.28em] font-extrabold">АТЕЛЬЕ</span><span class="block display text-[25px] tracking-[.04em]">СТРОЙКА</span></a>
+  <nav class="header-nav flex items-center gap-8"><a class="navlink" href="#projects">Проекты</a><a class="navlink" href="#steps">Этапы</a><a class="navlink" href="#calc">Калькулятор</a><a class="navlink" href="#contacts">Контакты</a></nav>
+  <a href="#contacts" class="btn btn-dark !py-3 !px-4 !text-[9px] hidden sm:inline-flex">Обсудить ремонт <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  <button id="menuToggle" class="md:hidden border border-black/20 p-3" aria-label="Открыть меню"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav id="mobileMenu" class="mobile-menu"><a href="#projects">Проекты</a><a href="#steps">Этапы</a><a href="#calc">Калькулятор</a><a href="#contacts">Контакты</a></nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero-section gridpaper" id="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy relative z-10">
+   <div class="hero-kicker"><span class="hero-home-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-6h6v6"/></svg></span><span>Ремонт под ключ</span><i></i></div>
+   <h1 class="display">Ремонт квартир без сюрпризов в цене и сроках</h1>
+   <p>Современный ремонт с фиксированной сметой, прозрачными этапами и гарантией качества.</p>
+   <div class="hero-stats">
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m24 4 18 10v20L24 44 6 34V14L24 4Z"/><path d="M6 14 24 24l18-10M24 24v20"/></svg><span><strong>40+</strong><small>объектов</small></span></div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10L24 4Z"/><path d="m16 23 6 6 11-12"/></svg><span><strong>5 лет</strong><small>гарантии</small></span></div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m24 5 19 10-19 10L5 15 24 5Z"/><path d="m5 24 19 10 19-10M5 33l19 10 19-10"/></svg><span><strong>100%</strong><small>фикс. смета</small></span></div>
+   </div>
+  </div>
+  <div class="hero-art relative min-w-0 max-w-full overflow-hidden pointer-events-none select-none" aria-label="Изометрический 3D-разрез современной квартиры">
+   <div class="hero-art-lines" aria-hidden="true"></div>
+   <img src="./hero-3d-apartment.png" alt="Изометрический 3D-разрез квартиры с мебелью, кухней и спальней" fetchpriority="high" draggable="false" class="pointer-events-none select-none">
+  </div>
+ </div>
+</section>
+<section id="before-after" class="bg-coal text-white section">
+ <div class="wrap ba-layout">
+  <div class="ba-intro"><div class="eyebrow !text-[#B9B3A8] mb-4">Преображение пространства</div><h2 class="display section-title">До / После</h2><p class="ba-intro-copy">Реальные проекты. Видимый результат.</p><a class="ba-project-link" href="#projects">Смотреть больше проектов <span>⟶</span></a></div>
+  <div class="ba-wrap select-none touch-none cursor-ew-resize relative overflow-hidden" id="baSlider" style="user-select:none" aria-label="Сравнение одной комнаты до и после ремонта">
+   <img draggable="false" class="pointer-events-none select-none ba-after-image" src="./after-house.jpg" alt="Дом после ремонта: обновлённый фасад">
+   <div class="ba-before-overlay" id="baBefore"><img draggable="false" class="pointer-events-none select-none ba-before-image" src="./before-house.jpg" alt="Тот же дом до ремонта: старый зелёный фасад"></div>
+   <span class="ba-label absolute top-4 left-4 z-30 bg-slate-950/80 text-white backdrop-blur-sm px-3 py-1.5 text-[11px] font-semibold tracking-wider uppercase rounded-sm pointer-events-none select-none">До ремонта</span>
+   <span class="ba-label absolute top-4 right-4 z-30 bg-slate-950/80 text-white backdrop-blur-sm px-3 py-1.5 text-[11px] font-semibold tracking-wider uppercase rounded-sm pointer-events-none select-none">После</span>
+   <div class="ba-line z-10" id="baLine" aria-hidden="true"></div>
+   <div class="ba-knob z-30" id="baKnob" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+   </div>
+  </div>
+  <div class="ba-outro"><h3 class="display">От черновых стен к уютному дому</h3><span></span><p>Контроль качества на каждом этапе ремонта</p></div>
+ </div>
+</section>
+<section id="calc" class="section">
+ <div class="wrap grid lg:grid-cols-[.8fr_1.2fr] gap-12 items-start">
+  <div data-aos="fade-up"><div class="eyebrow mb-5">Первый ориентир</div><h2 class="display section-title">Рассчитайте<br>свой ремонт</h2><p class="text-sm text-muted leading-8 mt-6 max-w-sm">Выберите параметры квартиры — калькулятор покажет предварительный диапазон бюджета. Точную смету подготовим после замера.</p><div class="mt-10 border-l-2 border-olive pl-5 text-xs text-muted leading-6">Стоимость зависит от состояния объекта, выбранных материалов и состава работ. Расчёт не является публичной офертой.</div></div>
+  <div class="calc-card" data-aos="fade-up" data-aos-delay="100">
+   <div class="mb-7"><div class="eyebrow mb-3">01 / Тип ремонта</div><div class="grid grid-cols-3 gap-2" id="repairTypes"><button class="choice active" data-type="cosmetic">Косметический</button><button class="choice" data-type="capital">Капитальный</button><button class="choice" data-type="premium">Премиум</button></div></div>
+   <div class="mb-7"><div class="flex justify-between items-center mb-3"><div class="eyebrow">02 / Площадь</div><strong class="text-lg" id="areaValue">50 м²</strong></div><input id="area" type="range" min="30" max="120" step="5" value="50" class="w-full accent-[#C65A32]"><div class="flex justify-between text-[10px] text-muted mt-2"><span>30 м²</span><span>120 м²</span></div></div>
+   <div class="mb-8"><div class="eyebrow mb-4">03 / Дополнительные работы</div><div class="grid sm:grid-cols-2 gap-4"><label class="option"><input type="checkbox" value="design"> Дизайн-проект</label><label class="option"><input type="checkbox" value="electric"> Электрика</label><label class="option"><input type="checkbox" value="plumbing"> Сантехника</label><label class="option"><input type="checkbox" value="sound"> Шумоизоляция</label></div></div>
+   <div class="border-t border-black/10 pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5"><div><div class="eyebrow mb-2">Предварительная стоимость</div><div class="display text-[42px] leading-none" id="priceRange">от 1,2 млн ₽</div><p class="text-[10px] text-muted mt-2">Ориентировочная вилка бюджета</p></div><button id="calcSubmit" class="btn btn-dark">Оставить заявку <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+  </div>
+ </div>
+</section>
+<section id="projects" class="section bg-[#EAE7E1]">
+ <div class="wrap"><div class="flex flex-col md:flex-row justify-between md:items-end gap-5 mb-12"><div><div class="eyebrow mb-4">Избранные интерьеры</div><h2 class="display section-title">Проекты с характером</h2></div><p class="text-sm text-muted max-w-xs leading-7">Чистая архитектура, тактильные материалы и внимание к тому, как пространство работает каждый день.</p></div>
+  <div class="grid md:grid-cols-3 gap-5">
+   <article class="project-card" data-aos="fade-up"><div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Светлая квартира в современном стиле" loading="lazy"></div><div class="p-6"><div class="eyebrow mb-3">01 / Современная классика</div><h3 class="display text-3xl">Тихая эстетика</h3><div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-black/10 text-[10px] text-muted"><span>68 м² · 4 месяца</span><span class="text-right">Капитальный</span><span class="font-bold text-coal">от 2,4 млн ₽</span></div></div></article>
+   <article class="project-card" data-aos="fade-up" data-aos-delay="100"><div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Минималистичная кухня-гостиная" loading="lazy"></div><div class="p-6"><div class="eyebrow mb-3">02 / Тёплый минимализм</div><h3 class="display text-3xl">Свет и воздух</h3><div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-black/10 text-[10px] text-muted"><span>52 м² · 3 месяца</span><span class="text-right">Премиум</span><span class="font-bold text-coal">от 2,1 млн ₽</span></div></div></article>
+   <article class="project-card" data-aos="fade-up" data-aos-delay="200"><div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Современная спальня в натуральных оттенках" loading="lazy"></div><div class="p-6"><div class="eyebrow mb-3">03 / Натуральные фактуры</div><h3 class="display text-3xl">Дом как пауза</h3><div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-black/10 text-[10px] text-muted"><span>84 м² · 5 месяцев</span><span class="text-right">Капитальный</span><span class="font-bold text-coal">от 3,0 млн ₽</span></div></div></article>
+  </div>
+ </div>
+</section>
+<section id="steps" class="section bg-coal text-white"><div class="wrap grid lg:grid-cols-[.8fr_1.2fr] gap-14"><div data-aos="fade-up"><div class="eyebrow !text-white/45 mb-4">Понятный процесс</div><h2 class="display section-title">Пять шагов<br>к вашему дому</h2><p class="text-sm text-white/55 leading-8 mt-7 max-w-xs">Вы всегда понимаете, что происходит на объекте, кто отвечает за результат и какой следующий этап.</p></div>
+ <div data-aos="fade-up" data-aos-delay="100">
+  <div class="step"><div class="step-no">01</div><div><h3 class="display text-3xl">Замер и смета</h3><p class="text-xs text-white/50 mt-2 leading-6">Изучаем объект, ваши задачи и готовим подробный расчёт.</p></div></div>
+  <div class="step"><div class="step-no">02</div><div><h3 class="display text-3xl">Договор с фиксированной ценой</h3><p class="text-xs text-white/50 mt-2 leading-6">Закрепляем стоимость, сроки, состав работ и ответственность.</p></div></div>
+  <div class="step"><div class="step-no">03</div><div><h3 class="display text-3xl">Черновые работы</h3><p class="text-xs text-white/50 mt-2 leading-6">Демонтаж, инженерия, подготовка поверхностей и контроль качества.</p></div></div>
+  <div class="step"><div class="step-no">04</div><div><h3 class="display text-3xl">Чистовая отделка</h3><p class="text-xs text-white/50 mt-2 leading-6">Работаем с материалами, светом, мебелью и деталями интерьера.</p></div></div>
+  <div class="step"><div class="step-no">05</div><div><h3 class="display text-3xl">Приёмка и гарантия</h3><p class="text-xs text-white/50 mt-2 leading-6">Проверяем каждый пункт, передаём объект и остаёмся на связи.</p></div></div>
+ </div></div></section>
+<section class="section"><div class="wrap"><div class="max-w-2xl mb-12"><div class="eyebrow mb-4">Спокойствие в деталях</div><h2 class="display section-title">Мы отвечаем<br>за результат</h2></div><div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-7">
+ <div class="guarantee" data-aos="fade-up"><svg class="icon mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><h3 class="font-bold text-sm">Фиксированная смета</h3><p class="text-xs text-muted leading-6 mt-2">Все работы и стоимость закреплены договором.</p></div>
+ <div class="guarantee" data-aos="fade-up" data-aos-delay="70"><svg class="icon mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg><h3 class="font-bold text-sm">Гарантия 3 года</h3><p class="text-xs text-muted leading-6 mt-2">Подтверждаем качество выполненных работ.</p></div>
+ <div class="guarantee" data-aos="fade-up" data-aos-delay="140"><svg class="icon mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h6M9 14h6"/></svg><h3 class="font-bold text-sm">Свои прорабы</h3><p class="text-xs text-muted leading-6 mt-2">На объекте есть ответственный руководитель.</p></div>
+ <div class="guarantee" data-aos="fade-up" data-aos-delay="210"><svg class="icon mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M8 15h3"/></svg><h3 class="font-bold text-sm">Поэтапная оплата</h3><p class="text-xs text-muted leading-6 mt-2">Платите по мере выполнения согласованных этапов.</p></div>
+ <div class="guarantee" data-aos="fade-up" data-aos-delay="280"><svg class="icon mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><h3 class="font-bold text-sm">Фотоотчёты</h3><p class="text-xs text-muted leading-6 mt-2">Регулярно показываем ход работ и детали.</p></div>
+ </div></div></section>
+<section id="contacts" class="section bg-[#EAE7E1]"><div class="wrap grid lg:grid-cols-[.9fr_1.1fr] gap-14"><div><div class="eyebrow mb-4">Начнём с разговора</div><h2 class="display section-title">Расскажите<br>о вашей квартире</h2><p class="text-sm text-muted leading-8 mt-6 max-w-sm">Обсудим задачу, подскажем по бюджету и договоримся о замере. Без обязательств.</p>
+ <div class="mt-12 space-y-6"><div><div class="eyebrow mb-2">Адрес офиса</div><p class="text-sm">Москва, по предварительной записи</p></div><div><div class="eyebrow mb-2">График</div><p class="text-sm">Ежедневно, 09:00–20:00</p></div><div><div class="eyebrow mb-2">Связаться напрямую</div><div class="flex gap-5 mt-3"><a class="text-sm underline underline-offset-4" href="https://t.me/RFmajorka" target="_blank" rel="noopener">Telegram</a><a class="text-sm underline underline-offset-4" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
+ </div>
+ <form id="leadForm" class="bg-paper p-6 sm:p-9 space-y-5"><div class="eyebrow mb-2">Заявка на консультацию</div><div><label class="eyebrow block mb-2" for="name">Имя</label><input class="field" id="name" name="name" placeholder="Как к вам обращаться" required></div><div><label class="eyebrow block mb-2" for="phone">Телефон</label><input class="field" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div><div><label class="eyebrow block mb-2" for="workType">Что нужно сделать</label><select class="field" id="workType" name="workType"><option>Косметический</option><option>Капитальный</option><option>Премиум</option><option>Дизайн-проект</option></select></div><input type="hidden" id="calcDetails" name="calcDetails"><label class="flex gap-3 items-start text-[10px] text-muted leading-5"><input type="checkbox" id="consent" required class="mt-1 accent-[#C65A32]"><span>Согласен(на) на обработку персональных данных и обратную связь по заявке.</span></label><button class="btn btn-dark w-full" type="submit">Отправить заявку <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><div class="toast" id="formToast" role="status" aria-live="polite"></div></form>
+ </div></section>
+</main>
+<footer class="bg-coal text-white py-9"><div class="wrap flex flex-col md:flex-row items-start md:items-center justify-between gap-8"><a href="#top" class="leading-none"><span class="block text-[9px] tracking-[.28em] font-extrabold">АТЕЛЬЕ</span><span class="block display text-[25px]">СТРОЙКА</span></a><nav class="flex flex-wrap gap-6"><a class="footer-link text-white/60 hover:text-white" href="#projects">Проекты</a><a class="footer-link text-white/60 hover:text-white" href="#steps">Этапы</a><a class="footer-link text-white/60 hover:text-white" href="#calc">Калькулятор</a><a class="footer-link text-white/60 hover:text-white" href="#contacts">Контакты</a></nav><div class="text-[10px] text-white/40">Ремонт с уважением к вашему времени · <span id="year"></span></div><button id="toTop" class="flex items-center gap-2 text-[10px] uppercase tracking-widest">Наверх <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></footer>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+(()=> {
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
  const smoothTo=(target)=>{const start=window.scrollY,end=target.getBoundingClientRect().top+window.scrollY,distance=end-start,duration=1100,startTime=performance.now();const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;function frame(now){const p=clamp((now-startTime)/duration,0,1);window.scrollTo(0,start+distance*ease(p));if(p<1)requestAnimationFrame(frame)}if(reduce)window.scrollTo(0,end);else requestAnimationFrame(frame)};
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();document.getElementById('mobileMenu').classList.remove('open');smoothTo(target)}}));
  document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));

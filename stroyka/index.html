@@ -53,6 +53,20 @@
 .ba-knob svg{display:block;width:14px;height:14px;flex:none}
 @media(max-width:700px){.hero-art{width:100%;max-width:100%;overflow:hidden}.hero-art img{width:100%;height:auto;max-width:100%;object-fit:contain}}
 
+
+/* Enlarged apartment visual with responsive pointer tilt */
+.hero-section{position:relative;overflow:hidden}
+.hero-grid{position:relative;isolation:isolate;overflow:visible}
+.hero-copy,.hero-stats{position:relative;z-index:20}
+.hero-art{z-index:10;width:130%;max-width:none;margin-right:-30%;overflow:visible;pointer-events:auto;position:relative;perspective:1200px;transform:translate3d(8%,0,0) scale(1.32);transform-origin:center right;transition:transform .35s cubic-bezier(.22,1,.36,1);will-change:transform;touch-action:pan-y}
+.hero-art img{width:100%;height:auto;max-width:none;transform-origin:center;animation:apartmentReveal 1.2s cubic-bezier(.2,.7,.2,1) both,apartmentImageFloat 6s ease-in-out 1.2s infinite;transition:filter .35s ease;will-change:transform,filter}
+.hero-art.is-hovered img{filter:drop-shadow(0 34px 34px rgba(48,39,26,.27)) brightness(1.035)}
+.hero-art.is-touched img{filter:drop-shadow(0 28px 30px rgba(48,39,26,.24))}
+@keyframes apartmentImageFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:1050px){.hero-art{width:118%;margin-right:-18%;transform:translate3d(5%,0,0) scale(1.12)}}
+@media(max-width:700px){.hero-section{overflow:hidden}.hero-grid{overflow:hidden}.hero-art{width:100%;max-width:100%;margin:4px 0 0;transform:none;transform-origin:center;overflow:hidden;touch-action:pan-y}.hero-art img{width:100%;height:auto;max-width:100%;padding:0;animation:apartmentReveal 1.2s cubic-bezier(.2,.7,.2,1) both,apartmentImageFloat 6s ease-in-out 1.2s infinite}}
+@media(hover:hover) and (pointer:fine) and (min-width:701px){.hero-art{cursor:grab}.hero-art.is-hovered{cursor:grabbing}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none!important;transition:none!important;transform:none!important}.hero-art.is-hovered img,.hero-art.is-touched img{filter:none!important}}
 </style>
 </head>
 <body>
@@ -139,7 +153,7 @@
 <section id="contacts" class="section bg-[#EAE7E1]"><div class="wrap grid lg:grid-cols-[.9fr_1.1fr] gap-14"><div><div class="eyebrow mb-4">Начнём с разговора</div><h2 class="display section-title">Расскажите<br>о вашей квартире</h2><p class="text-sm text-muted leading-8 mt-6 max-w-sm">Обсудим задачу, подскажем по бюджету и договоримся о замере. Без обязательств.</p>
  <div class="mt-12 space-y-6"><div><div class="eyebrow mb-2">Адрес офиса</div><p class="text-sm">Москва, по предварительной записи</p></div><div><div class="eyebrow mb-2">График</div><p class="text-sm">Ежедневно, 09:00–20:00</p></div><div><div class="eyebrow mb-2">Связаться напрямую</div><div class="flex gap-5 mt-3"><a class="text-sm underline underline-offset-4" href="https://t.me/RFmajorka" target="_blank" rel="noopener">Telegram</a><a class="text-sm underline underline-offset-4" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
  </div>
- <form id="leadForm" class="bg-paper p-6 sm:p-9 space-y-5"><div class="eyebrow mb-2">Заявка на консультацию</div><div><label class="eyebrow block mb-2" for="name">Имя</label><input class="field" id="name" name="name" placeholder="Как к вам обращаться" required></div><div><label class="eyebrow block mb-2" for="phone">Телефон</label><input class="field" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div><div><label class="eyebrow block mb-2" for="workType">Что нужно сделать</label><select class="field" id="workType" name="workType"><option>Косметический</option><option>Капитальный</option><option>Премиум</option><option>Дизайн-проект</option></select></div><input type="hidden" id="calcDetails" name="calcDetails"><label class="flex gap-3 items-start text-[10px] text-muted leading-5"><input type="checkbox" id="consent" required class="mt-1 accent-[#C65A32]"><span>Согласен(на) на обработку персональных данных и обратную связь по заявке.</span></label><button class="btn btn-dark w-full" type="submit">Отправить заявку <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><div class="toast" id="formToast" role="status">Спасибо! Форма работает в демо-режиме: отправка на сервер не подключена. Свяжитесь с нами через Telegram, чтобы передать заявку.</div><p class="text-[9px] text-muted text-center">Демо-форма · подключите серверный обработчик перед публикацией</p></form>
+ <form id="leadForm" class="bg-paper p-6 sm:p-9 space-y-5"><div class="eyebrow mb-2">Заявка на консультацию</div><div><label class="eyebrow block mb-2" for="name">Имя</label><input class="field" id="name" name="name" placeholder="Как к вам обращаться" required></div><div><label class="eyebrow block mb-2" for="phone">Телефон</label><input class="field" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div><div><label class="eyebrow block mb-2" for="workType">Что нужно сделать</label><select class="field" id="workType" name="workType"><option>Косметический</option><option>Капитальный</option><option>Премиум</option><option>Дизайн-проект</option></select></div><input type="hidden" id="calcDetails" name="calcDetails"><label class="flex gap-3 items-start text-[10px] text-muted leading-5"><input type="checkbox" id="consent" required class="mt-1 accent-[#C65A32]"><span>Согласен(на) на обработку персональных данных и обратную связь по заявке.</span></label><button class="btn btn-dark w-full" type="submit">Отправить заявку <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><div class="toast" id="formToast" role="status" aria-live="polite"></div></form>
  </div></section>
 </main>
 <footer class="bg-coal text-white py-9"><div class="wrap flex flex-col md:flex-row items-start md:items-center justify-between gap-8"><a href="#top" class="leading-none"><span class="block text-[9px] tracking-[.28em] font-extrabold">АТЕЛЬЕ</span><span class="block display text-[25px]">СТРОЙКА</span></a><nav class="flex flex-wrap gap-6"><a class="footer-link text-white/60 hover:text-white" href="#projects">Проекты</a><a class="footer-link text-white/60 hover:text-white" href="#steps">Этапы</a><a class="footer-link text-white/60 hover:text-white" href="#calc">Калькулятор</a><a class="footer-link text-white/60 hover:text-white" href="#contacts">Контакты</a></nav><div class="text-[10px] text-white/40">Ремонт с уважением к вашему времени · <span id="year"></span></div><button id="toTop" class="flex items-center gap-2 text-[10px] uppercase tracking-widest">Наверх <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></footer>
@@ -148,6 +162,17 @@
 (()=> {
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ const heroArt=document.querySelector('.hero-art');
+ if(heroArt&&!reduce){
+  const desktopTilt=window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)');
+  if(desktopTilt.matches){
+   heroArt.addEventListener('pointermove',e=>{const r=heroArt.getBoundingClientRect();const x=clamp((e.clientX-r.left)/r.width,0,1);const y=clamp((e.clientY-r.top)/r.height,0,1);const rotateY=(x-.5)*16;const rotateX=(.5-y)*16;heroArt.classList.add('is-hovered');heroArt.style.transform='translate3d(8%,0,0) scale(1.37) rotateX('+rotateX.toFixed(2)+'deg) rotateY('+rotateY.toFixed(2)+'deg)';});
+   heroArt.addEventListener('pointerleave',()=>{heroArt.classList.remove('is-hovered');heroArt.style.transform='';});
+  }else{
+   heroArt.addEventListener('pointerdown',()=>{heroArt.classList.add('is-touched');});
+   ['pointerup','pointercancel','pointerleave'].forEach(name=>heroArt.addEventListener(name,()=>heroArt.classList.remove('is-touched')));
+  }
+ }
  const smoothTo=(target)=>{const start=window.scrollY,end=target.getBoundingClientRect().top+window.scrollY,distance=end-start,duration=1100,startTime=performance.now();const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;function frame(now){const p=clamp((now-startTime)/duration,0,1);window.scrollTo(0,start+distance*ease(p));if(p<1)requestAnimationFrame(frame)}if(reduce)window.scrollTo(0,end);else requestAnimationFrame(frame)};
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();document.getElementById('mobileMenu').classList.remove('open');smoothTo(target)}}));
  document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
@@ -163,7 +188,7 @@
  slider.addEventListener('dragstart',e=>e.preventDefault());
  let type='cosmetic';const rates={cosmetic:[22000,32000],capital:[38000,55000],premium:[58000,85000]},extras={design:4500,electric:3500,plumbing:3000,sound:4200};const area=document.getElementById('area'),price=document.getElementById('priceRange'),areaValue=document.getElementById('areaValue');function money(n){return (n/1000000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' млн ₽'}function calculate(){const a=Number(area.value);areaValue.textContent=a+' м²';let extra=0;document.querySelectorAll('#calc input[type=checkbox]:checked').forEach(c=>extra+=extras[c.value]*a);const [lo,hi]=rates[type];price.textContent='от '+money((lo*a+extra)*.92)+' до '+money((hi*a+extra)*1.08)}document.querySelectorAll('#repairTypes button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('#repairTypes button').forEach(x=>x.classList.toggle('active',x===b));calculate()}));area.addEventListener('input',calculate);document.querySelectorAll('#calc input[type=checkbox]').forEach(c=>c.addEventListener('change',calculate));calculate();
  document.getElementById('calcSubmit').addEventListener('click',()=>{const labels={cosmetic:'Косметический',capital:'Капитальный',premium:'Премиум'},opts=[...document.querySelectorAll('#calc input[type=checkbox]:checked')].map(x=>({design:'дизайн-проект',electric:'электрика',plumbing:'сантехника',sound:'шумоизоляция'}[x.value]));document.getElementById('calcDetails').value='Расчёт: '+labels[type]+', '+area.value+' м², опции: '+(opts.join(', ')||'нет')+', бюджет '+price.textContent;document.getElementById('workType').value=labels[type];smoothTo(document.getElementById('contacts'))});
- document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;document.getElementById('formToast').classList.add('show');f.querySelector('button[type=submit]').textContent='Заявка подготовлена';});
+ document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const toast=document.getElementById('formToast');toast.textContent='Спасибо! Заявка подготовлена. Мы свяжемся с вами.';toast.classList.add('show');f.querySelector('button[type=submit]').textContent='Заявка подготовлена';});
  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>

@@ -40,6 +40,19 @@
 @media(max-width:700px){.hero-section{padding:92px 0 42px}.hero-grid{grid-template-columns:1fr;gap:4px}.hero-copy{grid-column:1}.hero-kicker i{width:72px}.hero-copy h1{font-size:clamp(42px,11vw,58px);margin:18px 0 14px}.hero-copy>p{font-size:14px}.hero-stats{margin-top:22px;padding-top:15px}.hero-stats>div{gap:6px;padding:0 7px}.hero-stats svg{width:28px;height:28px}.hero-stats strong{font-size:18px}.hero-stats small{font-size:9px}.hero-art{grid-column:1;height:330px;margin-top:4px}.hero-art img{width:112%;height:112%}.hero-art-caption{font-size:7px;bottom:0}.ba-layout{grid-template-columns:1fr;gap:22px}.ba-intro{display:grid;grid-template-columns:1fr auto;align-items:end}.ba-intro .eyebrow{grid-column:1/-1}.ba-intro .section-title{font-size:48px}.ba-intro-copy{margin:0 0 4px;max-width:150px;font-size:12px}.ba-project-link{margin-top:18px;grid-column:1/-1;max-width:240px}.ba-wrap{height:300px}.ba-outro{grid-column:auto;display:block;padding:20px 0 0}.ba-outro h3{font-size:30px}.ba-outro>span{margin:16px 0}.ba-outro p{margin:0}}
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-art img{animation:none}}
 @media(max-width:700px){.hero-art{overflow:hidden}.hero-art img{width:100%;height:100%;max-width:100%;padding:10px}}
+
+/* Hero containment and clean transparent-image presentation */
+.hero-copy{position:relative;z-index:10;min-width:0;max-width:100%}
+.hero-stats{position:relative;z-index:10;max-width:100%}
+.hero-art{position:relative;min-width:0;max-width:100%;width:100%;overflow:hidden;background:transparent;border:0;box-shadow:none}
+.hero-art img{display:block;width:100%;height:auto;max-width:100%;padding:0;object-fit:contain;mix-blend-mode:normal;filter:none;mask-image:none;-webkit-mask-image:none}
+.hero-art-caption{display:none}
+/* Slider divider and independent handle */
+.ba-line{z-index:10}
+.ba-knob{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.125rem;width:56px;height:56px;border:1px solid rgba(255,255,255,.95);border-radius:50%;background:#fff;color:#27241f;box-shadow:0 6px 24px rgba(0,0,0,.2);pointer-events:none}
+.ba-knob svg{display:block;width:14px;height:14px;flex:none}
+@media(max-width:700px){.hero-art{width:100%;max-width:100%;overflow:hidden}.hero-art img{width:100%;height:auto;max-width:100%;object-fit:contain}}
+
 </style>
 </head>
 <body>
@@ -55,7 +68,7 @@
 <main id="top">
 <section class="hero-section gridpaper" id="hero">
  <div class="wrap hero-grid">
-  <div class="hero-copy">
+  <div class="hero-copy relative z-10">
    <div class="hero-kicker"><span class="hero-home-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-6h6v6"/></svg></span><span>Ремонт под ключ</span><i></i></div>
    <h1 class="display">Ремонт квартир без сюрпризов в цене и сроках</h1>
    <p>Современный ремонт с фиксированной сметой, прозрачными этапами и гарантией качества.</p>
@@ -65,10 +78,9 @@
     <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m24 5 19 10-19 10L5 15 24 5Z"/><path d="m5 24 19 10 19-10M5 33l19 10 19-10"/></svg><span><strong>100%</strong><small>фикс. смета</small></span></div>
    </div>
   </div>
-  <div class="hero-art" aria-label="Изометрический 3D-разрез современной квартиры">
+  <div class="hero-art relative min-w-0 max-w-full overflow-hidden" aria-label="Изометрический 3D-разрез современной квартиры">
    <div class="hero-art-lines" aria-hidden="true"></div>
    <img src="./hero-3d-apartment.png" alt="Изометрический 3D-разрез квартиры с мебелью, кухней и спальней" fetchpriority="high">
-   <span class="hero-art-caption">ПРОЕКТИРУЕМ · РЕМОНТИРУЕМ · СДАЁМ</span>
   </div>
  </div>
 </section>
@@ -79,7 +91,11 @@
    <img draggable="false" class="pointer-events-none select-none ba-after-image" src="./after-house.jpg" alt="Дом после ремонта: обновлённый фасад">
    <div class="ba-before-overlay" id="baBefore"><img draggable="false" class="pointer-events-none select-none ba-before-image" src="./before-house.jpg" alt="Тот же дом до ремонта: старый зелёный фасад"></div>
    <span class="ba-label left-5">До ремонта</span><span class="ba-label right-5">После</span>
-   <div class="ba-line" id="baLine"><div class="ba-knob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+   <div class="ba-line z-10" id="baLine" aria-hidden="true"></div>
+   <div class="ba-knob z-30" id="baKnob" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+   </div>
   </div>
   <div class="ba-outro"><h3 class="display">От черновых стен к уютному дому</h3><span></span><p>Контроль качества на каждом этапе ремонта</p></div>
  </div>
@@ -136,9 +152,9 @@
  document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
  document.getElementById('toTop').addEventListener('click',()=>smoothTo(document.getElementById('top')));
  if(window.AOS)AOS.init({duration:900,once:true,offset:70});
- const slider=document.getElementById('baSlider'),beforeLayer=document.getElementById('baBefore'),line=document.getElementById('baLine');
+ const slider=document.getElementById('baSlider'),beforeLayer=document.getElementById('baBefore'),line=document.getElementById('baLine'),knob=document.getElementById('baKnob');
  let dragging=false,activePointer=null;
- function setSplit(clientX){const r=slider.getBoundingClientRect();const v=clamp((clientX-r.left)/r.width*100,0,100);beforeLayer.style.clipPath='inset(0 '+(100-v)+'% 0 0)';line.style.left=v+'%'}
+ function setSplit(clientX){const r=slider.getBoundingClientRect();const v=clamp((clientX-r.left)/r.width*100,0,100);beforeLayer.style.clipPath='inset(0 '+(100-v)+'% 0 0)';line.style.left=v+'%';knob.style.left=v+'%'}
  slider.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;e.preventDefault();dragging=true;activePointer=e.pointerId;slider.setPointerCapture(e.pointerId);setSplit(e.clientX)});
  slider.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===activePointer){e.preventDefault();setSplit(e.clientX)}});
  const stopDrag=e=>{if(activePointer!==null&&(e.pointerId===undefined||e.pointerId===activePointer)){dragging=false;activePointer=null}};
